@@ -48,6 +48,12 @@ export const nl = {
   'nav.kitchen': 'Keuken',
   'nav.admin': 'Beheer',
   'nav.demo': 'Demo',
+
+  // Page not found (404)
+  'notFound.title': 'Pagina niet gevonden',
+  'notFound.hint': 'Deze link klopt niet of de pagina is verplaatst.',
+  'notFound.back': 'Terug naar de startpagina',
+
   'nav.login': 'Inloggen',
   'nav.logout': 'Afmelden',
 

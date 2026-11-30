@@ -32,6 +32,12 @@ export const en: Record<TranslationKey, string> = {
   'nav.kitchen': 'Kitchen',
   'nav.admin': 'Admin',
   'nav.demo': 'Demo',
+
+  // Page not found (404)
+  'notFound.title': 'Page not found',
+  'notFound.hint': 'This link is wrong or the page has moved.',
+  'notFound.back': 'Back to the home page',
+
   'nav.login': 'Log in',
   'nav.logout': 'Sign out',
 
