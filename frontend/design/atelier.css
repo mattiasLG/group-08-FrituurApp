@@ -1149,11 +1149,6 @@ select {
   margin: 14px 0 0;
   font-size: 0.875rem;
 }
-.dialog-cart-link {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-}
 .cart-page-item {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr) auto;
@@ -1599,5 +1594,127 @@ select {
   .will-reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* --- Add-to-cart feedback: toast, cart icon pulse, mobile cart bar --- */
+.cart-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  width: min(560px, calc(100% - 2 * var(--page-gutter)));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.cart-toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 18px;
+  background: var(--green);
+  color: var(--cream);
+  box-shadow: 0 18px 40px #12121233;
+  font-size: 0.875rem;
+  pointer-events: auto;
+  animation: cart-toast-in 0.28s ease-out;
+}
+.cart-toast p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.4;
+}
+.cart-toast b {
+  font-weight: 600;
+}
+.cart-toast-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+.cart-toast-link {
+  flex: 0 0 auto;
+  padding: 6px 2px;
+  color: var(--yellow);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.cart-toast-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  color: #faf3e4b3;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.cart-toast-close:hover,
+.cart-toast-link:hover {
+  color: var(--cream);
+}
+@keyframes cart-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.cart-link.is-bumped .cart-badge {
+  animation: cart-badge-bump 0.6s ease-out;
+}
+@keyframes cart-badge-bump {
+  30% {
+    transform: scale(1.45);
+  }
+  60% {
+    transform: scale(0.92);
+  }
+}
+.mobile-cart-bar {
+  display: none;
+}
+@media (max-width: 760px) {
+  .mobile-cart-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 14px 18px;
+    background: var(--green);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    box-shadow: 0 14px 32px #12121240;
+  }
+  /* Keep the end of the page readable above the bar. */
+  body:has(.mobile-cart-bar) .dorve-footer {
+    padding-bottom: 96px;
+  }
+  /* The toast sits just above the bar. */
+  body:has(.mobile-cart-bar) .cart-toast-region {
+    bottom: 76px;
+  }
+  .cart-toast {
+    gap: 10px;
+    padding: 12px 10px 12px 14px;
+    font-size: 0.8125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-toast,
+  .cart-link.is-bumped .cart-badge {
+    animation: none;
   }
 }

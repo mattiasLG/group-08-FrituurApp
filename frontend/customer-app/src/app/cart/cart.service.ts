@@ -16,6 +16,14 @@ interface StoredCartLine {
   removedIngredients: string[];
 }
 const STORAGE_KEY = 'dorve-cart';
+/** Last addition, used for the short confirmation (toast). */
+export interface CartAddition {
+  /** Changes on every addition, so the same product twice still shows a new toast. */
+  id: number;
+  product: Product;
+  quantity: number;
+}
+
 /** Maximum number of one product per cart line. */
 export const MAX_QUANTITY = 20;
 
@@ -24,6 +32,8 @@ export const MAX_QUANTITY = 20;
 export class CartService {
   private readonly document = inject(DOCUMENT);
   private readonly stored = signal<StoredCartLine[]>(this.read());
+  private readonly lastAdditionState = signal<CartAddition | null>(null);
+  readonly lastAddition = this.lastAdditionState.asReadonly();
   readonly lines = computed(() =>
     this.stored().flatMap((line) => {
       const product = PRODUCTS.find((item) => item.id === line.productId);
@@ -65,6 +75,7 @@ export class CartService {
   ): void {
     if (!product.available || product.stock < 1) return;
     const amount = Math.max(1, Math.floor(quantity));
+    const before = this.count();
     const size = product.category === 'fries' ? portion : null;
     const removedIngredients = this.normaliseIngredients(product.id, removed);
     const key = this.lineKey(product.id, size, removedIngredients);
@@ -87,6 +98,19 @@ export class CartService {
         },
       ];
     });
+    // Only confirm what was really added (the line may already be at its maximum).
+    const addedQuantity = this.count() - before;
+    if (addedQuantity > 0)
+      this.lastAdditionState.update((previous) => ({
+        id: (previous?.id ?? 0) + 1,
+        product,
+        quantity: addedQuantity,
+      }));
+  }
+
+  /** Hides the confirmation again (e.g. when the toast is closed). */
+  clearLastAddition(): void {
+    this.lastAdditionState.set(null);
   }
 
   changeQuantity(key: string, change: number): void {

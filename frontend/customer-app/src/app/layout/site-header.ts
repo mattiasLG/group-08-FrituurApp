@@ -1,4 +1,13 @@
-import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   IsActiveMatchOptions,
@@ -24,10 +33,28 @@ export class SiteHeader {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly menuOpen = signal(false);
   protected readonly cart = inject(CartService);
+  /** Short pulse on the cart icon when its count goes up. */
+  protected readonly cartBumped = signal(false);
+  private bumpTimer?: ReturnType<typeof setTimeout>;
   protected readonly currentApp = CURRENT_APP;
   protected readonly navItems = NAV_ITEMS;
   protected readonly appUrl = appUrl;
   constructor() {
+    let previousCount = this.cart.count();
+    effect(() => {
+      const count = this.cart.count();
+      untracked(() => {
+        if (count > previousCount) {
+          this.cartBumped.set(false);
+          clearTimeout(this.bumpTimer);
+          // Next frame, so the animation restarts on quick successive additions.
+          requestAnimationFrame(() => this.cartBumped.set(true));
+          this.bumpTimer = setTimeout(() => this.cartBumped.set(false), 700);
+        }
+        previousCount = count;
+      });
+    });
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.bumpTimer));
     inject(Router)
       .events.pipe(takeUntilDestroyed())
       .subscribe((event) => {

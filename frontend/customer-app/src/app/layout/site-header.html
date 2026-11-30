@@ -11,6 +11,7 @@
     @if (currentApp === 'customer') {
       <a
         class="cart-link"
+        [class.is-bumped]="cartBumped()"
         routerLink="/cart"
         [attr.aria-label]="'nav.cart' | t"
         [title]="'nav.cart' | t"

@@ -141,7 +141,7 @@
                   name="portion"
                   [value]="portion.id"
                   [checked]="selectedPortion() === portion.id"
-                  (change)="selectedPortion.set(portion.id); added.set(false)"
+                  (change)="selectedPortion.set(portion.id)"
                 />
                 <span>{{ 'portion.' + portion.id | t }}</span><span>{{
                   i18n.money(cart.price(product, portion.id))
@@ -203,12 +203,6 @@
             {{ i18n.money(cart.price(product, selectedPortion()) * quantity()) }}
           }
         </button>
-        @if (added()) {
-          <p class="cart-add-feedback" role="status">{{ 'cart.itemAdded' | t }}</p>
-          <button type="button" class="ghost dialog-cart-link" (click)="goToCart()">
-            {{ 'cart.goToCart' | t }} →
-          </button>
-        }
       </div>
     </div>
   }

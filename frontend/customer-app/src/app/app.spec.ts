@@ -4,6 +4,7 @@ import { App } from './app';
 import { routes } from './app.routes';
 import { LanguageService } from './i18n/language.service';
 import { PRODUCTS } from './menu/products';
+import { CartService } from './cart/cart.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -149,7 +150,7 @@ describe('App', () => {
     expect(TestBed.inject(Router).url).toBe('/cart');
   });
 
-  it('offers a button to the cart after adding a product and opens the cart at the top', async () => {
+  it('closes the dialog after adding, confirms with a toast and opens the cart at the top', async () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');
@@ -163,7 +164,8 @@ describe('App', () => {
       .querySelector<HTMLButtonElement>('.product-open[aria-label="Dorvé cheeseburger"]')!
       .click();
     fixture.detectChanges();
-    expect(page.querySelector('.dialog-cart-link')).toBeNull();
+    expect(page.querySelector('.cart-toast')).toBeNull();
+    expect(page.querySelector('.mobile-cart-bar')).toBeNull();
 
     const quantityButtons = page.querySelectorAll<HTMLButtonElement>(
       '.dialog-quantity button',
@@ -177,16 +179,46 @@ describe('App', () => {
 
     page.querySelector<HTMLButtonElement>('.dialog-add')!.click();
     fixture.detectChanges();
-    expect(page.querySelector('header .cart-link')?.textContent).toContain('3');
-    const cartButton = page.querySelector<HTMLButtonElement>('.dialog-cart-link')!;
-    expect(cartButton.textContent).toContain('Naar winkelwagen');
-
-    cartButton.click();
     await fixture.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/cart');
+    fixture.detectChanges();
+
+    // The dialog closes so the customer can keep ordering; no extra button in the dialog.
     expect(dialog.hasAttribute('open')).toBe(false);
+    expect(page.querySelector('header .cart-link')?.textContent).toContain('3');
+    const toast = page.querySelector('.cart-toast')!;
+    expect(toast.textContent).toContain('3× Dorvé cheeseburger');
+    expect(toast.textContent).toContain('toegevoegd aan je winkelwagen');
+    expect(page.querySelector('.mobile-cart-bar')?.textContent).toContain('3');
+
+    page.querySelector<HTMLButtonElement>('.cart-toast-link')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(TestBed.inject(Router).url).toBe('/cart');
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    // Neither the toast nor the mobile bar is shown on the cart page itself.
+    expect(page.querySelector('.cart-toast')).toBeNull();
+    expect(page.querySelector('.mobile-cart-bar')).toBeNull();
     scrollTo.mockRestore();
+  });
+
+  it('hides the toast by itself after a few seconds', async () => {
+    vi.useFakeTimers();
+    try {
+      const fixture = TestBed.createComponent(App);
+      await TestBed.inject(Router).navigateByUrl('/');
+      fixture.detectChanges();
+      const cart = TestBed.inject(CartService);
+      cart.add(PRODUCTS.find((product) => product.id === 'burger')!);
+      fixture.detectChanges();
+      const page = fixture.nativeElement as HTMLElement;
+      expect(page.querySelector('.cart-toast')).toBeTruthy();
+
+      vi.advanceTimersByTime(4100);
+      fixture.detectChanges();
+      expect(page.querySelector('.cart-toast')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows a matching burger photo and stores omitted ingredients in the separate cart', async () => {
