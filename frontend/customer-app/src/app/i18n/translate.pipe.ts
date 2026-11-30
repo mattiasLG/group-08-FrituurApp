@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { LanguageService } from './language.service';
 
-@Pipe({ name: 't', pure: 'false'})
+@Pipe({ name: 't', pure: false })
 export class TranslatePipe implements PipeTransform {
     private readonly languageService = inject(LanguageService);
 

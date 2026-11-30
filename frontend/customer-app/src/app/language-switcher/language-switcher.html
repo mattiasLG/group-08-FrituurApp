@@ -2,7 +2,7 @@
     @for(language of languages; track language) {
         <button 
         type="button"
-        [class-selected]="languageService.language() === language"
+        [class.selected]="languageService.language() === language"
         [attr.aria-pressed]="languageService.language() === language"
         [attr.aria-label]="'language.' + language | t"
         (click)="languageService.setLanguage(language)">
