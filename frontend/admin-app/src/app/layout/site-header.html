@@ -1,0 +1,38 @@
+<a class="skip-link" href="#main-content">{{ 'a11y.skipContent' | t }}</a>
+<div class="topbar">
+  <span>{{ 'home.pickup' | t }}</span><span>{{ 'home.prototype' | t }}</span>
+</div>
+<header class="header">
+  @if (currentApp === 'customer') {
+    <a class="brand" routerLink="/"
+      >bosrand<span>.</span><small>FRITUUR · BELGIAN CLASSICS</small></a
+    >
+  } @else {
+    <a class="brand" [href]="appUrl('customer', '/')"
+      >bosrand<span>.</span><small>FRITUUR · BELGIAN CLASSICS</small></a
+    >
+  }
+  <nav [attr.aria-label]="'a11y.navigation' | t">
+    @for (item of navItems; track item.labelKey) {
+      @if (item.app === currentApp) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="activeOptions"
+          ariaCurrentWhenActive="page"
+          >{{ item.labelKey | t }}</a
+        >
+      } @else {
+        <a [href]="appUrl(item.app, item.path)">{{ item.labelKey | t }}</a>
+      }
+    }
+    <app-language-switcher />
+    <!-- Login is not implemented yet: the button is design only. -->
+    <button type="button" class="login">
+      <span>{{ 'nav.login' | t }}</span>
+      <svg viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M5 13 13 5m-6 0h6v6" />
+      </svg>
+    </button>
+  </nav>
+</header>

@@ -1,5 +1,12 @@
 import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
-import { DEFAULT_LANGUAGE, LANGUAGES, LOCALES, Language } from './language';
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGES,
+  LOCALES,
+  Language,
+  LocalizedText,
+  NUMBER_LOCALES,
+} from './language';
 import { TRANSLATIONS } from './translations';
 
 /** sessionStorage key: the choice lives as long as the browser tab/session. */
@@ -30,6 +37,19 @@ export class LanguageService {
     return (
       TRANSLATIONS[this.currentLanguage()][key] ?? TRANSLATIONS[DEFAULT_LANGUAGE][key] ?? key
     );
+  }
+
+  /** Picks the current language from data text like `{ nl: 'Friet', en: 'Fries' }`. */
+  text(value: LocalizedText | undefined): string {
+    return value?.[this.currentLanguage()] || value?.[DEFAULT_LANGUAGE] || '';
+  }
+
+  /** Formats a price in cents as euro, e.g. 320 -> "€ 3,20" (nl) / "€3.20" (en). */
+  money(cents: number): string {
+    return new Intl.NumberFormat(NUMBER_LOCALES[this.currentLanguage()], {
+      style: 'currency',
+      currency: 'EUR',
+    }).format(cents / 100);
   }
 
   /** Stored choice, or the default when nothing (valid) was stored. */

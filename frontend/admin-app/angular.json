@@ -62,7 +62,10 @@
               "buildTarget": "admin-app:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4202
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"
