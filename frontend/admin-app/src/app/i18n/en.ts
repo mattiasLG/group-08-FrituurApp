@@ -117,7 +117,7 @@ export const en: Record<TranslationKey, string> = {
   'cart.removed': 'removed from basket',
   'cart.loginToCheckout': 'Log in before checking out.',
   'cart.title': 'Your shopping cart',
-  'cart.checkout': 'Continue to demo payment',
+  'cart.checkout': 'Check out',
   'cart.empty': 'Your fries adventure starts here.',
   'cart.emptyHint': 'Pick something tasty from the menu.',
   'cart.total': 'Total',
@@ -125,8 +125,8 @@ export const en: Record<TranslationKey, string> = {
   'cart.combo': 'Fries + drink? Save €0.50 per pair.',
 
   // Payment
-  'payment.success': 'Demo payment successful. Your order is below.',
-  'payment.failed': 'Demo payment failed. You can order again.',
+  'payment.success': 'Payment successful. Your order is below.',
+  'payment.failed': 'Payment failed. You can order again.',
 
   // Orders
   'order.none': 'No orders yet. Time for fries?',

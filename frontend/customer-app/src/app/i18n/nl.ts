@@ -6,6 +6,7 @@ export const nl = {
   'portion.medium': 'Medium',
   'portion.large': 'Groot',
   'cart.itemAdded': 'Toegevoegd aan je winkelwagen.',
+  'cart.goToCart': 'Naar winkelwagen',
   'cart.continue': 'Nog iets lekkers kiezen',
   'cart.summary': 'Overzicht',
   'footer.tagline': 'Een gouden moment.',
@@ -132,7 +133,7 @@ export const nl = {
   'cart.removed': 'verwijderd uit mandje',
   'cart.loginToCheckout': 'Je moet eerst inloggen om af te rekenen.',
   'cart.title': 'Jouw winkelwagen',
-  'cart.checkout': 'Naar de demo-betaling',
+  'cart.checkout': 'Afrekenen',
   'cart.empty': 'Hier begint jouw frietmoment.',
   'cart.emptyHint': 'Kies iets lekkers uit het menu.',
   'cart.total': 'Totaal',
@@ -140,8 +141,8 @@ export const nl = {
   'cart.combo': 'Friet + drank? € 0,50 voordeel per duo.',
 
   // Betaling
-  'payment.success': 'Demo-betaling geslaagd. Je bestelling staat hieronder.',
-  'payment.failed': 'De demo-betaling is niet geslaagd. Je kunt opnieuw bestellen.',
+  'payment.success': 'Betaling geslaagd. Je bestelling staat hieronder.',
+  'payment.failed': 'De betaling is niet geslaagd. Je kunt opnieuw bestellen.',
 
   // Bestellingen
   'order.none': 'Nog geen bestellingen. Tijd voor frietjes?',

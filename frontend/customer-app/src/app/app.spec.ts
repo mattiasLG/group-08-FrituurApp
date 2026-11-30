@@ -149,6 +149,46 @@ describe('App', () => {
     expect(TestBed.inject(Router).url).toBe('/cart');
   });
 
+  it('offers a button to the cart after adding a product and opens the cart at the top', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const dialog = page.querySelector<HTMLDialogElement>('dialog')!;
+    dialog.showModal = () => dialog.setAttribute('open', '');
+    dialog.close = () => dialog.removeAttribute('open');
+    page
+      .querySelector<HTMLButtonElement>('.product-open[aria-label="Dorvé cheeseburger"]')!
+      .click();
+    fixture.detectChanges();
+    expect(page.querySelector('.dialog-cart-link')).toBeNull();
+
+    const quantityButtons = page.querySelectorAll<HTMLButtonElement>(
+      '.dialog-quantity button',
+    );
+    expect(quantityButtons[0].disabled).toBe(true);
+    quantityButtons[1].click();
+    quantityButtons[1].click();
+    fixture.detectChanges();
+    expect(page.querySelector('.dialog-quantity span[aria-live]')?.textContent).toBe('3');
+    expect(page.querySelector('.dialog-add')?.textContent).toContain('22,50');
+
+    page.querySelector<HTMLButtonElement>('.dialog-add')!.click();
+    fixture.detectChanges();
+    expect(page.querySelector('header .cart-link')?.textContent).toContain('3');
+    const cartButton = page.querySelector<HTMLButtonElement>('.dialog-cart-link')!;
+    expect(cartButton.textContent).toContain('Naar winkelwagen');
+
+    cartButton.click();
+    await fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/cart');
+    expect(dialog.hasAttribute('open')).toBe(false);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    scrollTo.mockRestore();
+  });
+
   it('shows a matching burger photo and stores omitted ingredients in the separate cart', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');

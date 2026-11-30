@@ -166,16 +166,48 @@
             }
           </fieldset>
         }
+        @if (!isSoldOut(product)) {
+          <div class="dialog-quantity">
+            <span id="dialog-quantity-label">{{ 'product.quantity' | t }}</span>
+            <div class="cart-quantity-controls" role="group" aria-labelledby="dialog-quantity-label">
+              <button
+                type="button"
+                [attr.aria-label]="('a11y.decreaseQuantity' | t) + ' ' + i18n.text(product.name)"
+                [disabled]="quantity() <= 1"
+                (click)="changeQuantity(product, -1)"
+              >
+                −
+              </button>
+              <span aria-live="polite">{{ quantity() }}</span>
+              <button
+                type="button"
+                [attr.aria-label]="('a11y.increaseQuantity' | t) + ' ' + i18n.text(product.name)"
+                [disabled]="quantity() >= maxQuantity(product)"
+                (click)="changeQuantity(product, 1)"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        }
         <button
           type="button"
           class="primary dialog-add"
           [disabled]="isSoldOut(product)"
           (click)="addProduct(product)"
         >
-          {{ (isSoldOut(product) ? 'product.soldOut' : 'product.addToCart') | t }}
+          @if (isSoldOut(product)) {
+            {{ 'product.soldOut' | t }}
+          } @else {
+            {{ 'product.addToCart' | t }} ·
+            {{ i18n.money(cart.price(product, selectedPortion()) * quantity()) }}
+          }
         </button>
         @if (added()) {
           <p class="cart-add-feedback" role="status">{{ 'cart.itemAdded' | t }}</p>
+          <button type="button" class="ghost dialog-cart-link" (click)="goToCart()">
+            {{ 'cart.goToCart' | t }} →
+          </button>
         }
       </div>
     </div>

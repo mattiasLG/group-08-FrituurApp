@@ -16,6 +16,8 @@ interface StoredCartLine {
   removedIngredients: string[];
 }
 const STORAGE_KEY = 'dorve-cart';
+/** Maximum number of one product per cart line. */
+export const MAX_QUANTITY = 20;
 
 /** Browser-only prototype basket. No payment or order is sent to the backend. */
 @Injectable({ providedIn: 'root' })
@@ -55,8 +57,14 @@ export class CartService {
     );
   }
 
-  add(product: Product, portion: PortionSize = 'small', removed: readonly string[] = []): void {
+  add(
+    product: Product,
+    portion: PortionSize = 'small',
+    removed: readonly string[] = [],
+    quantity = 1,
+  ): void {
     if (!product.available || product.stock < 1) return;
+    const amount = Math.max(1, Math.floor(quantity));
     const size = product.category === 'fries' ? portion : null;
     const removedIngredients = this.normaliseIngredients(product.id, removed);
     const key = this.lineKey(product.id, size, removedIngredients);
@@ -65,12 +73,18 @@ export class CartService {
       if (existing)
         return lines.map((line) =>
           line.key === key
-            ? { ...line, quantity: Math.min(20, product.stock, line.quantity + 1) }
+            ? { ...line, quantity: Math.min(MAX_QUANTITY, product.stock, line.quantity + amount) }
             : line,
         );
       return [
         ...lines,
-        { key, productId: product.id, portion: size, quantity: 1, removedIngredients },
+        {
+          key,
+          productId: product.id,
+          portion: size,
+          quantity: Math.min(MAX_QUANTITY, product.stock, amount),
+          removedIngredients,
+        },
       ];
     });
   }
@@ -80,7 +94,7 @@ export class CartService {
       lines.flatMap((line) => {
         if (line.key !== key) return [line];
         const stock = PRODUCTS.find((product) => product.id === line.productId)?.stock ?? 0;
-        const quantity = Math.min(20, stock, line.quantity + change);
+        const quantity = Math.min(MAX_QUANTITY, stock, line.quantity + change);
         return quantity > 0 ? [{ ...line, quantity }] : [];
       }),
     );
@@ -117,7 +131,7 @@ export class CartService {
             !product ||
             !Number.isInteger(line.quantity) ||
             line.quantity < 1 ||
-            line.quantity > 20
+            line.quantity > MAX_QUANTITY
           )
             return [];
           const portion =

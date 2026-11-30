@@ -8,8 +8,9 @@
   inject,
   signal,
 } from '@angular/core';
+import { Router } from '@angular/router';
 import Lenis from 'lenis';
-import { CartService, PORTIONS, PortionSize } from '../../cart/cart.service';
+import { CartService, MAX_QUANTITY, PORTIONS, PortionSize } from '../../cart/cart.service';
 import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
 import { LanguageService } from '../../i18n/language.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
@@ -34,11 +35,13 @@ export class MenuPage {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly zone = inject(NgZone);
+  private readonly router = inject(Router);
   protected readonly i18n = inject(LanguageService);
   protected readonly cart = inject(CartService);
   protected readonly portions = PORTIONS;
   protected readonly selectedPortion = signal<PortionSize>('small');
   protected readonly added = signal(false);
+  protected readonly quantity = signal(1);
   protected readonly burgerOptions = BURGER_OPTIONS;
   protected readonly productPhoto = burgerPhoto;
   protected readonly removedIngredients = signal<readonly string[]>([]);
@@ -164,6 +167,7 @@ export class MenuPage {
     this.opener = event.currentTarget as HTMLElement;
     this.selectedProduct.set(product);
     this.selectedPortion.set('small');
+    this.quantity.set(1);
     this.added.set(false);
     this.removedIngredients.set([]);
     this.preloadBurgerPhotos(product, []);
@@ -183,8 +187,27 @@ export class MenuPage {
   }
 
   protected addProduct(product: Product): void {
-    this.cart.add(product, this.selectedPortion(), this.removedIngredients());
+    this.cart.add(product, this.selectedPortion(), this.removedIngredients(), this.quantity());
     this.added.set(true);
+  }
+
+  /** Closes the dialog and opens the shopping cart page. */
+  protected goToCart(): void {
+    this.closeProduct();
+    // Start the cart page at the top (the menu uses its own smooth scrolling).
+    void this.router.navigateByUrl('/cart').then(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  }
+
+  /** Highest quantity that can be chosen for this product. */
+  protected maxQuantity(product: Product): number {
+    return Math.max(1, Math.min(MAX_QUANTITY, product.stock));
+  }
+
+  protected changeQuantity(product: Product, change: number): void {
+    this.quantity.update((value) =>
+      Math.max(1, Math.min(this.maxQuantity(product), value + change)),
+    );
+    this.added.set(false);
   }
 
   protected toggleIngredient(id: string, event: Event): void {

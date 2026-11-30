@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { CartService } from './cart.service';
+import { CartService, MAX_QUANTITY } from './cart.service';
 import { PRODUCTS } from '../menu/products';
 
 describe('CartService', () => {
@@ -50,5 +50,17 @@ describe('CartService', () => {
     );
     expect(cart.count()).toBe(3);
     expect(cart.totalCents()).toBe(2250);
+  });
+
+  it('adds a chosen quantity at once and never more than the maximum or the stock', () => {
+    const cart = TestBed.inject(CartService);
+    const burger = PRODUCTS.find((product) => product.id === 'burger')!;
+    cart.add(burger, 'small', [], 3);
+    expect(cart.count()).toBe(3);
+    cart.add(burger, 'small', [], 2);
+    expect(cart.lines().length).toBe(1);
+    expect(cart.count()).toBe(5);
+    cart.add(burger, 'small', [], 50);
+    expect(cart.count()).toBe(Math.min(MAX_QUANTITY, burger.stock));
   });
 });
