@@ -1,9 +1,5 @@
-<header class="app-header">
-  <span class="app-title">{{ 'app.title' | t }}</span>
-  <app-language-switcher />
-</header>
-
-<main class="app-main">
-  <h1>{{ 'app.welcome' | t }}</h1>
+<app-site-header />
+<main id="main-content" tabindex="-1">
   <router-outlet />
 </main>
+<app-site-footer />

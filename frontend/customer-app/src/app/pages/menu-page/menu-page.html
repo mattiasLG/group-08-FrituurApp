@@ -1,0 +1,118 @@
+<section class="hero">
+  <div>
+    <p class="eyebrow">THE GOOD STUFF · SINCE 1970</p>
+    <h1>
+      {{ 'home.hero' | t }}<br /><em>{{ 'home.heroAccent' | t }}</em>
+    </h1>
+    <p>{{ 'home.intro' | t }}</p>
+    <a class="primary hero-action" href="#catalog"
+      ><span>{{ 'home.browse' | t }}</span
+      ><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11m-4-4 4 4 4-4" /></svg
+    ></a>
+    <div class="hero-note">✦ {{ 'cart.combo' | t }}</div>
+  </div>
+  <div class="hero-visual">
+    <img src="/assets/products/fries.jpg" [alt]="'home.hero' | t" /><span class="hero-stamp"
+      >100%<br />FRIET<br />LOVE</span
+    >
+  </div>
+</section>
+
+<div class="shop-layout">
+  <section id="catalog" class="catalog">
+    <p class="eyebrow">{{ 'home.favourites' | t }}</p>
+    <h2>{{ 'home.orderOnline' | t }}</h2>
+
+    <div class="catalog-tools">
+      <!-- Search (#55) and category filter (#56) are not implemented yet. -->
+      <input
+        type="search"
+        class="search"
+        [attr.aria-label]="'menu.search' | t"
+        [placeholder]="'menu.search' | t"
+      />
+      <div class="choices">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            class="choice"
+            [class.selected]="category === 'all'"
+            [attr.aria-pressed]="category === 'all'"
+          >
+            {{ 'category.' + category | t }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="sr-only" role="status" aria-live="polite">
+      {{ products.length }} {{ 'menu.productsFound' | t }}
+    </div>
+
+    <div class="product-grid">
+      @for (product of products; track product.id) {
+        <article class="product-card" [class.unavailable]="isSoldOut(product)">
+          <div class="product-image">
+            <img
+              loading="lazy"
+              [src]="product.image"
+              [alt]="i18n.text(product.name)"
+              [class.packshot]="isPackshot(product)"
+              (error)="showPlaceholder($event)"
+            />
+            <span class="category">{{ 'category.' + product.category | t }}</span>
+          </div>
+          <div class="product-body">
+            <h3>{{ i18n.text(product.name) }}</h3>
+            <p>{{ i18n.text(product.description) }}</p>
+            <div class="product-footer">
+              <strong>{{ i18n.money(product.priceCents) }}</strong
+              ><button
+                type="button"
+                class="primary small"
+                [attr.aria-label]="(buttonLabelKey(product) | t) + ' ' + i18n.text(product.name)"
+                [disabled]="isSoldOut(product)"
+              >
+                {{ buttonLabelKey(product) | t }}
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <section class="feature-card">
+      <div>
+        <p class="eyebrow">SHARING IS CARING</p>
+        <h3>{{ 'calculator.title' | t }}</h3>
+        <p>{{ 'calculator.hint' | t }}</p>
+      </div>
+      <label
+        >{{ 'calculator.people' | t }}
+        <input type="number" min="1" max="20" [value]="people" /></label
+      ><b>{{ people }} {{ 'calculator.portions' | t }}</b
+      ><button type="button" class="ghost">{{ 'calculator.addPortions' | t }} ↗</button>
+    </section>
+  </section>
+
+  <!-- Basket (#12, #13): empty state only for now. -->
+  <aside class="cart" id="basket" aria-labelledby="cart-title">
+    <div class="cart-heading">
+      <h2 id="cart-title">{{ 'cart.title' | t }}</h2>
+      <span class="count">0</span>
+    </div>
+    <p class="cart-caption">{{ 'home.pickup' | t }}</p>
+    <div class="empty-cart">
+      <span aria-hidden="true">♧</span>
+      <h3>{{ 'cart.empty' | t }}</h3>
+      <p>{{ 'cart.emptyHint' | t }}</p>
+    </div>
+    <p class="combo-note">{{ 'cart.combo' | t }}</p>
+    <div class="cart-total">
+      <strong>{{ 'cart.total' | t }}</strong
+      ><strong>{{ i18n.money(0) }}</strong>
+    </div>
+    <button type="button" class="primary full" disabled>{{ 'cart.checkout' | t }} →</button
+    ><small class="prototype-note">{{ 'home.prototype' | t }}</small>
+  </aside>
+</div>
