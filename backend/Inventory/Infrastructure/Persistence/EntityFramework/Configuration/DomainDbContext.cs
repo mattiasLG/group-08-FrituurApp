@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using FrituurApp.Inventory.Domain.Shared.DomainEvents;
+using FrituurApp.Shared.Domain.DomainEvents;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;

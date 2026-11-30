@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 using FrituurApp.Inventory.Application.Contracts.Ports;
-using FrituurApp.Inventory.Domain.Shared;
+using FrituurApp.Shared.Domain;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Inventory.Shared.Logging;
 

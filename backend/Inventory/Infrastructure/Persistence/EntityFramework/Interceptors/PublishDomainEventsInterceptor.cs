@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
-using FrituurApp.Inventory.Domain.Shared;
-using FrituurApp.Inventory.Domain.Shared.DomainEvents;
+using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Domain.DomainEvents;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Inventory.Shared.Logging;
 

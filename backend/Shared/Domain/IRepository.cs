@@ -1,6 +1,6 @@
 using Aornis;
 
-namespace FrituurApp.Inventory.Domain.Shared;
+namespace FrituurApp.Shared.Domain;
 
 public interface IRepository {}
 

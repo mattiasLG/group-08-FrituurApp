@@ -1,5 +1,5 @@
 using System.Reflection;
-using FrituurApp.Inventory.Domain.Shared;
+using FrituurApp.Shared.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 

@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using FrituurApp.Inventory.Domain.Shared;
+using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 

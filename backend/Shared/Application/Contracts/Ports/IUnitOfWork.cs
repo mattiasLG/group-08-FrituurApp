@@ -1,4 +1,4 @@
-using FrituurApp.Inventory.Domain.Shared;
+using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Inventory.Application.Contracts.Ports;
 

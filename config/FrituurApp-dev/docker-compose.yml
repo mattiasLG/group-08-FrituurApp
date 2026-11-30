@@ -4,13 +4,16 @@ services:
     restart: always
     container_name: inventory-db
     env_file:
-    - ./.movies-db.howestprime.dev.env
+    - ./.inventory-db.frituurApp.dev.env
     ports:
       - "40021:5000"
     networks:
       - frituurApp-dev
     volumes: 
-      - movies-db-data:/var/lib/postgresql/data
+      - inventory-db-data:/var/lib/postgresql/data
+
+volumes:
+  inventory-db-data:
 
 networks:
   frituurApp-dev:

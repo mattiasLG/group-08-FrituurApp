@@ -1,4 +1,4 @@
-namespace FrituurApp.Inventory.Domain.Shared.DomainEvents;
+namespace FrituurApp.Shared.Domain.DomainEvents;
 
 public interface IDomainEventPublisher
 {

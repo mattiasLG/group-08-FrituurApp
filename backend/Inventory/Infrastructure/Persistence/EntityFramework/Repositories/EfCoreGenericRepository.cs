@@ -1,6 +1,6 @@
 using Aornis;
 using Microsoft.EntityFrameworkCore;
-using FrituurApp.Inventory.Domain.Shared;
+using FrituurApp.Shared.Domain;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Repositories;

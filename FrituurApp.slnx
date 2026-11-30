@@ -2,6 +2,7 @@
 <Solution>
     <Project Path="backend/Communication/FrituurApp.Communication.csproj" />
     <Project Path="backend/Main/FrituurApp.Main.csproj" />
+    <Project Path="backend/Shared/FrituurApp.Shared.csproj"/>
 
     <Project Path="backend/Inventory/Application/FrituurApp.Inventory.Application.csproj" />
     <Project Path="backend/Inventory/Domain/FrituurApp.Inventory.Domain.csproj" />

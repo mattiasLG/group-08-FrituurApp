@@ -1,4 +1,4 @@
-namespace FrituurApp.Inventory.Domain.Shared;
+namespace FrituurApp.Shared.Domain;
 
 #pragma warning disable S4035 
 public abstract class Entity<TId> : IEquatable<Entity<TId>>

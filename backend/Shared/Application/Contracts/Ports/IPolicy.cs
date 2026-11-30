@@ -1,6 +1,6 @@
-using FrituurApp.Inventory.Domain.Shared.DomainEvents;
+using FrituurApp.Shared.Domain.DomainEvents;
 
-namespace FrituurApp.Inventory.Application.Contracts.Ports;
+namespace FrituurApp.Shared.Application.Contracts.Ports;
 
 public interface IPolicy<in TDomainEvent>
     where TDomainEvent : IDomainEvent

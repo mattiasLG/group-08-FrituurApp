@@ -1,4 +1,4 @@
-namespace FrituurApp.Inventory.Domain.Shared;
+namespace FrituurApp.Shared.Domain;
 
 #pragma warning disable S2094
 public abstract record ValueObject; // This is an intentional marker type for DDD Value Objects

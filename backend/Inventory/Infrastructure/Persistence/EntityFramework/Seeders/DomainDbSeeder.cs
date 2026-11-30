@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
-using FrituurApp.Inventory.Domain.Shared;
+using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Seeders;
 

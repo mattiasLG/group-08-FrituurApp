@@ -1,6 +1,6 @@
-using FrituurApp.Inventory.Domain.Shared.DomainEvents;
+using FrituurApp.Shared.Domain.DomainEvents;
 
-namespace FrituurApp.Inventory.Domain.Shared;
+namespace FrituurApp.Shared.Domain;
 public interface IAggregateRoot
 {
     IReadOnlyCollection<IDomainEvent> DomainEvents { get; }

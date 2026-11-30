@@ -1,4 +1,4 @@
-namespace FrituurApp.Inventory.Domain.Shared;
+namespace FrituurApp.Shared.Domain;
 using System.Collections.Concurrent;
 using System.Linq.Expressions;
 
