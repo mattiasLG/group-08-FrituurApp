@@ -14,9 +14,9 @@ public class OrderTests
     {
         return OrderItem.Create(
             Guid.NewGuid(),
-            LocalizedText.Create("Frieten", "Fries"),
-            LocalizedText.Create("Grote frieten", "Large fries"),
-            LocalizedText.Create("Aardappelen", "Potatoes"),
+            "Frieten",
+            "Grote frieten",
+            "Aardappelen",
             Money.Create(3.50m),
             stock,
             quantity,
@@ -72,9 +72,9 @@ public class OrderTests
     {
         var unavailableItem = OrderItem.Create(
             Guid.NewGuid(),
-            LocalizedText.Create("Frieten"),
-            LocalizedText.Create("Grote frieten"),
-            LocalizedText.Create("Aardappelen"),
+            "Frieten",
+            "Grote frieten",
+            "Aardappelen",
             Money.Create(3.50m),
             0,
             1,
