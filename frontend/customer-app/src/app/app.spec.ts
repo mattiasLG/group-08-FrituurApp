@@ -4,6 +4,7 @@ import { LanguageService } from './i18n/language.service';
 
 describe('App', () => {
   beforeEach(async () => {
+    sessionStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
     }).compileComponents();
