@@ -52,10 +52,13 @@ describe('App', () => {
     expect(page.querySelector('nav a.active')?.textContent?.trim()).toBe('Demo');
   });
 
-  it('should send unknown URLs back to the kitchen board', async () => {
-    await render('/does-not-exist');
+  it('should show a 404 page for unknown URLs', async () => {
+    const page = await render('/does-not-exist');
 
-    expect(TestBed.inject(Router).url).toBe('/');
+    // The URL is kept and a 404 page with a way back is shown.
+    expect(TestBed.inject(Router).url).toBe('/does-not-exist');
+    expect(page.querySelector('app-not-found-page h1')?.textContent).toContain('Pagina niet gevonden');
+    expect(page.querySelector('app-not-found-page a')?.getAttribute('href')).toBe('/');
   });
 
   it('should update the text after switching to English', async () => {

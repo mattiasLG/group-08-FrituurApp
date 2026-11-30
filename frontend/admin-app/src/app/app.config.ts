@@ -1,5 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { TitleStrategy, provideRouter, withInMemoryScrolling } from '@angular/router';
+import { TranslatedTitleStrategy } from './i18n/translated-title-strategy';
 
 import { routes } from './app.routes';
 
@@ -11,5 +12,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
     ),
+    // Browser tab titles in the selected language.
+    { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
   ],
 };
