@@ -1,118 +1,183 @@
-<section class="hero">
-  <div>
-    <p class="eyebrow">THE GOOD STUFF · SINCE 1970</p>
-    <h1>
-      {{ 'home.hero' | t }}<br /><em>{{ 'home.heroAccent' | t }}</em>
+﻿<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-image">
+    <img
+      src="/assets/local/dorve/hero.webp"
+      alt=""
+      fetchpriority="high"
+      (error)="showPlaceholder($event)"
+    />
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow hero-reveal">{{ 'design.foodDrink' | t }}</p>
+    <h1 id="hero-title">
+      <span class="hero-line"
+        ><span>{{ 'home.hero' | t }}</span></span
+      ><span class="hero-line"
+        ><span>{{ 'home.heroAccent' | t }}</span></span
+      >
     </h1>
-    <p>{{ 'home.intro' | t }}</p>
-    <a class="primary hero-action" href="#catalog"
-      ><span>{{ 'home.browse' | t }}</span
-      ><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11m-4-4 4 4 4-4" /></svg
-    ></a>
-    <div class="hero-note">✦ {{ 'cart.combo' | t }}</div>
+    <p class="hero-intro hero-reveal">{{ 'home.intro' | t }}</p>
   </div>
-  <div class="hero-visual">
-    <img src="/assets/products/fries.jpg" [alt]="'home.hero' | t" /><span class="hero-stamp"
-      >100%<br />FRIET<br />LOVE</span
-    >
-  </div>
+  <a class="hero-discover" href="#catalog" (click)="browse($event)">{{ 'design.scroll' | t }}</a>
 </section>
 
-<div class="shop-layout">
-  <section id="catalog" class="catalog">
-    <p class="eyebrow">{{ 'home.favourites' | t }}</p>
-    <h2>{{ 'home.orderOnline' | t }}</h2>
-
-    <div class="catalog-tools">
-      <!-- Search (#55) and category filter (#56) are not implemented yet. -->
-      <input
+<div class="menu-sections" id="catalog">
+  <div class="catalog-toolbar">
+    <div class="choices" [attr.aria-label]="'nav.menu' | t">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="choice"
+          [class.selected]="selectedCategory() === category"
+          [attr.aria-pressed]="selectedCategory() === category"
+          (click)="selectedCategory.set(category)"
+        >
+          {{ 'category.' + category | t }}
+        </button>
+      }
+    </div>
+    <label class="atelier-search"
+      ><span class="sr-only">{{ 'menu.search' | t }}</span
+      ><input
         type="search"
         class="search"
-        [attr.aria-label]="'menu.search' | t"
         [placeholder]="'menu.search' | t"
-      />
-      <div class="choices">
-        @for (category of categories; track category) {
-          <button
-            type="button"
-            class="choice"
-            [class.selected]="category === 'all'"
-            [attr.aria-pressed]="category === 'all'"
-          >
-            {{ 'category.' + category | t }}
-          </button>
+        [value]="query()"
+        (input)="search($event)" /><svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="m15 15 5 5" /></svg
+    ></label>
+  </div>
+  <div class="sr-only" role="status" aria-live="polite">
+    {{ sections().length }} {{ 'design.categoriesFound' | t }}
+  </div>
+  @for (section of sections(); track section.category) {
+    <section class="food-section" [attr.aria-labelledby]="'heading-' + section.category">
+      <div class="food-section-heading" data-reveal>
+        <h2 [id]="'heading-' + section.category">{{ 'category.' + section.category | t }}</h2>
+        <p>{{ 'design.' + section.category + 'Intro' | t }}</p>
+      </div>
+      <div class="product-grid" [class.product-grid--compact]="section.products.length < 3">
+        @for (product of section.products; track product.id) {
+          <article class="product-card" [class.unavailable]="isSoldOut(product)">
+            <button
+              class="product-open"
+              type="button"
+              (click)="openProduct(product, $event)"
+              [attr.aria-label]="i18n.text(product.name)"
+            >
+              <div class="product-image">
+                <img
+                  loading="lazy"
+                  [src]="product.image"
+                  [alt]="i18n.text(product.name)"
+                  (error)="showPlaceholder($event)"
+                />
+                <span class="product-hover" aria-hidden="true">{{ i18n.text(product.name) }}</span>
+              </div>
+              <div class="product-meta">
+                <h3>{{ i18n.text(product.name) }}</h3>
+                <span class="product-price">{{ i18n.money(product.priceCents) }}</span>
+              </div>
+            </button>
+            @if (isSoldOut(product)) {
+              <small>{{ 'product.soldOut' | t }}</small>
+            }
+          </article>
+        }
+      </div>
+    </section>
+  } @empty {
+    <div class="empty-state">
+      <p>{{ 'menu.noResults' | t }}</p>
+      <button type="button" class="ghost" (click)="query.set(''); selectedCategory.set('all')">
+        {{ 'menu.reset' | t }}
+      </button>
+    </div>
+  }
+</div>
+
+<dialog
+  class="product-dialog"
+  (click)="closeOnBackdrop($event)"
+  (cancel)="$event.preventDefault(); closeProduct()"
+  aria-labelledby="product-dialog-title"
+  data-lenis-prevent
+>
+  <button
+    type="button"
+    class="dialog-close"
+    [attr.aria-label]="'common.close' | t"
+    (click)="closeProduct()"
+  >
+    ×
+  </button>
+  @if (selectedProduct(); as product) {
+    <div class="product-dialog-content">
+      <div class="dialog-photo-wrapper">
+        @for (photo of [productPhoto(product, removedIngredients())]; track photo) {
+          <img
+            class="dialog-product-photo"
+            [src]="photo"
+            [alt]="i18n.text(product.name)"
+            (error)="showPlaceholder($event)"
+          />
+        }
+      </div>
+      <div class="dialog-product-details">
+        <p class="eyebrow">{{ 'category.' + product.category | t }}</p>
+        <h2 id="product-dialog-title">{{ i18n.text(product.name) }}</h2>
+        <p>{{ i18n.text(product.description) }}</p>
+        <strong class="dialog-price">{{
+          i18n.money(cart.price(product, selectedPortion()))
+        }}</strong>
+        @if (product.category === 'fries') {
+          <fieldset class="portion-options">
+            <legend>{{ 'product.variant' | t }}</legend>
+            @for (portion of portions; track portion.id) {
+              <label class="portion-option" [class.is-selected]="selectedPortion() === portion.id">
+                <input
+                  type="radio"
+                  name="portion"
+                  [value]="portion.id"
+                  [checked]="selectedPortion() === portion.id"
+                  (change)="selectedPortion.set(portion.id); added.set(false)"
+                />
+                <span>{{ 'portion.' + portion.id | t }}</span><span>{{
+                  i18n.money(cart.price(product, portion.id))
+                }}</span>
+              </label>
+            }
+          </fieldset>
+        }
+        @if (product.category === 'burgers') {
+          <fieldset class="burger-options">
+            <legend>{{ 'burger.ingredients' | t }}</legend>
+            <p>{{ 'burger.hint' | t }}</p>
+            @for (option of burgerOptions[product.id]; track option.id) {
+              <label class="burger-option">
+                <input
+                  type="checkbox"
+                  [checked]="!removedIngredients().includes(option.id)"
+                  (change)="toggleIngredient(option.id, $event)"
+                />
+                <span>{{ i18n.text(option.name) }}</span>
+              </label>
+            }
+          </fieldset>
+        }
+        <button
+          type="button"
+          class="primary dialog-add"
+          [disabled]="isSoldOut(product)"
+          (click)="addProduct(product)"
+        >
+          {{ (isSoldOut(product) ? 'product.soldOut' : 'product.addToCart') | t }}
+        </button>
+        @if (added()) {
+          <p class="cart-add-feedback" role="status">{{ 'cart.itemAdded' | t }}</p>
         }
       </div>
     </div>
-
-    <div class="sr-only" role="status" aria-live="polite">
-      {{ products.length }} {{ 'menu.productsFound' | t }}
-    </div>
-
-    <div class="product-grid">
-      @for (product of products; track product.id) {
-        <article class="product-card" [class.unavailable]="isSoldOut(product)">
-          <div class="product-image">
-            <img
-              loading="lazy"
-              [src]="product.image"
-              [alt]="i18n.text(product.name)"
-              [class.packshot]="isPackshot(product)"
-              (error)="showPlaceholder($event)"
-            />
-            <span class="category">{{ 'category.' + product.category | t }}</span>
-          </div>
-          <div class="product-body">
-            <h3>{{ i18n.text(product.name) }}</h3>
-            <p>{{ i18n.text(product.description) }}</p>
-            <div class="product-footer">
-              <strong>{{ i18n.money(product.priceCents) }}</strong
-              ><button
-                type="button"
-                class="primary small"
-                [attr.aria-label]="(buttonLabelKey(product) | t) + ' ' + i18n.text(product.name)"
-                [disabled]="isSoldOut(product)"
-              >
-                {{ buttonLabelKey(product) | t }}
-              </button>
-            </div>
-          </div>
-        </article>
-      }
-    </div>
-
-    <section class="feature-card">
-      <div>
-        <p class="eyebrow">SHARING IS CARING</p>
-        <h3>{{ 'calculator.title' | t }}</h3>
-        <p>{{ 'calculator.hint' | t }}</p>
-      </div>
-      <label
-        >{{ 'calculator.people' | t }}
-        <input type="number" min="1" max="20" [value]="people" /></label
-      ><b>{{ people }} {{ 'calculator.portions' | t }}</b
-      ><button type="button" class="ghost">{{ 'calculator.addPortions' | t }} ↗</button>
-    </section>
-  </section>
-
-  <!-- Basket (#12, #13): empty state only for now. -->
-  <aside class="cart" id="basket" aria-labelledby="cart-title">
-    <div class="cart-heading">
-      <h2 id="cart-title">{{ 'cart.title' | t }}</h2>
-      <span class="count">0</span>
-    </div>
-    <p class="cart-caption">{{ 'home.pickup' | t }}</p>
-    <div class="empty-cart">
-      <span aria-hidden="true">♧</span>
-      <h3>{{ 'cart.empty' | t }}</h3>
-      <p>{{ 'cart.emptyHint' | t }}</p>
-    </div>
-    <p class="combo-note">{{ 'cart.combo' | t }}</p>
-    <div class="cart-total">
-      <strong>{{ 'cart.total' | t }}</strong
-      ><strong>{{ i18n.money(0) }}</strong>
-    </div>
-    <button type="button" class="primary full" disabled>{{ 'cart.checkout' | t }} →</button
-    ><small class="prototype-note">{{ 'home.prototype' | t }}</small>
-  </aside>
-</div>
+  }
+</dialog>

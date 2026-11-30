@@ -1,6 +1,21 @@
 import { TranslationKey } from './nl';
 
 export const en: Record<TranslationKey, string> = {
+  'burger.ingredients': 'Make it your burger',
+  'burger.hint': 'Untick anything you would like to leave out.',
+  'burger.without': 'Without',
+  'portion.small': 'Small',
+  'portion.medium': 'Medium',
+  'portion.large': 'Large',
+  'cart.itemAdded': 'Added to your shopping cart.',
+  'cart.continue': 'Choose something else',
+  'cart.summary': 'Order summary',
+  'footer.tagline': 'A golden moment.',
+  'footer.about':
+    'Belgian chip shop classics with a signature of their own. For a little appetite, a big craving and everything in between.',
+  'footer.explore': 'Discover Dorvé',
+  'footer.ourWay': 'Our way',
+  'footer.promise': 'Twice-fried Belgian fries. Familiar flavours. Prepared with care.',
   // Language switcher
   'language.label': 'Language',
   'language.nl': 'Dutch',
@@ -11,7 +26,7 @@ export const en: Record<TranslationKey, string> = {
   'app.welcome': 'Welcome! What would you like?',
 
   // Navigation
-  'nav.cart': 'Basket',
+  'nav.cart': 'Shopping cart',
   'nav.menu': 'Menu',
   'nav.orders': 'Orders',
   'nav.kitchen': 'Kitchen',
@@ -52,7 +67,6 @@ export const en: Record<TranslationKey, string> = {
   'home.intro': 'Golden fries, Belgian classics and your favourite sauce. What will it be today?',
   'home.browse': 'Explore the menu',
   'home.pickup': 'Freshly prepared · for pickup',
-  'home.prototype': 'PROTOTYPE · no real orders',
   'home.favourites': 'THE CLASSICS & YOUR FAVOURITES',
   'home.orderOnline': 'Hungry for something good?',
 
@@ -68,7 +82,8 @@ export const en: Record<TranslationKey, string> = {
   'category.fries': 'Fries',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',
-  'category.drinks': 'Drinks',
+  'category.drinks': 'Non-alcoholic drinks',
+  'category.alcohol': 'Alcoholic drinks',
   'category.sauces': 'Sauces',
 
   // Product
@@ -78,7 +93,7 @@ export const en: Record<TranslationKey, string> = {
   'product.quickAdd': 'Add +',
   'product.soldOut': 'Sold out for now',
   'product.variant': 'Size',
-  'product.addToCart': 'Add to basket',
+  'product.addToCart': 'Add to cart',
 
   // Allergens
   'allergen.title': 'Allergens',
@@ -101,7 +116,7 @@ export const en: Record<TranslationKey, string> = {
   'cart.added': 'added to basket. Item count:',
   'cart.removed': 'removed from basket',
   'cart.loginToCheckout': 'Log in before checking out.',
-  'cart.title': 'Your basket',
+  'cart.title': 'Your shopping cart',
   'cart.checkout': 'Continue to demo payment',
   'cart.empty': 'Your fries adventure starts here.',
   'cart.emptyHint': 'Pick something tasty from the menu.',
@@ -138,7 +153,8 @@ export const en: Record<TranslationKey, string> = {
   'auth.username': 'Username',
   'auth.password': 'Password',
   'auth.existingAccount': 'I already have an account',
-  'auth.credentialsHint': 'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
+  'auth.credentialsHint':
+    'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
 
   // Account types
   'account.administrator': 'Administrator',
@@ -199,5 +215,5 @@ export const en: Record<TranslationKey, string> = {
   'demo.noEvents': 'No activity yet.',
 
   // Footer
-  'footer.photoCredits': 'Photo credits',
+  'footer.photoCredits': 'About our images',
 };

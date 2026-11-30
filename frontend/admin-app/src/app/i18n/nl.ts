@@ -1,4 +1,19 @@
 export const nl = {
+  'burger.ingredients': 'Maak je burger persoonlijk',
+  'burger.hint': 'Vink uit wat je liever weglaat.',
+  'burger.without': 'Zonder',
+  'portion.small': 'Klein',
+  'portion.medium': 'Medium',
+  'portion.large': 'Groot',
+  'cart.itemAdded': 'Toegevoegd aan je winkelwagen.',
+  'cart.continue': 'Nog iets lekkers kiezen',
+  'cart.summary': 'Overzicht',
+  'footer.tagline': 'Een gouden moment.',
+  'footer.about':
+    'Belgische frituurklassiekers met een eigen signatuur. Voor de kleine trek, de grote goesting en alles daartussen.',
+  'footer.explore': 'Ontdek Dorvé',
+  'footer.ourWay': 'Op onze manier',
+  'footer.promise': 'Dubbel gebakken frietjes. Vertrouwde smaken. Met aandacht bereid.',
   // Taalwisselaar
   'language.label': 'Taal',
   'language.nl': 'Nederlands',
@@ -9,7 +24,7 @@ export const nl = {
   'app.welcome': 'Welkom! Wat mag het zijn?',
 
   // Navigatie
-  'nav.cart': 'Mandje',
+  'nav.cart': 'Winkelwagen',
   'nav.menu': 'Menu',
   'nav.orders': 'Bestellingen',
   'nav.kitchen': 'Keuken',
@@ -47,10 +62,10 @@ export const nl = {
   // Startpagina
   'home.hero': 'Frituur zoals',
   'home.heroAccent': 'het hoort.',
-  'home.intro': 'Goudgele frietjes, Belgische klassiekers en jouw favoriete saus. Wat wordt het vandaag?',
+  'home.intro':
+    'Goudgele frietjes, Belgische klassiekers en jouw favoriete saus. Wat wordt het vandaag?',
   'home.browse': 'Ontdek het menu',
   'home.pickup': 'Vers bereid · om af te halen',
-  'home.prototype': 'PROTOTYPE · geen echte bestellingen',
   'home.favourites': 'DE KLASSIEKERS & JOUW FAVORIETEN',
   'home.orderOnline': 'Zin in iets goeds?',
 
@@ -66,7 +81,8 @@ export const nl = {
   'category.fries': 'Friet',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',
-  'category.drinks': 'Drank',
+  'category.drinks': 'Alcoholvrije dranken',
+  'category.alcohol': 'Alcoholische dranken',
   'category.sauces': 'Sauzen',
 
   // Product
@@ -76,7 +92,7 @@ export const nl = {
   'product.quickAdd': 'Toevoegen +',
   'product.soldOut': 'Even uitverkocht',
   'product.variant': 'Formaat',
-  'product.addToCart': 'Toevoegen aan mandje',
+  'product.addToCart': 'In winkelwagen',
 
   // Allergenen
   'allergen.title': 'Allergenen',
@@ -99,7 +115,7 @@ export const nl = {
   'cart.added': 'toegevoegd aan mandje. Aantal producten:',
   'cart.removed': 'verwijderd uit mandje',
   'cart.loginToCheckout': 'Je moet eerst inloggen om af te rekenen.',
-  'cart.title': 'Jouw mandje',
+  'cart.title': 'Jouw winkelwagen',
   'cart.checkout': 'Naar de demo-betaling',
   'cart.empty': 'Hier begint jouw frietmoment.',
   'cart.emptyHint': 'Kies iets lekkers uit het menu.',
@@ -136,7 +152,8 @@ export const nl = {
   'auth.username': 'Gebruikersnaam',
   'auth.password': 'Wachtwoord',
   'auth.existingAccount': 'Ik heb al een account',
-  'auth.credentialsHint': 'Gebruikersnaam: 3–40 letters, cijfers, punten of streepjes. Wachtwoord: minstens 10 tekens.',
+  'auth.credentialsHint':
+    'Gebruikersnaam: 3–40 letters, cijfers, punten of streepjes. Wachtwoord: minstens 10 tekens.',
 
   // Accounttypes
   'account.administrator': 'Beheerder',
@@ -145,7 +162,8 @@ export const nl = {
   // Foutmeldingen
   'error.network': 'Dit lukte niet. Controleer je verbinding en probeer opnieuw.',
   'error.loginFailed': 'Gebruikersnaam of wachtwoord klopt niet.',
-  'error.invalidCredentials': 'Gebruik een geldige gebruikersnaam en minstens 10 tekens voor je wachtwoord.',
+  'error.invalidCredentials':
+    'Gebruik een geldige gebruikersnaam en minstens 10 tekens voor je wachtwoord.',
   'error.usernameTaken': 'Deze gebruikersnaam is al in gebruik.',
   'error.outOfStock': 'Er is onvoldoende voorraad voor deze keuze.',
   'error.unavailable': 'Dit product of deze optie is niet meer beschikbaar.',
@@ -197,7 +215,7 @@ export const nl = {
   'demo.noEvents': 'Nog geen activiteit.',
 
   // Footer
-  'footer.photoCredits': 'Fotobronnen',
+  'footer.photoCredits': 'Over onze beelden',
 };
 
 export type TranslationKey = keyof typeof nl;
