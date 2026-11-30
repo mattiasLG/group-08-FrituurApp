@@ -124,4 +124,38 @@ public class OrderTests
             order.DomainEvents,
             e => e is PaymentRequestedEvent);
     }
+
+
+    [Fact]
+public void CancelOrder_WhenPending_ShouldSetCancelledStatus()
+{
+    var order = CreateTestOrder();
+
+    order.SetOrderStatus(OrderStatus.Cancelled);
+
+    Assert.Equal(OrderStatus.Cancelled, order.Status);
+}
+
+[Fact]
+public void CancelOrder_WhenPreparing_ShouldThrowException()
+{
+    var order = CreateTestOrder();
+
+    order.SetOrderStatus(OrderStatus.Preparing);
+
+    Assert.Throws<InvalidOperationException>(() =>
+        order.SetOrderStatus(OrderStatus.Cancelled));
+}
+
+[Fact]
+public void CancelledOrder_CannotChangeToPreparing()
+{
+    var order = CreateTestOrder();
+
+    order.SetOrderStatus(OrderStatus.Cancelled);
+
+    Assert.Throws<InvalidOperationException>(() =>
+        order.SetOrderStatus(OrderStatus.Preparing));
+}
+
 }
