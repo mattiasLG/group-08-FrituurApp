@@ -11,28 +11,193 @@ export const en: Record<TranslationKey, string> = {
   'app.welcome': 'Welcome! What would you like?',
 
   // Navigation
-  'nav.menu': 'Menu',
   'nav.cart': 'Basket',
+  'nav.menu': 'Menu',
   'nav.orders': 'Orders',
+  'nav.kitchen': 'Kitchen',
+  'nav.admin': 'Admin',
+  'nav.demo': 'Demo',
   'nav.login': 'Log in',
-  'nav.logout': 'Log out',
+  'nav.logout': 'Sign out',
 
-  // Common buttons
+  // Accessibility
+  'a11y.skipContent': 'Skip to content',
+  'a11y.navigation': 'Main navigation',
+  'a11y.decreaseQuantity': 'Decrease quantity of',
+  'a11y.increaseQuantity': 'Increase quantity of',
+
+  // Common
   'common.add': 'Add',
-  'common.remove': 'Remove',
-  'common.cancel': 'Cancel',
-  'common.close': 'Close',
   'common.save': 'Save',
   'common.search': 'Search',
-  'common.retry': 'Try again',
-
-  // Status
-  'common.loading': 'One moment…',
   'common.error': 'Something went wrong. Please try again.',
+  'common.retry': 'Try again',
+  'common.remove': 'Remove',
+  'common.close': 'Close',
+  'common.refresh': 'Refresh',
+  'common.cancel': 'Cancel',
+  'common.collapse': 'Collapse',
+  'common.expand': 'Expand',
+  'common.loading': 'One moment…',
+
+  // Pagination
+  'pagination.previous': 'Previous',
+  'pagination.next': 'Next',
+  'pagination.page': 'Page',
+  'pagination.of': 'of',
+
+  // Home page
+  'home.hero': 'Belgian fries.',
+  'home.heroAccent': 'Done right.',
+  'home.intro': 'Golden fries, Belgian classics and your favourite sauce. What will it be today?',
+  'home.browse': 'Explore the menu',
+  'home.pickup': 'Freshly prepared · for pickup',
+  'home.prototype': 'PROTOTYPE · no real orders',
+  'home.favourites': 'THE CLASSICS & YOUR FAVOURITES',
+  'home.orderOnline': 'Hungry for something good?',
+
+  // Menu
+  'menu.productsFound': 'products found',
+  'menu.search': 'What are you craving?',
+  'menu.loading': 'Loading the menu…',
+  'menu.noResults': 'No snacks found. Try a different search.',
+  'menu.reset': 'Show everything',
+
+  // Categories
+  'category.all': 'All',
+  'category.fries': 'Fries',
+  'category.snacks': 'Snacks',
+  'category.burgers': 'Burgers',
+  'category.drinks': 'Drinks',
+  'category.sauces': 'Sauces',
+
+  // Product
+  'product.quantity': 'Quantity',
+  'product.chooseBetween': 'Choose between',
+  'product.choose': 'Choose +',
+  'product.quickAdd': 'Add +',
+  'product.soldOut': 'Sold out for now',
+  'product.variant': 'Size',
+  'product.addToCart': 'Add to basket',
+
+  // Allergens
+  'allergen.title': 'Allergens',
+  'allergen.unknown': 'Not verified',
+  'allergen.gluten': 'Gluten',
+  'allergen.milk': 'Milk',
+  'allergen.egg': 'Egg',
+  'allergen.mustard': 'Mustard',
+  'allergen.soy': 'Soy',
+  'allergen.sesame': 'Sesame',
+
+  // Fries calculator
+  'calculator.title': 'Fries for the whole table',
+  'calculator.hint': 'Allow one small portion per person. Appetites may vary.',
+  'calculator.people': 'People',
+  'calculator.portions': 'small portions',
+  'calculator.addPortions': 'Choose your fries',
 
   // Basket
+  'cart.added': 'added to basket. Item count:',
+  'cart.removed': 'removed from basket',
+  'cart.loginToCheckout': 'Log in before checking out.',
   'cart.title': 'Your basket',
-  'cart.empty': 'Your basket is empty.',
+  'cart.checkout': 'Continue to demo payment',
+  'cart.empty': 'Your fries adventure starts here.',
+  'cart.emptyHint': 'Pick something tasty from the menu.',
   'cart.total': 'Total',
-  'cart.checkout': 'Check out',
+  'cart.discount': 'Fries + drink discount',
+  'cart.combo': 'Fries + drink? Save €0.50 per pair.',
+
+  // Payment
+  'payment.success': 'Demo payment successful. Your order is below.',
+  'payment.failed': 'Demo payment failed. You can order again.',
+
+  // Orders
+  'order.none': 'No orders yet. Time for fries?',
+  'order.reorder': 'Order again',
+  'order.resumePayment': 'Resume payment',
+
+  // Order status
+  'orderStatus.PendingPayment': 'Awaiting payment',
+  'orderStatus.Confirmed': 'Order received',
+  'orderStatus.InPreparation': 'Preparing',
+  'orderStatus.Ready': 'Ready for pickup',
+  'orderStatus.Collected': 'Collected',
+  'orderStatus.Cancelled': 'Cancelled',
+
+  // Sharing
+  'share.share': 'Share',
+  'share.revoke': 'Revoke link',
+  'share.title': 'A basket to share',
+  'share.link': 'Your shared link',
+
+  // Account
+  'auth.welcome': 'GOOD TO SEE YOU',
+  'auth.register': 'Create account',
+  'auth.username': 'Username',
+  'auth.password': 'Password',
+  'auth.existingAccount': 'I already have an account',
+  'auth.credentialsHint': 'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
+
+  // Account types
+  'account.administrator': 'Administrator',
+  'account.customer': 'Customer account',
+
+  // Error messages
+  'error.network': 'That did not work. Check your connection and try again.',
+  'error.loginFailed': 'Incorrect username or password.',
+  'error.invalidCredentials': 'Use a valid username and a password of at least 10 characters.',
+  'error.usernameTaken': 'This username is already taken.',
+  'error.outOfStock': 'There is not enough stock for this selection.',
+  'error.unavailable': 'This product or option is no longer available.',
+  'error.menuChanged': 'The menu changed. Please select your items again.',
+  'error.invalidCart': 'Check your basket: maximum 20 per line and 30 lines.',
+  'error.optionLimit': 'Check the required options.',
+  'error.shareExpired': 'This shared basket has expired.',
+  'error.tooManyRequests': 'Too many requests. Please try again in a minute.',
+
+  // Admin
+  'admin.title': 'Manage & overview',
+  'admin.hint': 'Track performance and manage the visibility of your assortment.',
+  'admin.paidOrders': 'Paid orders',
+  'admin.revenue': 'Revenue',
+  'admin.manageMenu': 'Manage menu',
+  'admin.manageMenuHint': 'Products appear in the shop as soon as you make them available.',
+  'admin.availableProducts': 'Available products',
+  'admin.lowStock': 'Low stock',
+  'admin.search': 'Search products',
+  'admin.hidden': 'Hidden',
+  'admin.noProducts': 'No products found.',
+  'admin.available': 'Available',
+  'admin.inStock': 'in stock',
+
+  // Kitchen
+  'kitchen.start': 'Start preparing',
+  'kitchen.ready': 'Ready for pickup',
+  'kitchen.collect': 'Mark collected',
+  'kitchen.title': 'Everything under control.',
+  'kitchen.hint': 'Live overview of orders, batches and fryer baskets.',
+  'kitchen.fryerFree': 'Available',
+  'kitchen.frying': 'Frying',
+  'kitchen.startFryer': 'Start frying',
+  'kitchen.fryer': 'Fryer basket',
+  'kitchen.fryers': 'Fryer baskets',
+  'kitchen.batches': 'Cook together',
+  'kitchen.groups': 'groups',
+  'kitchen.activeOrders': 'Active orders',
+  'kitchen.readyOrders': 'Ready for pickup',
+  'kitchen.activeFryers': 'Active fryers',
+  'kitchen.processOrders': 'Process orders',
+  'kitchen.noBatches': 'All caught up. New orders will appear here.',
+
+  // Demo
+  'demo.simulateOrders': 'Simulate 8 orders',
+  'demo.title': 'Rush hour in one click.',
+  'demo.hint': 'Fill the kitchen with test orders or fast-forward time.',
+  'demo.events': 'Recent activity',
+  'demo.noEvents': 'No activity yet.',
+
+  // Footer
+  'footer.photoCredits': 'Photo credits',
 };
