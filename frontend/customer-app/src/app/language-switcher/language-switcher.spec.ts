@@ -4,6 +4,7 @@ import { LanguageService } from '../i18n/language.service';
 
 describe('LanguageSwitcher', () => {
   beforeEach(async () => {
+    sessionStorage.clear();
     await TestBed.configureTestingModule({
       imports: [LanguageSwitcher],
     }).compileComponents();

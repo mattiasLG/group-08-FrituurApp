@@ -9,3 +9,12 @@ export const LOCALES: Record<Language, string> = {
   nl: 'nl-BE',
   en: 'en',
 };
+
+/** Locale used for numbers and prices (euro). */
+export const NUMBER_LOCALES: Record<Language, string> = {
+  nl: 'nl-BE',
+  en: 'en-IE',
+};
+
+/** Text that comes with data (e.g. product names), in both languages. */
+export type LocalizedText = Record<Language, string>;

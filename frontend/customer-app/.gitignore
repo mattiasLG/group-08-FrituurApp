@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Manufacturer photos: local use only, never commit (see public/photo-credits.html)
+/public/assets/local/
