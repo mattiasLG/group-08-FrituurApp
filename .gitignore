@@ -529,3 +529,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Reference project (local only, never commit)
+/Frituur App/
