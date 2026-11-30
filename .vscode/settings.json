@@ -1,3 +1,23 @@
 {
-    "dotnet.defaultSolution": "FrituurApp.slnx"
+    "dotnet.defaultSolution": "FrituurApp.slnx",
+
+    // TypeScript IntelliSense for the Angular apps (overrides user settings that turn it off).
+    "typescript.validate.enable": true,
+    "typescript.suggest.enabled": true,
+    "typescript.suggest.autoImports": true,
+    "typescript.suggest.paths": true,
+    "typescript.suggest.includeCompletionsForImportStatements": true,
+    "typescript.suggest.completeJSDocs": true,
+    "typescript.suggestionActions.enabled": true,
+    "typescript.updateImportsOnFileMove.enabled": "prompt",
+    "typescript.tsserver.useSyntaxServer": "auto",
+
+    // The project formats with Prettier (see frontend/*/.prettierrc), not the TypeScript formatter.
+    "typescript.format.semicolons": "ignore",
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
 }
