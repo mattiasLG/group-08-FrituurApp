@@ -1,4 +1,4 @@
-import { Language } from './Language';
+import { Language } from './language';
 
 export const TRANSLATIONS: Record<string, Record<Language, string>> = {
     'language.label': {nl: 'Taal', en: 'Language'},
