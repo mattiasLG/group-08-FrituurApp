@@ -146,12 +146,11 @@ export class MenuPage {
       }
     };
     frame = requestAnimationFrame(update);
-    const observer = this.observeHeadings(root);
+    this.observeCatalogReveals(sections);
     this.destroyRef.onDestroy(() => {
       cancelAnimationFrame(frame);
       this.lenis?.destroy();
       heroResize?.disconnect();
-      observer?.disconnect();
       pageLifetime.abort();
       delete documentRoot.dataset['navTheme'];
     });
@@ -189,24 +188,32 @@ export class MenuPage {
     }, options);
   }
 
-  private observeHeadings(root: HTMLElement): IntersectionObserver | undefined {
+  private observeCatalogReveals(catalog: HTMLElement): void {
     if (typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        });
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
       },
-      { threshold: 0, rootMargin: '0px 0px -15% 0px' },
+      { rootMargin: '0px 0px -6% 0px' },
     );
-    root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => {
-      element.classList.add('will-reveal');
-      observer.observe(element);
+    const observePending = () => {
+      observer.disconnect();
+      catalog.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((element) => {
+        element.classList.add('will-reveal');
+        observer.observe(element);
+      });
+    };
+    observePending();
+    const changes = new MutationObserver(observePending);
+    changes.observe(catalog, { childList: true, subtree: true });
+    this.destroyRef.onDestroy(() => {
+      changes.disconnect();
+      observer.disconnect();
     });
-    return observer;
   }
 
   protected finishIntro(event: AnimationEvent): void {

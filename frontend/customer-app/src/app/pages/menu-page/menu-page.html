@@ -74,7 +74,13 @@
       </div>
       <div class="product-grid" [class.product-grid--compact]="section.products.length < 3">
         @for (product of section.products; track product.id) {
-          <article class="product-card" [class.unavailable]="isSoldOut(product)">
+          <article
+            class="product-card"
+            [class.unavailable]="isSoldOut(product)"
+            data-menu-motion
+            data-reveal="product"
+            [style.--reveal-delay]="(($index % 4) * 45) + 'ms'"
+          >
             <button
               class="product-open"
               type="button"
