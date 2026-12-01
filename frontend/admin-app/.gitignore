@@ -43,5 +43,8 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Reference study assets: local preview only
+# Local reference studies only; shared website assets live in ../design/assets/
 /public/assets/local/
+
+# Generated copy of ../design/assets; prepared by npm scripts
+/.generated-assets/

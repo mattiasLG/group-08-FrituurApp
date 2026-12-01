@@ -26,6 +26,6 @@ export function burgerPhoto(product: Product, removed: readonly string[] = []): 
     .filter((id) => BURGER_OPTIONS[product.id]?.some((option) => option.id === id))
     .sort();
   return product.category === 'burgers' && ids.length
-    ? `/assets/local/dorve/variants/${product.id}--without-${ids.join('-')}.webp`
+    ? `/assets/dorve/variants/${product.id}--without-${ids.join('-')}.webp`
     : product.image;
 }

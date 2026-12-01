@@ -1,7 +1,7 @@
 /* Frites Atelier study: shared across the customer, kitchen and admin apps. */
 @font-face {
   font-family: Atelier Sans;
-  src: url("/assets/local/atelier/gotham-book.otf") format("opentype");
+  src: url("/assets/fonts/gotham-book.otf") format("opentype");
   font-weight: 400;
   font-display: swap;
   /* The reference font's nonbreaking space is too wide for localized prices. */
@@ -9,14 +9,14 @@
 }
 @font-face {
   font-family: Atelier Sans;
-  src: url("/assets/local/atelier/gotham-medium.otf") format("opentype");
+  src: url("/assets/fonts/gotham-medium.otf") format("opentype");
   font-weight: 500 900;
   font-display: swap;
   unicode-range: U+0000-009F, U+00A1-202E, U+2030-10FFFF;
 }
 @font-face {
   font-family: Atelier Serif;
-  src: url("/assets/local/atelier/mackinac.woff2") format("woff2");
+  src: url("/assets/fonts/mackinac.woff2") format("woff2");
   font-weight: 400 900;
   font-display: swap;
 }

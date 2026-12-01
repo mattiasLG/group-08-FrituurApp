@@ -38,7 +38,7 @@ describe('App', () => {
     const cards = page.querySelectorAll('.product-card');
     expect(cards.length).toBe(PRODUCTS.length);
     expect(page.querySelector('.product-card img')?.getAttribute('src')).toBe(
-      '/assets/local/dorve/menu/fries.webp',
+      '/assets/dorve/menu/fries.webp',
     );
     expect(page.querySelector('.hero h1')?.textContent).toContain('Frituur zoals');
   });

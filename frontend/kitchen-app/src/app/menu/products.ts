@@ -30,10 +30,10 @@ export const PLACEHOLDER_IMAGE = '/assets/products/placeholder.svg';
 
 /**
  * Original Dorvé menu photography, generated individually for every product.
- * Image assets remain local while the design is being reviewed.
+ * Shared assets are versioned in frontend/design/assets and prepared by npm scripts.
  */
 function image(id: string): string {
-  return `/assets/local/dorve/menu/${id}.webp`;
+  return `/assets/dorve/menu/${id}.webp`;
 }
 
 function snack(
