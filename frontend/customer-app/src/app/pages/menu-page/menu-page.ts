@@ -21,6 +21,7 @@ import {
   ProductCategory,
 } from '../../menu/products';
 import { MANUFACTURER_INFORMATION } from '../../menu/food-information';
+import { DEMO_INGREDIENTS } from '../../menu/demo-ingredients';
 
 /**
  * Atelier design study with the existing Dorvé seed menu.
@@ -45,6 +46,7 @@ export class MenuPage {
   protected readonly removedIngredients = signal<readonly string[]>([]);
   protected readonly products = PRODUCTS;
   protected readonly foodInformation = MANUFACTURER_INFORMATION;
+  protected readonly demoIngredients = DEMO_INGREDIENTS;
   protected readonly categories = CATEGORIES;
   protected readonly selectedCategory = signal<'all' | ProductCategory>('all');
   protected readonly query = signal('');

@@ -1165,6 +1165,12 @@ select {
   margin: 12px 0 0;
   color: var(--muted);
 }
+.product-food-info .food-info-provenance {
+  color: var(--muted);
+}
+.product-dialog-content .product-food-info .food-info-traces {
+  margin-top: 12px;
+}
 .product-allergens {
   display: flex;
   flex-wrap: wrap;

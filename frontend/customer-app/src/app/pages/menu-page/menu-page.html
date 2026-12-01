@@ -134,35 +134,49 @@
         <details class="product-food-info">
           <summary>{{ 'foodInfo.title' | t }}</summary>
           @let foodInfo = foodInformation[product.id];
-          <h3>{{ 'allergen.title' | t }}</h3>
-          @if (foodInfo?.allergens; as allergens) {
-            <p>{{ 'foodInfo.manufacturerAllergens' | t }}</p>
-            <ul class="product-allergens">
-              @for (allergen of allergens; track allergen) {
-                <li>{{ 'allergen.' + allergen | t }}</li>
-              }
-            </ul>
-          } @else {
-            <p>{{ 'allergen.unknown' | t }}</p>
-            @if (product.allergens.length > 0 && !product.allergens.includes('unknown')) {
-              <p>{{ 'foodInfo.demoAllergens' | t }}</p>
-              <ul class="product-allergens">
-                @for (allergen of product.allergens; track allergen) {
-                  <li>{{ 'allergen.' + allergen | t }}</li>
-                }
-              </ul>
-            }
-          }
           <h3>{{ (foodInfo ? 'foodInfo.ingredientsSummary' : 'foodInfo.ingredients') | t }}</h3>
           @if (foodInfo) {
+            @if (foodInfo.exampleLabel) {
+              <p class="food-info-provenance">{{ 'foodInfo.exampleLabel' | t }}</p>
+            }
             <p>{{ i18n.text(foodInfo.composition) }}</p>
             <p>
               <a [href]="foodInfo.source" target="_blank" rel="noopener noreferrer">
                 {{ 'foodInfo.source' | t }}
               </a>
             </p>
+          } @else if (demoIngredients[product.id]; as composition) {
+            <p class="food-info-provenance">{{ 'foodInfo.demoIngredients' | t }}</p>
+            <p>{{ i18n.text(composition) }}</p>
           } @else {
             <p>{{ 'foodInfo.ingredientsUnknown' | t }}</p>
+          }
+          <h3>{{ 'allergen.title' | t }}</h3>
+          @if (!foodInfo?.allergens || foodInfo?.exampleLabel) {
+            <p>{{ 'allergen.unknown' | t }}</p>
+          }
+          @if (foodInfo?.allergens; as allergens) {
+            <p>{{ (foodInfo?.exampleLabel ? 'foodInfo.labelAllergens' : 'foodInfo.manufacturerAllergens') | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of allergens; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          } @else if (!foodInfo && product.allergens.length > 0 && !product.allergens.includes('unknown')) {
+            <p>{{ 'foodInfo.demoAllergens' | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of product.allergens; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          }
+          @if (foodInfo?.mayContain; as traces) {
+            <p class="food-info-traces">{{ 'foodInfo.traces' | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of traces; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
           }
           @if (product.category === 'burgers') {
             <p>{{ 'foodInfo.customisation' | t }}</p>
