@@ -52,9 +52,9 @@ public sealed class PlaceOrderUseCase(
 
             var orderItem = OrderItem.Create(
                 catalogItem.ItemId,
-                catalogItem.Name,
-                catalogItem.Description,
-                catalogItem.Ingredients,
+                ToLocalizedText(catalogItem.Name),
+                ToLocalizedText(catalogItem.Description),
+                ToLocalizedText(catalogItem.Ingredients),
                 Money.Create(catalogItem.Price),
                 catalogItem.StockQuantity,
                 requestedItem.Quantity,
@@ -90,4 +90,24 @@ public sealed class PlaceOrderUseCase(
             order.Status);
     }
 
+    private static LocalizedText ToLocalizedText(
+        IReadOnlyDictionary<string, string> translations)
+    {
+        var values = new Dictionary<Language, string>();
+
+        foreach (var translation in translations)
+        {
+            if (!Enum.TryParse<Language>(
+                translation.Key,
+                ignoreCase: true,
+                out var language))
+            {
+                continue;
+            }
+
+            values[language] = translation.Value;
+        }
+
+        return LocalizedText.Create(values);
+    }
 }

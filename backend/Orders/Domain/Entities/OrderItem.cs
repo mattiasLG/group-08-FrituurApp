@@ -7,11 +7,11 @@ public sealed class OrderItem
 {
     public Guid InventoryItemId { get; private set; }
 
-    public string Name { get; private set; }
+    public LocalizedText Name { get; private set; }
 
-    public string Description { get; private set; }
+    public LocalizedText Description { get; private set; }
 
-    public string Ingredients { get; private set; }
+    public LocalizedText Ingredients { get; private set; }
 
     public Money Price { get; private set; }
 
@@ -39,9 +39,9 @@ public sealed class OrderItem
 
     private OrderItem(
         Guid inventoryItemId,
-        string name,
-        string description,
-        string ingredients,
+        LocalizedText name,
+        LocalizedText description,
+        LocalizedText ingredients,
         Money price,
         int stockQuantity,
         int quantity,
@@ -62,9 +62,9 @@ public sealed class OrderItem
 
     public static OrderItem Create(
         Guid inventoryItemId,
-        string name,
-        string description,
-        string ingredients,
+        LocalizedText name,
+        LocalizedText description,
+        LocalizedText ingredients,
         Money price,
         int stockQuantity,
         int quantity,
@@ -74,12 +74,9 @@ public sealed class OrderItem
         if (inventoryItemId == Guid.Empty)
             throw new ArgumentException("Inventory item ID is required.");
 
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Name is required.", nameof(name));
-        if (string.IsNullOrWhiteSpace(description))
-            throw new ArgumentException("Description is required.", nameof(description));
-        if (string.IsNullOrWhiteSpace(ingredients))
-            throw new ArgumentException("Ingredients are required.", nameof(ingredients));
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(description);
+        ArgumentNullException.ThrowIfNull(ingredients);
         ArgumentNullException.ThrowIfNull(price);
         ArgumentNullException.ThrowIfNull(allergens);
 

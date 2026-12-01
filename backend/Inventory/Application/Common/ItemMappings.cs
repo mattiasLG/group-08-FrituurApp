@@ -1,5 +1,4 @@
 using FrituurApp.Inventory.Application.DTOs;
-using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Entities;
 using FrituurApp.Inventory.Shared.IntegrationEvents;
 
@@ -32,9 +31,9 @@ internal static class ItemMappings
 
     public static CatalogItemSnapshot ToSnapshot(this Item item) => new(
         item.Id,
-        item.Name.Get(Language.Nl),
-        item.Description.Get(Language.Nl),
-        item.Ingredients.Get(Language.Nl),
+        LocalizedTextMapper.ToDictionary(item.Name),
+        LocalizedTextMapper.ToDictionary(item.Description),
+        LocalizedTextMapper.ToDictionary(item.Ingredients),
         item.Price.Amount,
         AllergenNames(item),
         item.StockQuantity,
