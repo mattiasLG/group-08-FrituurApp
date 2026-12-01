@@ -19,6 +19,28 @@ import { Component } from '@angular/core';
       >
     </span>
   `,
-  styles: ':host { display: inline-flex; }',
+  styles: `
+    :host {
+      display: inline-flex;
+    }
+
+    :host(.intro-brand) .brand-lockup {
+      flex-direction: column;
+      gap: clamp(0.65rem, 2svh, 1.15rem);
+    }
+
+    :host(.intro-brand) .brand-symbol {
+      width: clamp(4.5rem, 10svh, 6.5rem);
+      height: auto;
+    }
+
+    :host(.intro-brand) .brand-name {
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+    }
+
+    :host(.intro-brand) .brand-caption {
+      font-size: 0.8rem;
+    }
+  `,
 })
 export class BrandLogo {}

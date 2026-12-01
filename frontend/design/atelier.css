@@ -342,15 +342,15 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   color: var(--cream);
   background: var(--green);
   text-align: center;
-  transform: translateY(var(--hero-shift, 0px));
   isolation: isolate;
   overflow: hidden;
 }
 .hero-image {
   position: absolute;
   inset: 0;
-  height: 130svh;
   z-index: -2;
+  transform: translate3d(0, calc(var(--hero-progress, 0) * -12svh), 0) scale(1.13);
+  transform-origin: center top;
 }
 .hero .hero-image img {
   display: block;
@@ -375,12 +375,14 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   inset: 0;
   z-index: -1;
   background: #000;
-  opacity: var(--hero-shade, 0);
+  opacity: calc(var(--hero-progress, 0) * 0.42);
   pointer-events: none;
 }
 .hero-content {
   width: 100%;
   max-width: 1050px;
+  transform: translate3d(0, calc(var(--hero-progress, 0) * -26svh), 0);
+  opacity: clamp(0, calc((0.93 - var(--hero-progress, 0)) * 2.1), 1);
 }
 .hero .eyebrow {
   margin: 0 0 28px;
@@ -433,7 +435,9 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   position: relative;
   z-index: 2;
   background: var(--cream);
-  transform: scaleX(var(--section-scale, 1));
+}
+.menu-sections.is-opening {
+  transform: scaleX(var(--catalog-scale, 1));
   transform-origin: center top;
 }
 .catalog-toolbar {
@@ -1578,22 +1582,11 @@ select {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  :where(:not([data-menu-motion], [data-menu-motion] *)),
+  :where(:not([data-menu-motion], [data-menu-motion] *))::before,
+  :where(:not([data-menu-motion], [data-menu-motion] *))::after {
     animation: none !important;
     transition: none !important;
-  }
-  .hero {
-    position: relative;
-    transform: none;
-  }
-  .menu-sections {
-    transform: none;
-  }
-  .will-reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 

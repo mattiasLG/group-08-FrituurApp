@@ -1,4 +1,19 @@
-﻿<section class="hero" aria-labelledby="hero-title">
+﻿@if (intro() !== 'off') {
+  <div
+    class="menu-intro brand"
+    data-menu-motion
+    [class.is-leaving]="intro() === 'leaving'"
+    (animationend)="finishIntro($event)"
+    aria-hidden="true"
+  >
+    <div class="menu-intro-mark">
+      <app-brand-logo class="intro-brand" />
+      <span class="menu-intro-track"></span>
+    </div>
+  </div>
+}
+
+<section class="hero" data-menu-motion [class.is-intro-loading]="intro() === 'loading'" aria-labelledby="hero-title">
   <div class="hero-image">
     <img
       src="/assets/dorve/hero.webp"
@@ -53,7 +68,7 @@
   </div>
   @for (section of sections(); track section.category) {
     <section class="food-section" [attr.aria-labelledby]="'heading-' + section.category">
-      <div class="food-section-heading" data-reveal>
+      <div class="food-section-heading" data-menu-motion data-reveal>
         <h2 [id]="'heading-' + section.category">{{ 'category.' + section.category | t }}</h2>
         <p>{{ 'design.' + section.category + 'Intro' | t }}</p>
       </div>
