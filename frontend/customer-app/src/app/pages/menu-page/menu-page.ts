@@ -8,11 +8,13 @@
   inject,
   signal,
 } from '@angular/core';
+import { Router } from '@angular/router';
 import Lenis from 'lenis';
 import { CartService, MAX_QUANTITY, PORTIONS, PortionSize } from '../../cart/cart.service';
 import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
 import { LanguageService } from '../../i18n/language.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
+import { BrandLogo } from '../../layout/brand-logo';
 import {
   CATEGORIES,
   PLACEHOLDER_IMAGE,
@@ -27,13 +29,20 @@ import {
  */
 @Component({
   selector: 'app-menu-page',
-  imports: [TranslatePipe],
+  imports: [BrandLogo, TranslatePipe],
   templateUrl: './menu-page.html',
+  styleUrl: './menu-page.css',
 })
 export class MenuPage {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly zone = inject(NgZone);
+  private readonly navigation = inject(Router).currentNavigation();
+  protected readonly intro = signal<'loading' | 'leaving' | 'off'>(
+    this.navigation?.previousNavigation === null && !this.navigation.extractedUrl.fragment
+      ? 'loading'
+      : 'off',
+  );
   protected readonly i18n = inject(LanguageService);
   protected readonly cart = inject(CartService);
   protected readonly portions = PORTIONS;
@@ -76,84 +85,145 @@ export class MenuPage {
   }
 
   private startMotion(): void {
-    if (typeof window.matchMedia !== 'function' || typeof IntersectionObserver === 'undefined')
-      return;
     const root = this.host.nativeElement;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const hero = root.querySelector<HTMLElement>('.hero');
-    const sections = root.querySelector<HTMLElement>('.menu-sections');
+    const hero = root.querySelector<HTMLElement>('.hero')!;
+    const sections = root.querySelector<HTMLElement>('#catalog')!;
+    const image = hero.querySelector<HTMLImageElement>('.hero-image img')!;
+    const pageLifetime = new AbortController();
     let frame = 0;
-    const stop = () => {
-      this.lenis?.destroy();
-      this.lenis = undefined;
+    let lastScroll = -1;
+    let lastProgress = -1;
+    let catalogStart = 0;
+    let heroHeight = 1;
+    let catalogOffset = 0;
+    const measure = () => {
+      heroHeight = Math.max(1, hero.offsetHeight);
+      catalogStart = sections.getBoundingClientRect().top + window.scrollY;
+      const scrollPadding = getComputedStyle(document.documentElement).scrollPaddingTop;
+      catalogOffset = Number.parseFloat(scrollPadding) || 0;
+      lastScroll = -1;
     };
-    const configure = () => {
-      stop();
-      if (!reduced.matches)
-        this.lenis = new Lenis({
-          lerp: 0.1,
-          wheelMultiplier: 0.7,
-          syncTouch: false,
-          anchors: { offset: -90 },
-          prevent: (node) =>
-            !!document.querySelector('.navigation-open, dialog[open]') ||
-            !!node.closest('[data-lenis-prevent]'),
-        });
-    };
-    configure();
-    reduced.addEventListener('change', configure);
+    if (this.intro() === 'loading') {
+      if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: 'instant' });
+      this.startIntro(image, pageLifetime.signal);
+    }
+    // Keep the hero animation available on every device. Lenis only smooths wheel input.
+    let heroResize: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      this.lenis = new Lenis({
+        lerp: 0.055,
+        wheelMultiplier: 0.7,
+        syncTouch: false,
+        prevent: (node) =>
+          !!document.querySelector('.site-menu.is-open, dialog[open]') ||
+          !!node.closest('[data-lenis-prevent]'),
+      });
+      heroResize = new ResizeObserver(measure);
+      heroResize.observe(hero);
+    }
+    measure();
+    window.addEventListener('resize', measure, { signal: pageLifetime.signal });
+    const documentRoot = document.documentElement;
     const update = (time: number) => {
       this.lenis?.raf(time);
-      const height = window.innerHeight;
-      const progress = Math.max(0, Math.min(1, window.scrollY / height));
-      hero?.style.setProperty(
-        '--hero-shift',
-        reduced.matches ? '0px' : `${-0.3 * height * progress}px`,
-      );
-      hero?.style.setProperty('--hero-shade', String(reduced.matches ? 0 : progress * 0.6));
-      if (sections) {
-        const entering = Math.max(
-          0,
-          Math.min(1, (height - sections.getBoundingClientRect().top) / (height * 0.3)),
-        );
-        sections.style.setProperty(
-          '--section-scale',
-          String(reduced.matches ? 1 : 0.9 + entering * 0.1),
-        );
-      }
-      document.documentElement.dataset['navTheme'] =
-        window.scrollY > height - 85 ? 'light' : 'dark';
       frame = requestAnimationFrame(update);
+      const scroll = window.scrollY;
+      if (scroll === lastScroll) return;
+      lastScroll = scroll;
+      const catalogTop = catalogStart - scroll;
+      const theme = catalogTop <= catalogOffset + 1 ? 'light' : 'dark';
+      if (documentRoot.dataset['navTheme'] !== theme) documentRoot.dataset['navTheme'] = theme;
+
+      const progress = Math.max(0, Math.min(1, (heroHeight - catalogTop) / heroHeight));
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+      hero.style.setProperty('--hero-progress', String(progress));
+      // Expand early and release the catalog transform before the product grid moves into view.
+      const remaining = Math.max(0, 1 - progress / 0.34);
+      sections.classList.toggle('is-opening', remaining > 0);
+      if (remaining > 0) {
+        sections.style.setProperty('--catalog-scale', String(1 - 0.1 * remaining ** 3));
+      }
     };
     frame = requestAnimationFrame(update);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0, rootMargin: '0px 0px -15% 0px' },
-    );
-    root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => {
-      element.classList.add('will-reveal');
-      observer.observe(element);
-    });
+    this.observeCatalogReveals(sections);
     this.destroyRef.onDestroy(() => {
       cancelAnimationFrame(frame);
-      stop();
-      observer.disconnect();
-      reduced.removeEventListener('change', configure);
-      delete document.documentElement.dataset['navTheme'];
+      this.lenis?.destroy();
+      heroResize?.disconnect();
+      pageLifetime.abort();
+      delete documentRoot.dataset['navTheme'];
     });
+  }
+
+  private startIntro(image: HTMLImageElement, pageLifetime: AbortSignal): void {
+    const introListeners = new AbortController();
+    const options = { signal: introListeners.signal };
+    const reveal = () => {
+      if (this.intro() === 'loading') this.intro.set('leaving');
+      cleanup();
+    };
+    const timeout = window.setTimeout(reveal, 1400);
+    const earliest = window.setTimeout(() => {
+      if (image.complete) reveal();
+      else {
+        image.addEventListener('load', reveal, options);
+        image.addEventListener('error', reveal, options);
+      }
+    }, 850);
+    const cleanup = () => {
+      clearTimeout(earliest);
+      clearTimeout(timeout);
+      introListeners.abort();
+    };
+    const skip = () => {
+      this.intro.set('off');
+      cleanup();
+    };
+    pageLifetime.addEventListener('abort', cleanup, options);
+    window.addEventListener('pointerdown', skip, options);
+    window.addEventListener('focusin', skip, options);
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 0) skip();
+    }, options);
+  }
+
+  private observeCatalogReveals(catalog: HTMLElement): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px' },
+    );
+    const observePending = () => {
+      observer.disconnect();
+      catalog.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((element) => {
+        element.classList.add('will-reveal');
+        observer.observe(element);
+      });
+    };
+    observePending();
+    const changes = new MutationObserver(observePending);
+    changes.observe(catalog, { childList: true, subtree: true });
+    this.destroyRef.onDestroy(() => {
+      changes.disconnect();
+      observer.disconnect();
+    });
+  }
+
+  protected finishIntro(event: AnimationEvent): void {
+    if (event.target === event.currentTarget && this.intro() === 'leaving') this.intro.set('off');
   }
 
   protected browse(event: Event): void {
     if (!this.lenis) return;
     event.preventDefault();
-    this.lenis.scrollTo('#catalog', { offset: -75, duration: 1.4 });
+    this.lenis.scrollTo('#catalog', { duration: 1.4 });
   }
 
   protected search(event: Event): void {
