@@ -259,6 +259,20 @@ export const PRODUCTS: readonly Product[] = [
     allergens: ['gluten', 'egg', 'mustard', 'sesame'],
     image: image('bicky'),
   },
+  {
+    id: 'stoofburger',
+    name: { nl: 'Dorvé Stoofburger', en: 'Dorvé Beef Stew Burger' },
+    description: {
+      nl: 'Dorvé-special met langzaam gegaard rundstoofvlees, ingelegde rode ui en krokante uitjes op een geroosterd broodje.',
+      en: 'Dorvé special with slow-braised beef, pickled red onion and crispy onions on a toasted bun.',
+    },
+    category: 'burgers',
+    priceCents: 890,
+    stock: 15,
+    available: true,
+    allergens: ['gluten', 'mustard'],
+    image: image('stoofburger'),
+  },
   snack(
     'croquette',
     { nl: 'Kaaskroketten · 2 stuks', en: 'Cheese croquettes · 2 pieces' },

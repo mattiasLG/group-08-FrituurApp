@@ -37,6 +37,10 @@ export const DEMO_INGREDIENTS: Readonly<Record<string, LocalizedText | undefined
     'Tarwebroodje, rundvlees, cheddar, sla, tomaat en burgersaus (mayonaise, ketchup en mosterd).',
     'Wheat bun, beef, cheddar, lettuce, tomato and burger sauce (mayonnaise, ketchup and mustard).',
   ),
+  stoofburger: example(
+    'Geroosterd tarwebroodje, rundstoofvlees (rundvlees, donker bier, runderbouillon, ui, mosterd, tijm en laurier), rode ui ingelegd in azijn met suiker en zout, en krokante uitjes (ui, tarwebloem en olie).',
+    'Toasted wheat bun, beef stew (beef, dark beer, beef stock, onion, mustard, thyme and bay leaf), red onion pickled in vinegar with sugar and salt, and crispy onions (onion, wheat flour and oil).',
+  ),
   croquette: example(
     'Kaas, melk, boter, tarwebloem, ei, paneermeel en nootmuskaat.',
     'Cheese, milk, butter, wheat flour, egg, breadcrumbs and nutmeg.',

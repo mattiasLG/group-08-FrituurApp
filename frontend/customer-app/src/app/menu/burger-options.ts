@@ -5,7 +5,7 @@ export interface BurgerOption {
   id: string;
   name: LocalizedText;
 }
-export const BURGER_OPTIONS: Readonly<Record<string, readonly BurgerOption[]>> = {
+export const BURGER_OPTIONS: Readonly<Record<string, readonly BurgerOption[] | undefined>> = {
   burger: [
     { id: 'cheese', name: { nl: 'Cheddar', en: 'Cheddar' } },
     { id: 'lettuce', name: { nl: 'Sla', en: 'Lettuce' } },

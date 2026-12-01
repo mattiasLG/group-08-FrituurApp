@@ -3,7 +3,7 @@
 Alle drie de Angular-apps gebruiken `atelier.css` en dezelfde definitieve assets:
 
 - `assets/dorve/hero.webp`: heroafbeelding.
-- `assets/dorve/menu/`: 52 productfoto's.
+- `assets/dorve/menu/`: 53 productfoto's.
 - `assets/dorve/variants/`: 46 burgerfoto's voor de ingrediëntenkeuzes.
 - `assets/fonts/`: de drie lettertypebestanden.
 - `photo-prompts.json`: prompts en relatieve bestandspaden voor de gegenereerde foto's.

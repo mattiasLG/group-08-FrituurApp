@@ -507,10 +507,11 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   gap: 48px var(--product-gap);
 }
 .product-grid.product-grid--compact {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --compact-columns: min(var(--compact-product-count, 2), var(--catalog-columns));
+  grid-template-columns: repeat(var(--compact-columns), minmax(0, 1fr));
   max-width: calc(
-    (100% - (var(--catalog-columns) - 1) * var(--product-gap)) * 2 /
-      var(--catalog-columns) + var(--product-gap)
+    (100% + var(--product-gap)) * var(--compact-columns) / var(--catalog-columns) -
+      var(--product-gap)
   );
   margin-inline: auto;
 }

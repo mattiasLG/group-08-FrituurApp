@@ -57,7 +57,11 @@
         <h2 [id]="'heading-' + section.category">{{ 'category.' + section.category | t }}</h2>
         <p>{{ 'design.' + section.category + 'Intro' | t }}</p>
       </div>
-      <div class="product-grid" [class.product-grid--compact]="section.products.length < 3">
+      <div
+        class="product-grid"
+        [class.product-grid--compact]="section.products.length <= 3"
+        [style.--compact-product-count]="section.products.length"
+      >
         @for (product of section.products; track product.id) {
           <article class="product-card" [class.unavailable]="isSoldOut(product)">
             <button
@@ -113,6 +117,7 @@
     ×
   </button>
   @if (selectedProduct(); as product) {
+    @let toppings = burgerOptions[product.id] ?? [];
     <div class="product-dialog-content">
       <div class="dialog-photo-wrapper">
         @for (photo of [productPhoto(product, removedIngredients())]; track photo) {
@@ -178,7 +183,7 @@
               }
             </ul>
           }
-          @if (product.category === 'burgers') {
+          @if (toppings.length) {
             <p>{{ 'foodInfo.customisation' | t }}</p>
           }
           <p>{{ 'foodInfo.check' | t }}</p>
@@ -202,11 +207,11 @@
             }
           </fieldset>
         }
-        @if (product.category === 'burgers') {
+        @if (toppings.length) {
           <fieldset class="burger-options">
             <legend>{{ 'burger.ingredients' | t }}</legend>
             <p>{{ 'burger.hint' | t }}</p>
-            @for (option of burgerOptions[product.id]; track option.id) {
+            @for (option of toppings; track option.id) {
               <label class="burger-option">
                 <input
                   type="checkbox"
