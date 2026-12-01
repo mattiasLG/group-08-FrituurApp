@@ -1140,6 +1140,45 @@ select {
     500 1.25rem/1.3 Arial,
     sans-serif;
 }
+.product-food-info {
+  margin: 20px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+.product-food-info summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.product-food-info summary:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
+}
+.product-food-info h3 {
+  margin: 16px 0 6px;
+  font-size: 0.9375rem;
+}
+.product-dialog-content .product-food-info p {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+}
+.product-dialog-content .product-food-info p:last-child {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+.product-allergens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.product-allergens li {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
 .dialog-add {
   display: block;
   width: 100%;

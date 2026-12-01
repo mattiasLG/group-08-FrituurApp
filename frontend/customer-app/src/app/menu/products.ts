@@ -1,4 +1,7 @@
 import { LocalizedText } from '../i18n/language';
+import type { Allergen } from './food-information';
+
+type DemoAllergens = readonly (Allergen | 'unknown')[];
 
 export type ProductCategory = 'fries' | 'snacks' | 'burgers' | 'drinks' | 'alcohol' | 'sauces';
 
@@ -10,7 +13,8 @@ export interface Product {
   priceCents: number;
   stock: number;
   available: boolean;
-  allergens: string[];
+  /** Illustrative seed data, not a supplier declaration. */
+  allergens: DemoAllergens;
   image: string;
 }
 
@@ -41,7 +45,7 @@ function snack(
   name: LocalizedText,
   description: LocalizedText,
   priceCents: number,
-  allergens: string[] = ['unknown'],
+  allergens: DemoAllergens = ['unknown'],
   stock = 40,
 ): Product {
   return {
@@ -101,7 +105,7 @@ const SAUCES: {
   name: LocalizedText;
   priceCents: number;
   stock: number;
-  allergens: string[];
+  allergens: DemoAllergens;
 }[] = [
   {
     id: 'mayo',
