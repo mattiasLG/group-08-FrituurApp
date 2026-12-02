@@ -17,6 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\Application\FrituurApp.Payments.Application.csproj" />
         <ProjectReference Include="..\Domain\FrituurApp.Payments.Domain.csproj" />
     </ItemGroup>
 </Project>

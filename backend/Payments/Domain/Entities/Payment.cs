@@ -1,3 +1,7 @@
+using FrituurApp.Payments.Domain.Enums;
+using FrituurApp.Payments.Domain.Events;
+using FrituurApp.Payments.Domain.ValueObjects;
+
 namespace FrituurApp.Payments.Domain.Entities;
 
 public sealed class Payment : AggregateRoot

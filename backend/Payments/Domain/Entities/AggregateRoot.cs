@@ -1,3 +1,5 @@
+using FrituurApp.Payments.Domain.Events;
+
 namespace FrituurApp.Payments.Domain.Entities;
 
 public abstract class AggregateRoot
