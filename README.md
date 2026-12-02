@@ -1,9 +1,5 @@
 # group-08-FrituurApp
 
-## Backend implementeren
-
-Voor Kitchen/Tickets: [implementatiehandleiding per laag en bestand](backend/Tickets/README.md).
-
 ## Frontend op een andere pc
 
 Na het clonen of pullen start je de klantwebsite vanuit de repository:
