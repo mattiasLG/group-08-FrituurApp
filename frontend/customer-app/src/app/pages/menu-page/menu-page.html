@@ -72,7 +72,11 @@
         <h2 [id]="'heading-' + section.category">{{ 'category.' + section.category | t }}</h2>
         <p>{{ 'design.' + section.category + 'Intro' | t }}</p>
       </div>
-      <div class="product-grid" [class.product-grid--compact]="section.products.length < 3">
+      <div
+        class="product-grid"
+        [class.product-grid--compact]="section.products.length <= 3"
+        [style.--compact-product-count]="section.products.length"
+      >
         @for (product of section.products; track product.id) {
           <article
             class="product-card"
@@ -134,6 +138,7 @@
     ×
   </button>
   @if (selectedProduct(); as product) {
+    @let toppings = burgerOptions[product.id] ?? [];
     <div class="product-dialog-content">
       <div class="dialog-photo-wrapper">
         @for (photo of [productPhoto(product, removedIngredients())]; track photo) {
@@ -152,6 +157,58 @@
         <strong class="dialog-price">{{
           i18n.money(cart.price(product, selectedPortion()))
         }}</strong>
+        <details class="product-food-info">
+          <summary>{{ 'foodInfo.title' | t }}</summary>
+          @let foodInfo = foodInformation[product.id];
+          <h3>{{ (foodInfo ? 'foodInfo.ingredientsSummary' : 'foodInfo.ingredients') | t }}</h3>
+          @if (foodInfo) {
+            @if (foodInfo.exampleLabel) {
+              <p class="food-info-provenance">{{ 'foodInfo.exampleLabel' | t }}</p>
+            }
+            <p>{{ i18n.text(foodInfo.composition) }}</p>
+            <p>
+              <a [href]="foodInfo.source" target="_blank" rel="noopener noreferrer">
+                {{ 'foodInfo.source' | t }}
+              </a>
+            </p>
+          } @else if (demoIngredients[product.id]; as composition) {
+            <p class="food-info-provenance">{{ 'foodInfo.demoIngredients' | t }}</p>
+            <p>{{ i18n.text(composition) }}</p>
+          } @else {
+            <p>{{ 'foodInfo.ingredientsUnknown' | t }}</p>
+          }
+          <h3>{{ 'allergen.title' | t }}</h3>
+          @if (!foodInfo?.allergens || foodInfo?.exampleLabel) {
+            <p>{{ 'allergen.unknown' | t }}</p>
+          }
+          @if (foodInfo?.allergens; as allergens) {
+            <p>{{ (foodInfo?.exampleLabel ? 'foodInfo.labelAllergens' : 'foodInfo.manufacturerAllergens') | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of allergens; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          } @else if (!foodInfo && product.allergens.length > 0 && !product.allergens.includes('unknown')) {
+            <p>{{ 'foodInfo.demoAllergens' | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of product.allergens; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          }
+          @if (foodInfo?.mayContain; as traces) {
+            <p class="food-info-traces">{{ 'foodInfo.traces' | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of traces; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          }
+          @if (toppings.length) {
+            <p>{{ 'foodInfo.customisation' | t }}</p>
+          }
+          <p>{{ 'foodInfo.check' | t }}</p>
+        </details>
         @if (product.category === 'fries') {
           <fieldset class="portion-options">
             <legend>{{ 'product.variant' | t }}</legend>
@@ -171,11 +228,11 @@
             }
           </fieldset>
         }
-        @if (product.category === 'burgers') {
+        @if (toppings.length) {
           <fieldset class="burger-options">
             <legend>{{ 'burger.ingredients' | t }}</legend>
             <p>{{ 'burger.hint' | t }}</p>
-            @for (option of burgerOptions[product.id]; track option.id) {
+            @for (option of toppings; track option.id) {
               <label class="burger-option">
                 <input
                   type="checkbox"

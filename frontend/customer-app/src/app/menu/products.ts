@@ -1,4 +1,7 @@
 import { LocalizedText } from '../i18n/language';
+import type { Allergen } from './food-information';
+
+type DemoAllergens = readonly (Allergen | 'unknown')[];
 
 export type ProductCategory = 'fries' | 'snacks' | 'burgers' | 'drinks' | 'alcohol' | 'sauces';
 
@@ -10,7 +13,8 @@ export interface Product {
   priceCents: number;
   stock: number;
   available: boolean;
-  allergens: string[];
+  /** Illustrative seed data, not a supplier declaration. */
+  allergens: DemoAllergens;
   image: string;
 }
 
@@ -41,7 +45,7 @@ function snack(
   name: LocalizedText,
   description: LocalizedText,
   priceCents: number,
-  allergens: string[] = ['unknown'],
+  allergens: DemoAllergens = ['unknown'],
   stock = 40,
 ): Product {
   return {
@@ -101,7 +105,7 @@ const SAUCES: {
   name: LocalizedText;
   priceCents: number;
   stock: number;
-  allergens: string[];
+  allergens: DemoAllergens;
 }[] = [
   {
     id: 'mayo',
@@ -258,6 +262,20 @@ export const PRODUCTS: readonly Product[] = [
     available: true,
     allergens: ['gluten', 'egg', 'mustard', 'sesame'],
     image: image('bicky'),
+  },
+  {
+    id: 'stoofburger',
+    name: { nl: 'Dorvé Stoofburger', en: 'Dorvé Beef Stew Burger' },
+    description: {
+      nl: 'Dorvé-special met langzaam gegaard rundstoofvlees, ingelegde rode ui en krokante uitjes op een geroosterd broodje.',
+      en: 'Dorvé special with slow-braised beef, pickled red onion and crispy onions on a toasted bun.',
+    },
+    category: 'burgers',
+    priceCents: 890,
+    stock: 15,
+    available: true,
+    allergens: ['gluten', 'mustard'],
+    image: image('stoofburger'),
   },
   snack(
     'croquette',
