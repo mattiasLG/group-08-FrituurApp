@@ -34,6 +34,15 @@ public static class BaseDomainAsserts
             throw new T();
     }
 
+    public static void EnsureNotNegative<T>(
+        decimal value
+    )where T : DomainException, new()
+    {
+        if (value < 0)
+            throw new T();
+    }
+
+
     public static void EnsureListNotEmpty<T, L>(
         List<L> list
     )where T : DomainException, new()
