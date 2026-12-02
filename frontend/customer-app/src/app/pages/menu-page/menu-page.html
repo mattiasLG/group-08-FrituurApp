@@ -1,0 +1,287 @@
+﻿@if (intro() !== 'off') {
+  <div
+    class="menu-intro brand"
+    data-menu-motion
+    [class.is-leaving]="intro() === 'leaving'"
+    (animationend)="finishIntro($event)"
+    aria-hidden="true"
+  >
+    <div class="menu-intro-mark">
+      <app-brand-logo class="intro-brand" />
+      <span class="menu-intro-track"></span>
+    </div>
+  </div>
+}
+
+<section class="hero" data-menu-motion [class.is-intro-loading]="intro() === 'loading'" aria-labelledby="hero-title">
+  <div class="hero-image">
+    <img
+      src="/assets/dorve/hero.webp"
+      alt=""
+      fetchpriority="high"
+      (error)="showPlaceholder($event)"
+    />
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow hero-reveal">{{ 'design.foodDrink' | t }}</p>
+    <h1 id="hero-title">
+      <span class="hero-line"
+        ><span>{{ 'home.hero' | t }}</span></span
+      ><span class="hero-line"
+        ><span>{{ 'home.heroAccent' | t }}</span></span
+      >
+    </h1>
+    <p class="hero-intro hero-reveal">{{ 'home.intro' | t }}</p>
+  </div>
+  <a class="hero-discover" href="#catalog" (click)="browse($event)">{{ 'design.scroll' | t }}</a>
+</section>
+
+<div class="menu-sections" id="catalog">
+  <div class="catalog-toolbar">
+    <div class="choices" [attr.aria-label]="'nav.menu' | t">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="choice"
+          [class.selected]="selectedCategory() === category"
+          [attr.aria-pressed]="selectedCategory() === category"
+          (click)="selectedCategory.set(category)"
+        >
+          {{ 'category.' + category | t }}
+        </button>
+      }
+    </div>
+    <label class="atelier-search"
+      ><span class="sr-only">{{ 'menu.search' | t }}</span
+      ><input
+        type="search"
+        class="search"
+        [placeholder]="'menu.search' | t"
+        [value]="query()"
+        (input)="search($event)" /><svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="m15 15 5 5" /></svg
+    ></label>
+  </div>
+  <div class="sr-only" role="status" aria-live="polite">
+    {{ sections().length }} {{ 'design.categoriesFound' | t }}
+  </div>
+  @for (section of sections(); track section.category) {
+    <section class="food-section" [attr.aria-labelledby]="'heading-' + section.category">
+      <div class="food-section-heading" data-menu-motion data-reveal>
+        <h2 [id]="'heading-' + section.category">{{ 'category.' + section.category | t }}</h2>
+        <p>{{ 'design.' + section.category + 'Intro' | t }}</p>
+      </div>
+      <div
+        class="product-grid"
+        [class.product-grid--compact]="section.products.length <= 3"
+        [style.--compact-product-count]="section.products.length"
+      >
+        @for (product of section.products; track product.id) {
+          <article
+            class="product-card"
+            [class.unavailable]="isSoldOut(product)"
+            data-menu-motion
+            data-reveal="product"
+            [style.--reveal-delay]="(($index % 4) * 45) + 'ms'"
+          >
+            <button
+              class="product-open"
+              type="button"
+              (click)="openProduct(product, $event)"
+              [attr.aria-label]="i18n.text(product.name)"
+            >
+              <div class="product-image">
+                <img
+                  loading="lazy"
+                  [src]="product.image"
+                  [alt]="i18n.text(product.name)"
+                  (error)="showPlaceholder($event)"
+                />
+                <span class="product-hover" aria-hidden="true">{{ i18n.text(product.name) }}</span>
+              </div>
+              <div class="product-meta">
+                <h3>{{ i18n.text(product.name) }}</h3>
+                <span class="product-price">{{ i18n.money(product.priceCents) }}</span>
+              </div>
+            </button>
+            @if (isSoldOut(product)) {
+              <small>{{ 'product.soldOut' | t }}</small>
+            }
+          </article>
+        }
+      </div>
+    </section>
+  } @empty {
+    <div class="empty-state">
+      <p>{{ 'menu.noResults' | t }}</p>
+      <button type="button" class="ghost" (click)="query.set(''); selectedCategory.set('all')">
+        {{ 'menu.reset' | t }}
+      </button>
+    </div>
+  }
+</div>
+
+<dialog
+  class="product-dialog"
+  (click)="closeOnBackdrop($event)"
+  (cancel)="$event.preventDefault(); closeProduct()"
+  aria-labelledby="product-dialog-title"
+  data-lenis-prevent
+>
+  <button
+    type="button"
+    class="dialog-close"
+    [attr.aria-label]="'common.close' | t"
+    (click)="closeProduct()"
+  >
+    ×
+  </button>
+  @if (selectedProduct(); as product) {
+    @let toppings = burgerOptions[product.id] ?? [];
+    <div class="product-dialog-content">
+      <div class="dialog-photo-wrapper">
+        @for (photo of [productPhoto(product, removedIngredients())]; track photo) {
+          <img
+            class="dialog-product-photo"
+            [src]="photo"
+            [alt]="i18n.text(product.name)"
+            (error)="showPlaceholder($event)"
+          />
+        }
+      </div>
+      <div class="dialog-product-details">
+        <p class="eyebrow">{{ 'category.' + product.category | t }}</p>
+        <h2 id="product-dialog-title">{{ i18n.text(product.name) }}</h2>
+        <p>{{ i18n.text(product.description) }}</p>
+        <strong class="dialog-price">{{
+          i18n.money(cart.price(product, selectedPortion()))
+        }}</strong>
+        <details class="product-food-info">
+          <summary>{{ 'foodInfo.title' | t }}</summary>
+          @let foodInfo = foodInformation[product.id];
+          <h3>{{ (foodInfo ? 'foodInfo.ingredientsSummary' : 'foodInfo.ingredients') | t }}</h3>
+          @if (foodInfo) {
+            @if (foodInfo.exampleLabel) {
+              <p class="food-info-provenance">{{ 'foodInfo.exampleLabel' | t }}</p>
+            }
+            <p>{{ i18n.text(foodInfo.composition) }}</p>
+            <p>
+              <a [href]="foodInfo.source" target="_blank" rel="noopener noreferrer">
+                {{ 'foodInfo.source' | t }}
+              </a>
+            </p>
+          } @else if (demoIngredients[product.id]; as composition) {
+            <p class="food-info-provenance">{{ 'foodInfo.demoIngredients' | t }}</p>
+            <p>{{ i18n.text(composition) }}</p>
+          } @else {
+            <p>{{ 'foodInfo.ingredientsUnknown' | t }}</p>
+          }
+          <h3>{{ 'allergen.title' | t }}</h3>
+          @if (!foodInfo?.allergens || foodInfo?.exampleLabel) {
+            <p>{{ 'allergen.unknown' | t }}</p>
+          }
+          @if (foodInfo?.allergens; as allergens) {
+            <p>{{ (foodInfo?.exampleLabel ? 'foodInfo.labelAllergens' : 'foodInfo.manufacturerAllergens') | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of allergens; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          } @else if (!foodInfo && product.allergens.length > 0 && !product.allergens.includes('unknown')) {
+            <p>{{ 'foodInfo.demoAllergens' | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of product.allergens; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          }
+          @if (foodInfo?.mayContain; as traces) {
+            <p class="food-info-traces">{{ 'foodInfo.traces' | t }}</p>
+            <ul class="product-allergens">
+              @for (allergen of traces; track allergen) {
+                <li>{{ 'allergen.' + allergen | t }}</li>
+              }
+            </ul>
+          }
+          @if (toppings.length) {
+            <p>{{ 'foodInfo.customisation' | t }}</p>
+          }
+          <p>{{ 'foodInfo.check' | t }}</p>
+        </details>
+        @if (product.category === 'fries') {
+          <fieldset class="portion-options">
+            <legend>{{ 'product.variant' | t }}</legend>
+            @for (portion of portions; track portion.id) {
+              <label class="portion-option" [class.is-selected]="selectedPortion() === portion.id">
+                <input
+                  type="radio"
+                  name="portion"
+                  [value]="portion.id"
+                  [checked]="selectedPortion() === portion.id"
+                  (change)="selectedPortion.set(portion.id)"
+                />
+                <span>{{ 'portion.' + portion.id | t }}</span><span>{{
+                  i18n.money(cart.price(product, portion.id))
+                }}</span>
+              </label>
+            }
+          </fieldset>
+        }
+        @if (toppings.length) {
+          <fieldset class="burger-options">
+            <legend>{{ 'burger.ingredients' | t }}</legend>
+            <p>{{ 'burger.hint' | t }}</p>
+            @for (option of toppings; track option.id) {
+              <label class="burger-option">
+                <input
+                  type="checkbox"
+                  [checked]="!removedIngredients().includes(option.id)"
+                  (change)="toggleIngredient(option.id, $event)"
+                />
+                <span>{{ i18n.text(option.name) }}</span>
+              </label>
+            }
+          </fieldset>
+        }
+        @if (!isSoldOut(product)) {
+          <div class="dialog-quantity">
+            <span id="dialog-quantity-label">{{ 'product.quantity' | t }}</span>
+            <div class="cart-quantity-controls" role="group" aria-labelledby="dialog-quantity-label">
+              <button
+                type="button"
+                [attr.aria-label]="('a11y.decreaseQuantity' | t) + ' ' + i18n.text(product.name)"
+                [disabled]="quantity() <= 1"
+                (click)="changeQuantity(product, -1)"
+              >
+                −
+              </button>
+              <span aria-live="polite">{{ quantity() }}</span>
+              <button
+                type="button"
+                [attr.aria-label]="('a11y.increaseQuantity' | t) + ' ' + i18n.text(product.name)"
+                [disabled]="quantity() >= maxQuantity(product)"
+                (click)="changeQuantity(product, 1)"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        }
+        <button
+          type="button"
+          class="primary dialog-add"
+          [disabled]="isSoldOut(product)"
+          (click)="addProduct(product)"
+        >
+          @if (isSoldOut(product)) {
+            {{ 'product.soldOut' | t }}
+          } @else {
+            {{ 'product.addToCart' | t }} ·
+            {{ i18n.money(cart.price(product, selectedPortion()) * quantity()) }}
+          }
+        </button>
+      </div>
+    </div>
+  }
+</dialog>

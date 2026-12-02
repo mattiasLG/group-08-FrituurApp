@@ -1,0 +1,83 @@
+﻿<a class="skip-link" href="#main-content">{{ 'a11y.skipContent' | t }}</a>
+<header class="header" [class.navigation-open]="menuOpen()">
+  @if (currentApp === 'customer') {
+    <a class="brand" routerLink="/" aria-label="Dorvé"><app-brand-logo /></a>
+  } @else {
+    <a class="brand" [href]="appUrl('customer', '/')" aria-label="Dorvé"><app-brand-logo /></a>
+  }
+  <div class="header-actions">
+    <app-language-switcher class="header-language" />
+    <button type="button" class="login">{{ 'nav.login' | t }}</button>
+    @if (currentApp === 'customer') {
+      <a
+        class="cart-link"
+        routerLink="/cart"
+        [attr.aria-label]="'nav.cart' | t"
+        [title]="'nav.cart' | t"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.5 3.5h2l3 12.5h10l3-9h-14" />
+          <circle cx="9" cy="20" r="1.2" />
+          <circle cx="17" cy="20" r="1.2" />
+        </svg>
+        @if (cart.count()) {
+          <span class="cart-badge">{{ cart.count() }}</span>
+        }
+      </a>
+    } @else {
+      <a
+        class="cart-link"
+        [href]="appUrl('customer', '/cart')"
+        [attr.aria-label]="'nav.cart' | t"
+        [title]="'nav.cart' | t"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.5 3.5h2l3 12.5h10l3-9h-14" />
+          <circle cx="9" cy="20" r="1.2" />
+          <circle cx="17" cy="20" r="1.2" />
+        </svg>
+      </a>
+    }
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-controls="site-navigation"
+      [attr.aria-label]="'a11y.navigation' | t"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+<div class="site-menu" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+  <button
+    type="button"
+    class="menu-backdrop"
+    [attr.aria-label]="'common.close' | t"
+    (click)="closeMenu()"
+    tabindex="-1"
+  ></button>
+  <div class="menu-panel" data-lenis-prevent>
+    <p class="eyebrow">DORVÉ · FRITURE</p>
+    <nav id="site-navigation" [attr.aria-label]="'a11y.navigation' | t">
+      @for (item of navItems; track item.labelKey) {
+        @if (item.app === currentApp) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="activeOptions"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenu(false)"
+            >{{ item.labelKey | t }}</a
+          >
+        } @else {
+          <a [href]="appUrl(item.app, item.path)">{{ item.labelKey | t }}</a>
+        }
+      }
+    </nav>
+    <div class="menu-panel-bottom">
+      <small>{{ 'home.pickup' | t }}</small>
+    </div>
+  </div>
+</div>

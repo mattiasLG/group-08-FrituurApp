@@ -1,0 +1,227 @@
+export const nl = {
+  'burger.ingredients': 'Maak je burger persoonlijk',
+  'burger.hint': 'Vink uit wat je liever weglaat.',
+  'burger.without': 'Zonder',
+  'portion.small': 'Klein',
+  'portion.medium': 'Medium',
+  'portion.large': 'Groot',
+  'cart.itemAdded': 'Toegevoegd aan je winkelwagen.',
+  'cart.continue': 'Nog iets lekkers kiezen',
+  'cart.summary': 'Overzicht',
+  'footer.tagline': 'Een gouden moment.',
+  'footer.about':
+    'Belgische frituurklassiekers met een eigen signatuur. Voor de kleine trek, de grote goesting en alles daartussen.',
+  'footer.explore': 'Ontdek Dorvé',
+  'footer.ourWay': 'Op onze manier',
+  'footer.promise': 'Dubbel gebakken frietjes. Vertrouwde smaken. Met aandacht bereid.',
+  // Taalwisselaar
+  'language.label': 'Taal',
+  'language.nl': 'Nederlands',
+  'language.en': 'Engels',
+
+  // App
+  'app.title': 'Frituur',
+  'app.welcome': 'Welkom! Wat mag het zijn?',
+
+  // Navigatie
+  'nav.cart': 'Winkelwagen',
+  'nav.menu': 'Menu',
+  'nav.orders': 'Bestellingen',
+  'nav.kitchen': 'Keuken',
+  'nav.admin': 'Beheer',
+  'nav.demo': 'Demo',
+
+  // Page not found (404)
+  'notFound.title': 'Pagina niet gevonden',
+  'notFound.hint': 'Deze link klopt niet of de pagina is verplaatst.',
+  'notFound.back': 'Terug naar de startpagina',
+
+  'nav.login': 'Inloggen',
+  'nav.logout': 'Afmelden',
+
+  // Toegankelijkheid
+  'a11y.skipContent': 'Ga naar inhoud',
+  'a11y.navigation': 'Hoofdnavigatie',
+  'a11y.decreaseQuantity': 'Verminder aantal van',
+  'a11y.increaseQuantity': 'Verhoog aantal van',
+
+  // Algemeen
+  'common.add': 'Toevoegen',
+  'common.save': 'Opslaan',
+  'common.search': 'Zoeken',
+  'common.error': 'Er ging iets mis. Probeer het opnieuw.',
+  'common.retry': 'Opnieuw proberen',
+  'common.remove': 'Verwijderen',
+  'common.close': 'Sluiten',
+  'common.refresh': 'Vernieuwen',
+  'common.cancel': 'Annuleren',
+  'common.collapse': 'Inklappen',
+  'common.expand': 'Openklappen',
+  'common.loading': 'Even geduld…',
+
+  // Paginering
+  'pagination.previous': 'Vorige',
+  'pagination.next': 'Volgende',
+  'pagination.page': 'Pagina',
+  'pagination.of': 'van',
+
+  // Startpagina
+  'home.hero': 'Frituur zoals',
+  'home.heroAccent': 'het hoort.',
+  'home.intro':
+    'Goudgele frietjes, Belgische klassiekers en jouw favoriete saus. Wat wordt het vandaag?',
+  'home.browse': 'Ontdek het menu',
+  'home.pickup': 'Vers bereid · om af te halen',
+  'home.favourites': 'DE KLASSIEKERS & JOUW FAVORIETEN',
+  'home.orderOnline': 'Zin in iets goeds?',
+
+  // Menu
+  'menu.productsFound': 'producten gevonden',
+  'menu.search': 'Waar heb je zin in?',
+  'menu.loading': 'Even het menu ophalen…',
+  'menu.noResults': 'Geen snacks gevonden. Probeer een andere zoekterm.',
+  'menu.reset': 'Toon alles',
+
+  // Categorieën
+  'category.all': 'Alles',
+  'category.fries': 'Friet',
+  'category.snacks': 'Snacks',
+  'category.burgers': 'Burgers',
+  'category.drinks': 'Alcoholvrije dranken',
+  'category.alcohol': 'Alcoholische dranken',
+  'category.sauces': 'Sauzen',
+
+  // Product
+  'product.quantity': 'Aantal',
+  'product.chooseBetween': 'Kies tussen',
+  'product.choose': 'Kiezen +',
+  'product.quickAdd': 'Toevoegen +',
+  'product.soldOut': 'Even uitverkocht',
+  'product.variant': 'Formaat',
+  'product.addToCart': 'In winkelwagen',
+
+  // Allergenen
+  'allergen.title': 'Allergenen',
+  'allergen.unknown': 'Niet gevalideerd',
+  'allergen.gluten': 'Gluten',
+  'allergen.milk': 'Melk',
+  'allergen.egg': 'Ei',
+  'allergen.mustard': 'Mosterd',
+  'allergen.soy': 'Soja',
+  'allergen.sesame': 'Sesam',
+
+  // Frietcalculator
+  'calculator.title': 'Frietjes voor de hele tafel',
+  'calculator.hint': 'Reken op één kleine portie per persoon. Honger mag verschillen.',
+  'calculator.people': 'Personen',
+  'calculator.portions': 'kleine porties',
+  'calculator.addPortions': 'Kies je frietjes',
+
+  // Mandje
+  'cart.added': 'toegevoegd aan mandje. Aantal producten:',
+  'cart.removed': 'verwijderd uit mandje',
+  'cart.loginToCheckout': 'Je moet eerst inloggen om af te rekenen.',
+  'cart.title': 'Jouw winkelwagen',
+  'cart.checkout': 'Afrekenen',
+  'cart.empty': 'Hier begint jouw frietmoment.',
+  'cart.emptyHint': 'Kies iets lekkers uit het menu.',
+  'cart.total': 'Totaal',
+  'cart.discount': 'Friet + drank voordeel',
+  'cart.combo': 'Friet + drank? € 0,50 voordeel per duo.',
+
+  // Betaling
+  'payment.success': 'Betaling geslaagd. Je bestelling staat hieronder.',
+  'payment.failed': 'De betaling is niet geslaagd. Je kunt opnieuw bestellen.',
+
+  // Bestellingen
+  'order.none': 'Nog geen bestellingen. Tijd voor frietjes?',
+  'order.reorder': 'Opnieuw bestellen',
+  'order.resumePayment': 'Betaling hervatten',
+
+  // Bestelstatus
+  'orderStatus.PendingPayment': 'Wacht op betaling',
+  'orderStatus.Confirmed': 'Bestelling ontvangen',
+  'orderStatus.InPreparation': 'In de keuken',
+  'orderStatus.Ready': 'Klaar om af te halen',
+  'orderStatus.Collected': 'Afgehaald',
+  'orderStatus.Cancelled': 'Geannuleerd',
+
+  // Delen
+  'share.share': 'Delen',
+  'share.revoke': 'Link intrekken',
+  'share.title': 'Een mandje om te delen',
+  'share.link': 'Jouw gedeelde link',
+
+  // Account
+  'auth.welcome': 'FIJN DAT JE ER BENT',
+  'auth.register': 'Account maken',
+  'auth.username': 'Gebruikersnaam',
+  'auth.password': 'Wachtwoord',
+  'auth.existingAccount': 'Ik heb al een account',
+  'auth.credentialsHint':
+    'Gebruikersnaam: 3–40 letters, cijfers, punten of streepjes. Wachtwoord: minstens 10 tekens.',
+
+  // Accounttypes
+  'account.administrator': 'Beheerder',
+  'account.customer': 'Klantaccount',
+
+  // Foutmeldingen
+  'error.network': 'Dit lukte niet. Controleer je verbinding en probeer opnieuw.',
+  'error.loginFailed': 'Gebruikersnaam of wachtwoord klopt niet.',
+  'error.invalidCredentials':
+    'Gebruik een geldige gebruikersnaam en minstens 10 tekens voor je wachtwoord.',
+  'error.usernameTaken': 'Deze gebruikersnaam is al in gebruik.',
+  'error.outOfStock': 'Er is onvoldoende voorraad voor deze keuze.',
+  'error.unavailable': 'Dit product of deze optie is niet meer beschikbaar.',
+  'error.menuChanged': 'Het menu is gewijzigd. Kies je producten opnieuw.',
+  'error.invalidCart': 'Controleer je mandje: maximaal 20 per regel en 30 regels.',
+  'error.optionLimit': 'Controleer de verplichte opties.',
+  'error.shareExpired': 'Deze gedeelde mand is verlopen.',
+  'error.tooManyRequests': 'Even te veel verzoeken. Probeer over een minuut opnieuw.',
+
+  // Beheer
+  'admin.title': 'Beheer & overzicht',
+  'admin.hint': 'Volg de prestaties en beheer de zichtbaarheid van je assortiment.',
+  'admin.paidOrders': 'Betaalde bestellingen',
+  'admin.revenue': 'Omzet',
+  'admin.manageMenu': 'Menu beheren',
+  'admin.manageMenuHint': 'Producten verschijnen direct in de shop wanneer je ze beschikbaar zet.',
+  'admin.availableProducts': 'Beschikbare producten',
+  'admin.lowStock': 'Lage voorraad',
+  'admin.search': 'Zoek een product',
+  'admin.hidden': 'Verborgen',
+  'admin.noProducts': 'Geen producten gevonden.',
+  'admin.available': 'Beschikbaar',
+  'admin.inStock': 'voorraad',
+
+  // Keuken
+  'kitchen.start': 'Start bereiden',
+  'kitchen.ready': 'Klaar voor afhalen',
+  'kitchen.collect': 'Markeer afgehaald',
+  'kitchen.title': 'Alles onder controle.',
+  'kitchen.hint': 'Live overzicht van bestellingen, batches en frituurmandjes.',
+  'kitchen.fryerFree': 'Vrij',
+  'kitchen.frying': 'Aan het bakken',
+  'kitchen.startFryer': 'Start bakken',
+  'kitchen.fryer': 'Frituurmand',
+  'kitchen.fryers': 'Frituurmanden',
+  'kitchen.batches': 'Samen bakken',
+  'kitchen.groups': 'groepen',
+  'kitchen.activeOrders': 'Actieve bestellingen',
+  'kitchen.readyOrders': 'Klaar voor afhalen',
+  'kitchen.activeFryers': 'Mandjes actief',
+  'kitchen.processOrders': 'Bestellingen verwerken',
+  'kitchen.noBatches': 'De keuken is bij. Nieuwe bestellingen verschijnen hier.',
+
+  // Demo
+  'demo.simulateOrders': 'Simuleer 8 bestellingen',
+  'demo.title': 'Een spitsuur in één klik.',
+  'demo.hint': 'Vul de keuken met testbestellingen of versnel de tijd.',
+  'demo.events': 'Recente activiteit',
+  'demo.noEvents': 'Nog geen activiteit.',
+
+  // Footer
+  'footer.photoCredits': 'Over onze beelden',
+};
+
+export type TranslationKey = keyof typeof nl;

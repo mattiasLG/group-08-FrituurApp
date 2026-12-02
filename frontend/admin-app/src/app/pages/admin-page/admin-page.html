@@ -1,0 +1,74 @@
+<section class="content admin-dashboard">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">DORVÉ · {{ 'nav.admin' | t }}</p>
+      <h1>{{ 'admin.title' | t }}</h1>
+      <p class="section-intro">{{ 'admin.hint' | t }}</p>
+    </div>
+    <button type="button" class="ghost">↻ {{ 'common.refresh' | t }}</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card featured">
+      <small>{{ 'admin.paidOrders' | t }}</small><b>0</b>
+    </div>
+    <div class="stat-card featured">
+      <small>{{ 'admin.revenue' | t }}</small><b>{{ i18n.money(0) }}</b>
+    </div>
+    <div class="stat-card">
+      <small>{{ 'admin.availableProducts' | t }}</small
+      ><b
+        >{{ availableCount }}<span>/{{ products.length }}</span></b
+      >
+    </div>
+    <div class="stat-card" [class.warning]="lowStockCount > 0">
+      <small>{{ 'admin.lowStock' | t }}</small><b>{{ lowStockCount }}</b>
+    </div>
+  </div>
+
+  <div class="admin-section-heading">
+    <div>
+      <h2>{{ 'admin.manageMenu' | t }}</h2>
+      <p>{{ 'admin.manageMenuHint' | t }}</p>
+    </div>
+    <label class="admin-search">
+      <span class="sr-only">{{ 'admin.search' | t }}</span>
+      <svg viewBox="0 0 18 18" aria-hidden="true">
+        <circle cx="8" cy="8" r="5" />
+        <path d="m12 12 4 4" />
+      </svg>
+      <input type="search" [placeholder]="'admin.search' | t" />
+    </label>
+  </div>
+
+  <div class="admin-menu">
+    @for (product of products; track product.id) {
+      <div class="admin-menu-row">
+        <div class="admin-product">
+          <span class="admin-category">{{ 'category.' + product.category | t }}</span>
+          <b>{{ i18n.text(product.name) }}</b
+          ><small
+            >{{ i18n.money(product.priceCents) }} ·
+            <span [class.stock-warning]="isLowStock(product)"
+              >{{ product.stock }} {{ 'admin.inStock' | t }}</span
+            ></small
+          >
+        </div>
+        <label class="availability-switch">
+          <span>{{ (product.available ? 'admin.available' : 'admin.hidden') | t }}</span>
+          <!-- Changing availability (#76) is not implemented yet. -->
+          <input type="checkbox" [checked]="product.available" (click)="$event.preventDefault()" />
+          <span class="switch-track" aria-hidden="true"><span></span></span>
+        </label>
+      </div>
+    }
+  </div>
+
+  <nav class="pagination" [attr.aria-label]="'admin.manageMenu' | t">
+    <button type="button" class="ghost" disabled>← {{ 'pagination.previous' | t }}</button>
+    <span
+      >{{ 'pagination.page' | t }} <b>1</b> {{ 'pagination.of' | t }} 1</span
+    >
+    <button type="button" class="ghost" disabled>{{ 'pagination.next' | t }} →</button>
+  </nav>
+</section>

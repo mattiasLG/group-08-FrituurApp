@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Bosrand">
+  <g transform="translate(200 150)">
+    <path d="M-46-10h92l-12 74h-68z" fill="#294b37"/>
+    <g fill="#f6cc54" stroke="#e0ad2c" stroke-width="2">
+      <rect x="-38" y="-62" width="12" height="58" rx="3" transform="rotate(-10 -32 -33)"/>
+      <rect x="-22" y="-74" width="12" height="70" rx="3" transform="rotate(-4 -16 -39)"/>
+      <rect x="-6" y="-80" width="12" height="76" rx="3"/>
+      <rect x="10" y="-72" width="12" height="68" rx="3" transform="rotate(5 16 -38)"/>
+      <rect x="26" y="-60" width="12" height="56" rx="3" transform="rotate(11 32 -32)"/>
+    </g>
+    <text y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#faf7ef" letter-spacing="-1">b.</text>
+  </g>
+</svg>

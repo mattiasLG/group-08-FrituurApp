@@ -1,0 +1,805 @@
+{
+  "tool": "built-in image_gen",
+  "images": [
+    {
+      "id": "frikandel",
+      "file": "assets/dorve/menu/frikandel.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one traditional Belgian frikandel / curryworst: a long thin smooth dark-brown skinless fried minced-meat sausage, about 20 cm long, laid diagonally across the tray. Plain, without sauce, without a slit, without breading."
+    },
+    {
+      "id": "viandel",
+      "file": "assets/dorve/menu/viandel.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian viandel: a long straight sausage-shaped meat snack evenly coated in a fine golden crispy breadcrumb shell. No cut ends, no sauce."
+    },
+    {
+      "id": "kipcorn",
+      "file": "assets/dorve/menu/kipcorn.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian kipcorn: a long slightly curved cylindrical chicken snack covered in coarse craggy golden-yellow cornflake crumbs. No sauce."
+    },
+    {
+      "id": "pikanto",
+      "file": "assets/dorve/menu/pikanto.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian Pikanto: a long short thick fried minced-meat sausage, dark reddish-brown with an irregular craggy meat surface and visible small red pepper flecks. Unbreaded, no sauce."
+    },
+    {
+      "id": "carrero",
+      "file": "assets/dorve/menu/carrero.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian Carrero meat snack: a thick elongated rectangular rounded bar, reddish dark golden brown crispy irregular breaded exterior. Plain, no sauce."
+    },
+    {
+      "id": "ragoezi",
+      "file": "assets/dorve/menu/ragoezi.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian Ragoezi ragout snack: a broad elongated rectangular croquette with rounded corners and golden coarse breadcrumb crust, cut cleanly at one end to reveal a creamy beige ragout filling. The small cut piece rests just beside it."
+    },
+    {
+      "id": "sitostick",
+      "file": "assets/dorve/menu/sitostick.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian sitostick: a single wooden skewer threaded with alternating chunky chicken pieces and onion pieces, all covered in a deep-golden crispy batter, the wooden handle visible. Plain, no sauce."
+    },
+    {
+      "id": "boulet",
+      "file": "assets/dorve/menu/boulet.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian boulet meatball: a large round deep-fried dark-brown meatball with a rustic slightly cracked, crisp exterior. Plain, no sauce."
+    },
+    {
+      "id": "nuggets",
+      "file": "assets/dorve/menu/nuggets.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly six golden chicken nuggets, each small and irregular rounded with crispy coarse golden coating, arranged as a tidy little cluster. No sauce.",
+      "correctionPrompt": "Use case: precise-object-edit. This menu photograph currently contains five whole chicken nuggets. Add exactly one additional whole chicken nugget on the tray so that there are SIX WHOLE CHICKEN NUGGETS clearly visible and individually countable. Keep the existing five, same tray, parchment, camera, framing, lighting, shadows, dark wall and wooden table unchanged. Make a natural arrangement without overlaps that hide the extra nugget. No text, no logos."
+    },
+    {
+      "id": "kipfingers",
+      "file": "assets/dorve/menu/kipfingers.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly six slim straight breaded golden chicken fingers, short finger-length sticks, arranged neatly in a small fan. No sauce."
+    },
+    {
+      "id": "bamischijf",
+      "file": "assets/dorve/menu/bamischijf.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian bamischijf: a large flat round breaded golden-brown bami noodle patty, one little wedge cut out beside it showing tightly packed thin noodles and tiny vegetable pieces within."
+    },
+    {
+      "id": "kaassouffle",
+      "file": "assets/dorve/menu/kaassouffle.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Dutch-Belgian kaassouffle: a flat rectangular fried pastry pillow with small blistered golden crust, cut diagonally into two triangles revealing a small amount of molten yellow cheese. No breadcrumb coating."
+    },
+    {
+      "id": "loempia",
+      "file": "assets/dorve/menu/loempia.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one large Belgian loempia spring roll: a broad long roll with thin blistered crisp golden wrapper, cut diagonally in half to show cabbage, bean sprouts and vegetable filling, both halves neatly arranged. No sauce."
+    },
+    {
+      "id": "lucifer",
+      "file": "assets/dorve/menu/lucifer.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one Belgian Lucifer spicy chicken snack: a long slim breaded chicken stick with a distinctive red-orange spicy coating on one end, resembling a match head; rest of stick golden-brown. No flames."
+    },
+    {
+      "id": "cheesebites",
+      "file": "assets/dorve/menu/cheesebites.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly six small chili cheese nuggets, squat rounded golden breaded bites, one cut open to show melted yellow cheese and tiny green jalapeno pieces. No extra nuggets.",
+      "correctionPrompt": "Use case: precise-object-edit. This menu photograph currently shows four whole chili cheese nuggets and one nugget cut into two halves, equivalent to five nuggets. Add exactly ONE more WHOLE nugget to the tray, giving FIVE WHOLE nuggets PLUS the TWO HALVES of a sixth nugget. All five whole nuggets must be separately visible and countable. Keep the cheese-filled halves, tray, parchment, dark wall, wooden table, framing, color and lighting unchanged. No text, no logos."
+    },
+    {
+      "id": "bicky",
+      "file": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly one authentic Belgian Bicky burger: sesame seed bun, a thin fried meat patty, three visible sauces in yellow, red and pale creamy colors, crispy fried onion bits and thin pickle slices. No lettuce, no tomato, no cheese. Serve on the parchment-lined tray."
+    },
+    {
+      "id": "croquette",
+      "file": "assets/dorve/menu/croquette.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: Exactly two Belgian cheese croquettes: two neat thick cylindrical croquettes with coarse golden breadcrumb crust. One whole, the other cut diagonally with its two halves close together to show creamy pale cheese filling."
+    },
+    {
+      "id": "sauce-curry",
+      "file": "assets/dorve/menu/sauce-curry.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: One small off-white ceramic ramekin filled with smooth warm golden-yellow curry mayonnaise sauce. The ramekin replaces the rectangular tray; it rests directly on the same dark oak table, low centered composition with 45 percent dark wall above. No fries, no food garnish, no spoon."
+    },
+    {
+      "id": "sauce-samourai",
+      "file": "assets/dorve/menu/sauce-samourai.webp",
+      "prompt": "Use case: product-mockup. Asset type: one vertical 4:5 menu photograph for the Bosrand Belgian chip shop website, inspired by Frites Atelier's food photography. Photorealistic premium editorial food photography, dark almost black charcoal wall in the upper 45 percent, rustic dark brown oak table below, warm soft directional daylight from upper left, rich golden crisp textures, deep soft shadows, restrained natural color, shallow depth of field. Three-quarter camera angle about 30 degrees above table. The food is arranged neatly on a small off-white ceramic rectangular tray lined with unprinted cream parchment, centered in the lower half, entire tray and entire product visible, ample dark negative space above. Consistent 85mm lens studio setup, appetizing and authentic, photographic rather than illustration. No people, no hands, no garnish unless specifically described, no lettering, no logos, no watermark, no collage or multiple panels. Subject: One small off-white ceramic ramekin filled with smooth spicy orange-pink Belgian samourai mayonnaise sauce with tiny red chili flecks. The ramekin replaces the rectangular tray; it rests directly on the same dark oak table, low centered composition with 45 percent dark wall above. No fries, no food garnish, no spoon."
+    },
+    {
+      "id": "apple-juice",
+      "file": "assets/dorve/menu/apple-juice.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 drink photograph for Belgian friture DORVÉ. Photorealistic editorial product photography: matte nearly black charcoal wall across upper 45%, aged dark oak table below, warm soft light from upper left, deep soft shadows, realistic condensation, 85mm three-quarter view. Entire glass and drink container visible, centered low in frame with dark space above. Drink directly on table without a serving tray. No food, people, hands, labels, text, logos, watermarks or restaurant names anywhere. A small clear tumbler of cloudy pale-golden apple juice, beside a small clear label-free juice bottle."
+    },
+    {
+      "id": "bicky-fries",
+      "file": "assets/dorve/menu/bicky-fries.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. Golden fries loaded with pieces of a thin fried meat patty, yellow sauce, red tomato sauce and pale cream sauce, thin pickle slices and crispy fried onion flakes. No bun, no cheese. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "burger",
+      "file": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. One cheeseburger: glossy brioche bun, seared beef patty, melted cheddar, lettuce, tomato and burger sauce, on a parchment-lined white ceramic tray. No lettering or logos."
+    },
+    {
+      "id": "cheddar-bacon-fries",
+      "file": "assets/dorve/menu/cheddar-bacon-fries.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. Golden fries with warm melted orange cheddar sauce, crispy bacon pieces, thin jalapeno rings and chopped chives. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "cola-zero",
+      "file": "assets/dorve/menu/cola-zero.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One 330ml Coca-Cola Zero Sugar can with recognizable black-and-red Coca-Cola Zero branding, beside a clear tumbler of dark cola, ice and fine bubbles."
+    },
+    {
+      "id": "cola",
+      "file": "assets/dorve/menu/cola.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One red 330ml Coca-Cola Original can with its recognizable white Coca-Cola script, beside a clear tumbler of dark cola, ice and fine bubbles."
+    },
+    {
+      "id": "fanta",
+      "file": "assets/dorve/menu/fanta.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One chilled orange 330ml Fanta Orange can with recognizable Fanta logo, beside a clear glass of bright orange soda and ice."
+    },
+    {
+      "id": "fries",
+      "file": "assets/dorve/menu/fries.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. Generous golden thick-cut twice-fried Belgian fries with a small swirl of mayonnaise, no other toppings. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "gin-tonic",
+      "file": "assets/dorve/menu/gin-tonic.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 drink photograph for Belgian friture DORVÉ. Photorealistic editorial product photography: matte nearly black charcoal wall across upper 45%, aged dark oak table below, warm soft light from upper left, deep soft shadows, realistic condensation, 85mm three-quarter view. Entire glass and drink container visible, centered low in frame with dark space above. Drink directly on table without a serving tray. No food, people, hands, labels, text, logos, watermarks or restaurant names anywhere. A wide balloon gin goblet with clear gin and tonic, large ice cubes, a fresh lime wheel and a short rosemary sprig, no bottle."
+    },
+    {
+      "id": "hero",
+      "file": "assets/dorve/hero.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: ORIGINAL wide 16:9 website hero for premium Belgian friture DORVÉ. A sophisticated warm dark Belgian dining scene on a rich dark oak table: generous golden thick-cut fries in an off-white rectangular ceramic bowl, a little beef stew beside it, one beautiful cheeseburger, two small ceramic sauce ramekins and a clear glass of golden Belgian beer. Soft natural side light, deep charcoal backdrop, cinematic editorial food photography, rich natural textures. Keep the central upper half quiet and dark for a large cream website headline. Wide composition, food across lower third, no people or hands. The only text is the small word \"DORVÉ\" printed in gold on the front of the fries bowl. No other words or logos anywhere, absolutely no Atelier branding, no watermarks."
+    },
+    {
+      "id": "hoegaarden-rosee",
+      "file": "assets/dorve/menu/hoegaarden-rosee.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One Hoegaarden Rosée bottle with recognizable Hoegaarden Rosée label and pink accents, beside a short glass of cloudy blush pink rosé beer and pale foam."
+    },
+    {
+      "id": "hoegaarden",
+      "file": "assets/dorve/menu/hoegaarden.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One brown Hoegaarden wheat beer bottle with recognizable white and blue Hoegaarden label, beside a thick hexagonal tumbler of cloudy pale wheat beer and white foam."
+    },
+    {
+      "id": "iced-tea",
+      "file": "assets/dorve/menu/iced-tea.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 drink photograph for Belgian friture DORVÉ. Photorealistic editorial product photography: matte nearly black charcoal wall across upper 45%, aged dark oak table below, warm soft light from upper left, deep soft shadows, realistic condensation, 85mm three-quarter view. Entire glass and drink container visible, centered low in frame with dark space above. Drink directly on table without a serving tray. No food, people, hands, labels, text, logos, watermarks or restaurant names anywhere. A tall clear glass of amber iced tea with ice, one thin lemon wheel and a small fresh mint sprig."
+    },
+    {
+      "id": "julientje",
+      "file": "assets/dorve/menu/julientje.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. A Belgian Julientje: golden fries, sliced breaded viandel meat snack (golden crust and brown meat center), brown beef-stew gravy, white mayonnaise, crisp fried onion flakes and a dusting of satay seasoning. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "karmeliet",
+      "file": "assets/dorve/menu/karmeliet.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One brown Tripel Karmeliet bottle with its cream and gold label and legible Tripel Karmeliet brand, beside a wide clear tulip beer glass of golden tripel with creamy white foam."
+    },
+    {
+      "id": "loaded",
+      "file": "assets/dorve/menu/loaded.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. Golden fries topped with tender chunks of dark Flemish beef stew in rich brown gravy and a small swirl of mayonnaise. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "red-wine",
+      "file": "assets/dorve/menu/red-wine.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 drink photograph for Belgian friture DORVÉ. Photorealistic editorial product photography: matte nearly black charcoal wall across upper 45%, aged dark oak table below, warm soft light from upper left, deep soft shadows, realistic condensation, 85mm three-quarter view. Entire glass and drink container visible, centered low in frame with dark space above. Drink directly on table without a serving tray. No food, people, hands, labels, text, logos, watermarks or restaurant names anywhere. A clear elegant stemmed wine glass filled one-third with deep ruby-red wine, beside a dark-green wine bottle with no label or lettering."
+    },
+    {
+      "id": "ritchie-lemon",
+      "file": "assets/dorve/menu/ritchie-lemon.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One Belgian RITCHIE Lemon 275ml retro glass lemonade bottle containing slightly blush-pink lemon raspberry lemonade, with a playful yellow and pink label reading RITCHIE in bold retro uppercase and Lemon below, and metal twist-off crown cap. Beside it a small clear tumbler of blush lemonade, no fruit props."
+    },
+    {
+      "id": "ritchie-orange",
+      "file": "assets/dorve/menu/ritchie-orange.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One Belgian RITCHIE Orange 275ml retro glass lemonade bottle containing orange soda, with a bright playful orange and cream label reading RITCHIE in bold retro uppercase and Orange below, and metal twist-off crown cap. Beside it a small clear tumbler of orange lemonade, no fruit props."
+    },
+    {
+      "id": "romboutje",
+      "file": "assets/dorve/menu/romboutje.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. A Belgian Romboutje: golden fries, sliced ridged spicy rectangular Mexicano meat snack, brown beef-stew gravy, yellow-orange onion curry sauce, crispy fried onions and satay seasoning. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "rose-wine",
+      "file": "assets/dorve/menu/rose-wine.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 drink photograph for Belgian friture DORVÉ. Photorealistic editorial product photography: matte nearly black charcoal wall across upper 45%, aged dark oak table below, warm soft light from upper left, deep soft shadows, realistic condensation, 85mm three-quarter view. Entire glass and drink container visible, centered low in frame with dark space above. Drink directly on table without a serving tray. No food, people, hands, labels, text, logos, watermarks or restaurant names anywhere. A clear elegant stemmed wine glass filled one-third with pale salmon-pink rose wine, beside a clear wine bottle with no label or lettering."
+    },
+    {
+      "id": "sauce-andalouse",
+      "file": "assets/dorve/menu/sauce-andalouse.webp",
+      "prompt": "Precise object edit. Edit the supplied photograph of ONE ceramic sauce ramekin on a dark oak table. Replace ONLY the yellow curry sauce inside the ramekin with orange-pink creamy Andalouse sauce with fine seasoning. Preserve the exact ceramic ramekin, its position, charcoal background, warm light, portrait framing, table and shadows. This photograph contains ONLY one ramekin of sauce. Absolutely NO fries, no potatoes, no extra food, no tray, no props, no text or logos. Photorealistic premium menu photograph."
+    },
+    {
+      "id": "sauce-ketchup",
+      "file": "assets/dorve/menu/sauce-ketchup.webp",
+      "prompt": "Precise object edit. Edit the supplied photograph of ONE ceramic sauce ramekin on a dark oak table. Replace ONLY the yellow curry sauce inside the ramekin with glossy deep red tomato ketchup with a smooth swirl. Preserve the exact ceramic ramekin, its position, charcoal background, warm light, portrait framing, table and shadows. This photograph contains ONLY one ramekin of sauce. Absolutely NO fries, no potatoes, no extra food, no tray, no props, no text or logos. Photorealistic premium menu photograph."
+    },
+    {
+      "id": "sauce-mayo",
+      "file": "assets/dorve/menu/sauce-mayo.webp",
+      "prompt": "Precise object edit. Edit the supplied photograph of ONE ceramic sauce ramekin on a dark oak table. Replace ONLY the yellow curry sauce inside the ramekin with thick ivory mayonnaise with a smooth swirl. Preserve the exact ceramic ramekin, its position, charcoal background, warm light, portrait framing, table and shadows. This photograph contains ONLY one ramekin of sauce. Absolutely NO fries, no potatoes, no extra food, no tray, no props, no text or logos. Photorealistic premium menu photograph."
+    },
+    {
+      "id": "sauce-tartare",
+      "file": "assets/dorve/menu/sauce-tartare.webp",
+      "prompt": "Precise object edit. Edit the supplied photograph of ONE ceramic sauce ramekin on a dark oak table. Replace ONLY the yellow curry sauce inside the ramekin with ivory tartare sauce with tiny green chopped herbs and pickle pieces. Preserve the exact ceramic ramekin, its position, charcoal background, warm light, portrait framing, table and shadows. This photograph contains ONLY one ramekin of sauce. Absolutely NO fries, no potatoes, no extra food, no tray, no props, no text or logos. Photorealistic premium menu photograph."
+    },
+    {
+      "id": "sparkling-water",
+      "file": "assets/dorve/menu/sparkling-water.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One iconic green 500ml S.PELLEGRINO glass bottle with the recognizable blue and cream label, red star and S.PELLEGRINO wordmark, beside a small clear tumbler of sparkling mineral water."
+    },
+    {
+      "id": "sprite",
+      "file": "assets/dorve/menu/sprite.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One chilled green 330ml Sprite can with recognizable Sprite logo, beside a clear glass of transparent lemon-lime soda, ice and a thin lime slice."
+    },
+    {
+      "id": "stoofburger",
+      "file": "assets/dorve/menu/stoofburger.webp",
+      "prompt": "Use case: product-mockup. Asset type: original premium portrait 4:5 product photograph for Dorvé, a Belgian frituur. Photorealistic editorial food photography, in a consistent restaurant catalog style. Matte almost-black charcoal wall occupies the upper 45%, with an aged dark oak table beneath and soft warm light from upper left. One Stoofburger centered slightly low in the frame, on a parchment-lined off-white rectangular ceramic tray. Show the whole bun and food, three-quarter angle and an 85mm lens look. The toasted wheat bun is filled with rich dark Belgian beer-braised shredded beef stew, thin pickled red onion and delicate golden crispy fried onion flakes. Clear moist beef fibers and realistic crisp textures, restrained portions and deep soft shadows. No ground beef patty, cheese, lettuce, fries, extra garnishes, hands, logos, lettering or watermarks. Quiet, appetizing and accurate to the three toppings."
+    },
+    {
+      "id": "stella",
+      "file": "assets/dorve/menu/stella.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One dark brown Stella Artois beer bottle with its cream label and red Stella Artois cartouche, beside a clear pilsner glass of golden lager with a thick white foam head."
+    },
+    {
+      "id": "tonic",
+      "file": "assets/dorve/menu/tonic.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One 200ml clear Fever-Tree Indian Tonic Water glass bottle with its recognizable cream and gold Fever-Tree label, beside a small clear tumbler of tonic, ice and a thin lime wedge."
+    },
+    {
+      "id": "truffle-fries",
+      "file": "assets/dorve/menu/truffle-fries.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. Golden fries topped with finely grated parmesan, thin lines of ivory truffle mayonnaise and a little chopped parsley. No meat. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "veggie-fries",
+      "file": "assets/dorve/menu/veggie-fries.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 menu photograph for Belgian friture DORVÉ. Photorealistic editorial food photography: matte nearly black charcoal wall occupying upper 45%, aged dark oak table below, warm soft light from upper left, realistic golden crisp textures and deep soft shadows. Three-quarter view, 85mm lens. Food centered low in frame, entire dish visible, generous dark negative space above. Off-white ceramic rectangular dish with plain cream parchment. No people, hands or watermarks. No restaurant references other than DORVÉ. Golden fries topped with roasted red and yellow peppers, golden chickpeas, chopped spring onion and pale herb-yogurt sauce. No meat. On the front of the off-white ceramic fries bowl print EXACTLY \"DORVÉ\" in small elegant gold uppercase serif letters, spelled D O R V É. No other lettering or logos. Absolutely no Atelier or Frites Atelier branding."
+    },
+    {
+      "id": "victoria",
+      "file": "assets/dorve/menu/victoria.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One brown Victoria Belgian blonde beer bottle with recognizable cream and dark label reading VICTORIA, beside a stemmed tulip glass of golden beer with white foam."
+    },
+    {
+      "id": "water",
+      "file": "assets/dorve/menu/water.webp",
+      "prompt": "Use case: product-mockup. Create one ORIGINAL premium portrait 4:5 beverage product photograph for Dorvé's menu. Matte black charcoal wall upper 45%, aged dark oak table below, warm soft side light from upper left, natural condensation and gentle shadows, 85mm three-quarter view, entire bottle or can and glass visible centered in lower half. Realistic recognizable retail packaging with the requested beverage brand label clearly visible and correctly spelled. No food, people, restaurant names, additional brands or watermarks. One elegant clear 500ml ACQUA PANNA glass bottle with its cream label, orange-gold Acqua Panna emblem and wordmark, and a small clear water tumbler. Still water, no bubbles."
+    },
+    {
+      "id": "white-wine",
+      "file": "assets/dorve/menu/white-wine.webp",
+      "prompt": "Use case: product-mockup. Asset type: one ORIGINAL premium portrait 4:5 drink photograph for Belgian friture DORVÉ. Photorealistic editorial product photography: matte nearly black charcoal wall across upper 45%, aged dark oak table below, warm soft light from upper left, deep soft shadows, realistic condensation, 85mm three-quarter view. Entire glass and drink container visible, centered low in frame with dark space above. Drink directly on table without a serving tray. No food, people, hands, labels, text, logos, watermarks or restaurant names anywhere. A clear elegant stemmed wine glass filled one-third with pale straw-gold white wine, beside a light-green wine bottle with no label or lettering."
+    }
+  ],
+  "variants": [
+    {
+      "id": "bicky--without-crispy-onions-pickles-red-sauce-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles-red-sauce-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles",
+        "red-sauce",
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices, red tomato sauce, pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: none of the optional toppings. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-pickles-red-sauce-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles-red-sauce-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles",
+        "red-sauce",
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices, red tomato sauce, pale white mayonnaise sauce. KEEP these ingredients clearly present: yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-pickles-red-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles-red-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles",
+        "red-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices, red tomato sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-pickles-red-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles-red-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles",
+        "red-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices, red tomato sauce. KEEP these ingredients clearly present: pale white mayonnaise sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-pickles-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles",
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices, pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: red tomato sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-pickles-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles",
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices, pale white mayonnaise sauce. KEEP these ingredients clearly present: red tomato sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-pickles-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices, yellow mustard-style sauce. KEEP these ingredients clearly present: red tomato sauce, pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-pickles",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-pickles.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "pickles"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, green pickle slices. KEEP these ingredients clearly present: red tomato sauce, pale white mayonnaise sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-red-sauce-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-red-sauce-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "red-sauce",
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, red tomato sauce, pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: green pickle slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-red-sauce-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-red-sauce-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "red-sauce",
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, red tomato sauce, pale white mayonnaise sauce. KEEP these ingredients clearly present: green pickle slices, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-red-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-red-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "red-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, red tomato sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: green pickle slices, pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-red-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-red-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "red-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, red tomato sauce. KEEP these ingredients clearly present: green pickle slices, pale white mayonnaise sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: green pickle slices, red tomato sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, pale white mayonnaise sauce. KEEP these ingredients clearly present: green pickle slices, red tomato sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces, yellow mustard-style sauce. KEEP these ingredients clearly present: green pickle slices, red tomato sauce, pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-crispy-onions",
+      "file": "assets/dorve/variants/bicky--without-crispy-onions.webp",
+      "productId": "bicky",
+      "removed": [
+        "crispy-onions"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: crispy fried onion pieces. KEEP these ingredients clearly present: green pickle slices, red tomato sauce, pale white mayonnaise sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles-red-sauce-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-pickles-red-sauce-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles",
+        "red-sauce",
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices, red tomato sauce, pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles-red-sauce-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-pickles-red-sauce-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles",
+        "red-sauce",
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices, red tomato sauce, pale white mayonnaise sauce. KEEP these ingredients clearly present: crispy fried onion pieces, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles-red-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-pickles-red-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles",
+        "red-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices, red tomato sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces, pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles-red-sauce",
+      "file": "assets/dorve/variants/bicky--without-pickles-red-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles",
+        "red-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices, red tomato sauce. KEEP these ingredients clearly present: crispy fried onion pieces, pale white mayonnaise sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-pickles-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles",
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices, pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces, red tomato sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-pickles-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles",
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices, pale white mayonnaise sauce. KEEP these ingredients clearly present: crispy fried onion pieces, red tomato sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-pickles-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices, yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces, red tomato sauce, pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-pickles",
+      "file": "assets/dorve/variants/bicky--without-pickles.webp",
+      "productId": "bicky",
+      "removed": [
+        "pickles"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: green pickle slices. KEEP these ingredients clearly present: crispy fried onion pieces, red tomato sauce, pale white mayonnaise sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-red-sauce-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-red-sauce-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "red-sauce",
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: red tomato sauce, pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces, green pickle slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-red-sauce-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-red-sauce-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "red-sauce",
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: red tomato sauce, pale white mayonnaise sauce. KEEP these ingredients clearly present: crispy fried onion pieces, green pickle slices, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-red-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-red-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "red-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: red tomato sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces, green pickle slices, pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-red-sauce",
+      "file": "assets/dorve/variants/bicky--without-red-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "red-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: red tomato sauce. KEEP these ingredients clearly present: crispy fried onion pieces, green pickle slices, pale white mayonnaise sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-white-sauce-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-white-sauce-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "white-sauce",
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: pale white mayonnaise sauce, yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces, green pickle slices, red tomato sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-white-sauce",
+      "file": "assets/dorve/variants/bicky--without-white-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "white-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: pale white mayonnaise sauce. KEEP these ingredients clearly present: crispy fried onion pieces, green pickle slices, red tomato sauce, yellow mustard-style sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "bicky--without-yellow-sauce",
+      "file": "assets/dorve/variants/bicky--without-yellow-sauce.webp",
+      "productId": "bicky",
+      "removed": [
+        "yellow-sauce"
+      ],
+      "reference": "assets/dorve/menu/bicky.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: yellow mustard-style sauce. KEEP these ingredients clearly present: crispy fried onion pieces, green pickle slices, red tomato sauce, pale white mayonnaise sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce-cheese-lettuce-tomato",
+      "file": "assets/dorve/variants/burger--without-burger-sauce-cheese-lettuce-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce",
+        "cheese",
+        "lettuce",
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce, melted cheddar cheese, all green leafy lettuce, red tomato slices. KEEP these ingredients clearly present: none of the optional toppings. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce-cheese-lettuce",
+      "file": "assets/dorve/variants/burger--without-burger-sauce-cheese-lettuce.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce",
+        "cheese",
+        "lettuce"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce, melted cheddar cheese, all green leafy lettuce. KEEP these ingredients clearly present: red tomato slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce-cheese-tomato",
+      "file": "assets/dorve/variants/burger--without-burger-sauce-cheese-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce",
+        "cheese",
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce, melted cheddar cheese, red tomato slices. KEEP these ingredients clearly present: all green leafy lettuce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce-cheese",
+      "file": "assets/dorve/variants/burger--without-burger-sauce-cheese.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce",
+        "cheese"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce, melted cheddar cheese. KEEP these ingredients clearly present: all green leafy lettuce, red tomato slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce-lettuce-tomato",
+      "file": "assets/dorve/variants/burger--without-burger-sauce-lettuce-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce",
+        "lettuce",
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce, all green leafy lettuce, red tomato slices. KEEP these ingredients clearly present: melted cheddar cheese. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce-lettuce",
+      "file": "assets/dorve/variants/burger--without-burger-sauce-lettuce.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce",
+        "lettuce"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce, all green leafy lettuce. KEEP these ingredients clearly present: melted cheddar cheese, red tomato slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce-tomato",
+      "file": "assets/dorve/variants/burger--without-burger-sauce-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce",
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce, red tomato slices. KEEP these ingredients clearly present: melted cheddar cheese, all green leafy lettuce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-burger-sauce",
+      "file": "assets/dorve/variants/burger--without-burger-sauce.webp",
+      "productId": "burger",
+      "removed": [
+        "burger-sauce"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: creamy burger sauce. KEEP these ingredients clearly present: melted cheddar cheese, all green leafy lettuce, red tomato slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-cheese-lettuce-tomato",
+      "file": "assets/dorve/variants/burger--without-cheese-lettuce-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "cheese",
+        "lettuce",
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: melted cheddar cheese, all green leafy lettuce, red tomato slices. KEEP these ingredients clearly present: creamy burger sauce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-cheese-lettuce",
+      "file": "assets/dorve/variants/burger--without-cheese-lettuce.webp",
+      "productId": "burger",
+      "removed": [
+        "cheese",
+        "lettuce"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: melted cheddar cheese, all green leafy lettuce. KEEP these ingredients clearly present: creamy burger sauce, red tomato slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-cheese-tomato",
+      "file": "assets/dorve/variants/burger--without-cheese-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "cheese",
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: melted cheddar cheese, red tomato slices. KEEP these ingredients clearly present: creamy burger sauce, all green leafy lettuce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-cheese",
+      "file": "assets/dorve/variants/burger--without-cheese.webp",
+      "productId": "burger",
+      "removed": [
+        "cheese"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: melted cheddar cheese. KEEP these ingredients clearly present: creamy burger sauce, all green leafy lettuce, red tomato slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-lettuce-tomato",
+      "file": "assets/dorve/variants/burger--without-lettuce-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "lettuce",
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: all green leafy lettuce, red tomato slices. KEEP these ingredients clearly present: creamy burger sauce, melted cheddar cheese. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-lettuce",
+      "file": "assets/dorve/variants/burger--without-lettuce.webp",
+      "productId": "burger",
+      "removed": [
+        "lettuce"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: all green leafy lettuce. KEEP these ingredients clearly present: creamy burger sauce, melted cheddar cheese, red tomato slices. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    },
+    {
+      "id": "burger--without-tomato",
+      "file": "assets/dorve/variants/burger--without-tomato.webp",
+      "productId": "burger",
+      "removed": [
+        "tomato"
+      ],
+      "reference": "assets/dorve/menu/burger.webp",
+      "prompt": "Use case: precise-object-edit. Asset type: realistic ingredient-choice variant for the DORVÉ menu. Edit ONLY the supplied burger photograph. Completely REMOVE these ingredients from the burger: red tomato slices. KEEP these ingredients clearly present: creamy burger sauce, melted cheddar cheese, all green leafy lettuce. Always keep the SAME top and bottom bun and meat patty. Preserve the exact ceramic tray, parchment, dark oak table, dark charcoal wall, warm lighting, camera angle, portrait framing and burger position. Let the bun settle naturally after removing toppings; no floating layers. Do not add any new ingredient or garnish. The result must be an ordinary photorealistic assembled burger. No lettering, logos or watermark. Change only the specified ingredients."
+    }
+  ]
+}
