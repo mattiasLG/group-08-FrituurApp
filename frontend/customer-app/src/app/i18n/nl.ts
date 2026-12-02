@@ -167,6 +167,8 @@ export const nl = {
   'cart.total': 'Totaal',
   'cart.discount': 'Friet + drank voordeel',
   'cart.combo': 'Friet + drank? € 0,50 voordeel per duo.',
+  'cart.totalInclVat': 'Totaal incl. btw',
+  'cart.includedVat': 'Inbegrepen btw',
 
   // Betaling
   'payment.success': 'Betaling geslaagd. Je bestelling staat hieronder.',

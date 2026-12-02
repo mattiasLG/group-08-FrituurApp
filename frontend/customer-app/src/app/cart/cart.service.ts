@@ -1,5 +1,5 @@
 import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
-import { PRODUCTS, Product } from '../menu/products';
+import { PRODUCTS, Product, ProductCategory } from '../menu/products';
 import { BURGER_OPTIONS } from '../menu/burger-options';
 
 export type PortionSize = 'small' | 'medium' | 'large';
@@ -8,6 +8,15 @@ export const PORTIONS: readonly { id: PortionSize; extraCents: number }[] = [
   { id: 'medium', extraCents: 130 },
   { id: 'large', extraCents: 260 },
 ];
+
+const TAKEAWAY_VAT_RATES: Record<ProductCategory, number> = {
+  fries: 6,
+  snacks: 6,
+  burgers: 6,
+  sauces: 6,
+  drinks: 6,
+  alcohol: 21
+};
 interface StoredCartLine {
   key: string;
   productId: string;
@@ -44,6 +53,29 @@ export class CartService {
   readonly totalCents = computed(() =>
     this.lines().reduce((sum, line) => sum + line.unitCents * line.quantity, 0),
   );
+
+  readonly vatBreakdown = computed(() => {
+
+    const totalsByRate = new Map<number, number>();
+
+    for(const line of this.lines()) {
+      const rate = TAKEAWAY_VAT_RATES[line.product.category]
+      const grossCents = line.unitCents * line.quantity;
+
+      totalsByRate.set(
+        rate,
+        (totalsByRate.get(rate)?? 0) + grossCents,
+      );
+    }
+
+    return [...totalsByRate.entries()]
+    .sort(([rateA], [rateB]) => rateA - rateB)
+    .map(([rate, grossCents]) => ({
+      rate,
+      vatCents: Math.round((grossCents * rate) / (100 + rate),
+    ),
+    }));
+  })
 
   constructor() {
     effect(() => {
