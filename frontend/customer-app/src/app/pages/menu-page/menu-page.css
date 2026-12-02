@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+.menu-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  color: var(--yellow);
+  background: var(--green);
+  pointer-events: none;
+}
+
+.menu-intro-mark {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.menu-intro.is-leaving {
+  animation: lift-intro 0.85s cubic-bezier(0.72, 0, 0.2, 1) both;
+}
+
+.menu-intro-track {
+  position: absolute;
+  top: calc(100% + clamp(1.35rem, 4svh, 2.5rem));
+  width: min(12rem, 58vw);
+  height: 3px;
+  overflow: hidden;
+  background: #dfaf5040;
+}
+
+.menu-intro-track::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: currentColor;
+  transform-origin: left center;
+  animation: fill-intro 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.is-intro-loading .hero-line > span,
+.is-intro-loading .hero-reveal {
+  animation: none;
+  visibility: hidden;
+}
+
+@keyframes lift-intro {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes fill-intro {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

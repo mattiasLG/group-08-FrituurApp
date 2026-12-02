@@ -1452,7 +1452,7 @@ footer .brand {
   html {
     scroll-behavior: auto;
   }
-  * {
+  :where(:not([data-menu-motion], [data-menu-motion] *)) {
     transition: none !important;
   }
 }

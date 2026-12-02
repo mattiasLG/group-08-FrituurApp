@@ -96,6 +96,8 @@ public sealed class Order : AggregateRoot
         {
             (OrderStatus.Pending, OrderStatus.Preparing) => true,
             (OrderStatus.Preparing, OrderStatus.Done) => true,
+            (OrderStatus.Pending, OrderStatus.Cancelled) => true,
+
             _ => false
         };
 
