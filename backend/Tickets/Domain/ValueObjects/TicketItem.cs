@@ -17,8 +17,8 @@ public sealed class TicketItem
 
     private TicketItem()
     {
-        NameNl = null;
-        NameEn = null;
+        NameNl = null!;
+        NameEn = null!;
         Extras = [];
         Without = [];
     }
@@ -84,8 +84,8 @@ public sealed class TicketItem
             string.IsNullOrWhiteSpace(nameEn) ? cleanNameNl : nameEn.Trim(),
             quantity,
             CleanText(portion),
-            CleanText(extras),
-            CleanText(without),
+            CleanList(extras),
+            CleanList(without),
             CleanText(note)
         );
     }
