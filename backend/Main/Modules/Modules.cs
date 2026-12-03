@@ -24,7 +24,10 @@ public static class ModuleExtensions
     public static async Task<WebApplication> UseModules(this WebApplication app)
     {
         await app.UseEFCoreModule();
-        await app.Services.MigrateTicketsDatabaseAsync();
+        if (app.Environment.IsDevelopment())
+        {
+            await app.Services.MigrateTicketsDatabaseAsync();
+        }
         
         app.UseWebApiModule();
         
