@@ -584,15 +584,14 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   transform: scale(1);
 }
 .product-meta {
-  display: grid;
-  grid-template-rows: minmax(2.8em, auto) auto;
-  gap: 8px;
+  display: block;
   padding-top: 16px;
   text-align: left;
   font-size: clamp(0.875rem, 0.98vw, 1.125rem);
   line-height: 1.4;
 }
 .product-meta h3 {
+  display: inline;
   margin: 0;
   font-family: var(--font-body);
   font-size: inherit;
@@ -604,7 +603,7 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   overflow-wrap: anywhere;
 }
 .product-price {
-  display: block;
+  display: inline;
   margin: 0;
   white-space: nowrap;
   font-family: Arial, Helvetica, sans-serif;
@@ -613,6 +612,9 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   letter-spacing: 0;
   word-spacing: normal;
   color: var(--muted);
+}
+.product-price::before {
+  content: " - ";
 }
 .sharing-section {
   padding: 110px var(--page-gutter);

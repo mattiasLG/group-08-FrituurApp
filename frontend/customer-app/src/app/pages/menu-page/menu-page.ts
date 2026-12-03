@@ -230,6 +230,24 @@ export class MenuPage {
     this.lenis.scrollTo('#catalog', { duration: 1.4 });
   }
 
+  protected keepProductInView(event: FocusEvent): void {
+    const product = event.currentTarget as HTMLElement;
+    requestAnimationFrame(() => {
+      const { top, bottom } = product.getBoundingClientRect();
+      const topInset =
+        Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (top >= topInset && bottom <= window.innerHeight) return;
+
+      const visibleHeight = window.innerHeight - topInset;
+      const offset = -(topInset + Math.max(0, (visibleHeight - product.offsetHeight) / 2));
+      if (this.lenis) {
+        this.lenis.scrollTo(product, { offset, duration: 0.5 });
+      } else {
+        product.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+
   protected search(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
   }

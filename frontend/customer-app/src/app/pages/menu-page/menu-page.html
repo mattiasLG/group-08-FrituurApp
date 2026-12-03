@@ -88,6 +88,7 @@
             <button
               class="product-open"
               type="button"
+              (focus)="keepProductInView($event)"
               (click)="openProduct(product, $event)"
               [attr.aria-label]="i18n.text(product.name)"
             >
