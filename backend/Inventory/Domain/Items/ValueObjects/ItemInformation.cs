@@ -9,19 +9,15 @@ public sealed record ItemInformation : ValueObject
     public LocalizedText Description { get; private init; }
     public LocalizedText Ingredients { get; private init; }
 
-    // EF Core constructor
-    private ItemInformation()
-    {
-    }
 
     private ItemInformation(
         LocalizedText name,
         LocalizedText description,
-        LocalizedText Ingredients)
+        LocalizedText ingredients)
     {
         Name = name;
         Description = description;
-        Ingredients = Ingredients;
+        Ingredients = ingredients;
     }
 
     public static ItemInformation Create(
