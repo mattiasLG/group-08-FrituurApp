@@ -1,4 +1,6 @@
 using FrituurApp.Inventory.Main.Modules.WebApi;
+using FrituurApp.Orders.Main.Modules.WebApi;
+using FrituurApp.Orders.Infrastructure.WebApi.Controllers.Order;
 using FrituurApp.Shared.Infrastructure.WebApi;
 using Microsoft.OpenApi;
 
@@ -11,6 +13,8 @@ public static class WebApiModule
         IConfiguration configuration
     )
     {
+        services.AddControllers()
+            .AddApplicationPart(typeof(PlaceOrderController).Assembly);
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
@@ -58,7 +62,7 @@ public static class WebApiModule
         string specificationFullPath = specificationPath + specificationName;
 
         app.MapOpenApi(specificationFullPath);
-        
+
         if (!app.Environment.IsProduction())
         {
             app.UseSwaggerUI(options => options.SwaggerEndpoint(specificationFullPath, specificationName));
@@ -67,7 +71,7 @@ public static class WebApiModule
         app.UseHttpsRedirection();
         app.MapHealthChecks("/health");
         app.AddInventoryRoutes();
-
+        app.MapOrdersModule();
         return app;
-    }
+        }
 }
