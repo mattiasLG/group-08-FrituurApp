@@ -34,11 +34,24 @@ public sealed record LocalizedText : ValueObject
     }
 
     public static LocalizedText Create(
-        IReadOnlyDictionary<string, string> values)
+    IReadOnlyDictionary<string, string> values)
     {
+
         IReadOnlyDictionary<Language, string> mapped = values
             .ToDictionary(
-                kvp => Enum.Parse<Language>(kvp.Key, true),
+                kvp =>
+                {
+                    if (!Enum.TryParse<Language>(
+                            kvp.Key,
+                            true,
+                            out Language language)
+                        || !Enum.IsDefined(language))
+                    {
+                        throw new InvalidLanguageException(kvp.Key);
+                    }
+
+                    return language;
+                },
                 kvp => kvp.Value
             );
 
