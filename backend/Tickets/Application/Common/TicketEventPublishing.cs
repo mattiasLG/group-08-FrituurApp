@@ -19,7 +19,7 @@ internal static class TicketEventPublishing
                 domainEvent.version,
                 domainEvent.OccurredOnUtc);
 
-            await publisher.PublishAsync(integrationEvent, cancellationToken)
+            await publisher.PublishAsync(integrationEvent, cancellationToken);
         }
 
         ticket.ClearDomainEvents();

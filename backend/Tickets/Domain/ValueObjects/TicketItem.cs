@@ -17,8 +17,8 @@ public sealed class TicketItem
 
     private TicketItem()
     {
-        NameNl = "";
-        NameEn = "";
+        NameNl = null;
+        NameEn = null;
         Extras = [];
         Without = [];
     }
