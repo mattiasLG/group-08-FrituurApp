@@ -1,0 +1,138 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-size: calc(1rem * var(--ticket-scale, 1));
+}
+
+:host(.is-preparing) {
+  border-color: var(--green);
+}
+
+.ticket-panel__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75em;
+  padding: 0.75em 1em;
+  border-bottom: 1px solid var(--line);
+}
+
+.ticket-panel__title {
+  flex: 1;
+  min-width: 0;
+}
+
+  .ticket-panel__title h2 {
+    margin: 0;
+    font-size: 1.8em;
+    line-height: 1;
+  }
+
+  .ticket-panel__title p {
+    margin: 0.25em 0 0;
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+
+.ticket-panel__status {
+  padding: 0.2em 0.6em;
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 0.8em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:host(.is-preparing) .ticket-panel__status {
+  background: var(--green);
+  color: #fff;
+}
+
+.ticket-panel__close {
+  padding: 0 0.2em;
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.ticket-panel__items {
+  flex: 1;
+  margin: 0;
+  padding: 0.5em 1em;
+  overflow-y: auto;
+  list-style: none;
+}
+
+  .ticket-panel__items li {
+    display: flex;
+    gap: 0.6em;
+    padding: 0.5em 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+.ticket-panel__quantity {
+  min-width: 2.2em;
+  font-size: 1.4em;
+  font-weight: 800;
+}
+
+.ticket-panel__items strong {
+  font-size: 1.25em;
+}
+
+.ticket-panel__portion {
+  margin-left: 0.5em;
+  padding: 0.1em 0.5em;
+  border-radius: 6px;
+  background: var(--cream);
+  font-size: 0.85em;
+}
+
+.ticket-panel__extras,
+.ticket-panel__without,
+.ticket-panel__note {
+  margin: 0.2em 0 0;
+}
+
+.ticket-panel__without {
+  color: #b3261e;
+  font-weight: 700;
+}
+
+.ticket-panel__note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.ticket-panel__actions {
+  padding: 0.75em 1em;
+  border-top: 1px solid var(--line);
+}
+
+.ticket-panel__actions .primary {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ticket-panel__start:enabled {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.ticket-panel__start:enabled:hover {
+  border-color: var(--ink);
+}
+
+.ticket-panel__actions .primary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

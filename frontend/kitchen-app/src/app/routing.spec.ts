@@ -4,6 +4,8 @@ import { App } from './app';
 import { routes } from './app.routes';
 import { LanguageService } from './i18n/language.service';
 import { TranslatedTitleStrategy } from './i18n/translated-title-strategy';
+import { MockTicketApi } from './tickets/mock-ticket-api';
+import { TicketApi } from './tickets/ticket-api';
 
 describe('Routing', () => {
   beforeEach(async () => {
@@ -13,6 +15,7 @@ describe('Routing', () => {
       providers: [
         provideRouter(routes),
         { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
+        { provide: TicketApi, useClass: MockTicketApi },
       ],
     }).compileComponents();
   });

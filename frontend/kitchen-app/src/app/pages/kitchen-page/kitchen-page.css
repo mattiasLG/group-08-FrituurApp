@@ -1,0 +1,192 @@
+:host {
+  display: block;
+  /* De site-header is position: fixed; zonder deze ruimte valt de bovenkant van het bord eronder. */
+  --kitchen-header-height: 104px;
+  padding-top: var(--kitchen-header-height);
+}
+
+@media (max-width: 760px) {
+  :host {
+    --kitchen-header-height: 84px;
+  }
+}
+
+.kitchen-board {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  height: calc(100dvh - var(--kitchen-header-height));
+  min-height: 520px;
+  border-top: 3px solid var(--ink);
+  background: var(--cream);
+}
+
+/* ---------- linkerkolom ---------- */
+
+.ticket-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 3px solid var(--ink);
+  background: #fff;
+}
+
+.ticket-sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+  .ticket-sidebar__header h1 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+.ticket-count {
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--yellow);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ticket-refresh {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+  .ticket-refresh:hover {
+    background: var(--cream);
+  }
+
+.ticket-message {
+  margin: 12px 16px 0;
+  color: var(--muted);
+}
+
+.ticket-message--error {
+  color: #b3261e;
+  font-weight: 700;
+}
+
+.ticket-list {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ticket-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--cream);
+  text-align: left;
+}
+
+  .ticket-list-item:hover {
+    border-color: var(--line);
+  }
+
+  .ticket-list-item.is-open {
+    border-color: var(--green);
+    background: #fff;
+  }
+
+.ticket-list-item__number {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ticket-list-item__summary {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-list-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.ticket-list-item__status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ticket-list-item.is-preparing .ticket-list-item__status {
+  background: var(--green);
+  color: #fff;
+}
+
+.ticket-list-item__age {
+  margin-inline-start: auto;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- rechterkant: open tickets ---------- */
+
+.ticket-stage {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+}
+
+.ticket-stage__empty {
+  place-self: center;
+  max-width: 320px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Smal scherm: lijst boven, tickets onder elkaar. */
+@media (max-width: 760px) {
+  .kitchen-board {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+
+  .ticket-sidebar {
+    max-height: 40vh;
+    border-right: 0;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .ticket-stage {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: none !important;
+  }
+
+  app-ticket-panel {
+    scroll-margin-top: calc(var(--kitchen-header-height) + 12px);
+  }
+}

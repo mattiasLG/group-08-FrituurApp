@@ -2,6 +2,7 @@
 
     <ItemGroup>
         <ProjectReference Include="../Inventory/Main/FrituurApp.Inventory.Main.csproj" />
+        <ProjectReference Include="../Tickets/Main/FrituurApp.Tickets.Main.csproj" />
     </ItemGroup>
 
     <PropertyGroup>

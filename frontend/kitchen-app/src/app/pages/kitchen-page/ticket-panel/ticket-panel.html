@@ -1,0 +1,49 @@
+<header class="ticket-panel__header">
+  <div class="ticket-panel__title">
+    <h2>#{{ ticket().orderNumber }}</h2>
+    <p>{{ itemCount() }} {{ 'kitchen.items' | t }} · {{ waitingMinutes() }} min</p>
+  </div>
+  <span class="ticket-panel__status">{{ statusKey() | t }}</span>
+  <button type="button"
+          class="ticket-panel__close"
+          (click)="closePanel.emit()"
+          [attr.aria-label]="'kitchen.closePanel' | t"
+          [title]="'kitchen.closePanel' | t">
+    ×
+  </button>
+</header>
+
+<ul class="ticket-panel__items">
+  @for (item of ticket().items; track item.lineNumber) {
+  <li>
+    <span class="ticket-panel__quantity">{{ item.quantity }}×</span>
+    <div>
+      <strong>{{ i18n.text(item.name) }}</strong>
+      @if (item.portion) {
+      <span class="ticket-panel__portion">{{ 'portion.' + item.portion | t }}</span>
+      }
+      @if (item.extras.length) {
+      <p class="ticket-panel__extras">+ {{ item.extras.join(', ') }}</p>
+      }
+      @if (item.without.length) {
+      <p class="ticket-panel__without">{{ 'burger.without' | t }} {{ item.without.join(', ') }}</p>
+      }
+      @if (item.note) {
+      <p class="ticket-panel__note">{{ item.note }}</p>
+      }
+    </div>
+  </li>
+  }
+</ul>
+
+<footer class="ticket-panel__actions">
+  @if (ticket().status === 'Waiting') {
+  <button type="button" class="primary ticket-panel__start" [disabled]="busy()" (click)="start.emit()">
+    {{ 'kitchen.start' | t }}
+  </button>
+  } @else {
+  <button type="button" class="primary" [disabled]="busy()" (click)="finish.emit()">
+    {{ 'kitchen.done' | t }}
+  </button>
+  }
+</footer>

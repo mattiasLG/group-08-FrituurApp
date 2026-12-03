@@ -1,5 +1,6 @@
 using FrituurApp.Inventory.Main.Modules.WebApi;
 using FrituurApp.Shared.Infrastructure.WebApi;
+using FrituurApp.Tickets.Main;
 using Microsoft.OpenApi;
 
 namespace FrituurApp.Main.Modules.WebApi;
@@ -67,6 +68,7 @@ public static class WebApiModule
         app.UseHttpsRedirection();
         app.MapHealthChecks("/health");
         app.AddInventoryRoutes();
+        app.MapTicketsModule();
 
         return app;
     }
