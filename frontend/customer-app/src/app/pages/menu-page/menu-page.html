@@ -45,7 +45,7 @@
           class="choice"
           [class.selected]="selectedCategory() === category"
           [attr.aria-pressed]="selectedCategory() === category"
-          (click)="selectedCategory.set(category)"
+          (click)="selectCategory(category)"
         >
           {{ 'category.' + category | t }}
         </button>
@@ -67,7 +67,10 @@
     {{ sections().length }} {{ 'design.categoriesFound' | t }}
   </div>
   @for (section of sections(); track section.category) {
-    <section class="food-section" [attr.aria-labelledby]="'heading-' + section.category">
+    <section
+      class="food-section"
+      [attr.aria-labelledby]="'heading-' + section.category"
+    >
       <div class="food-section-heading" data-menu-motion data-reveal>
         <h2 [id]="'heading-' + section.category">{{ 'category.' + section.category | t }}</h2>
         <p>{{ 'design.' + section.category + 'Intro' | t }}</p>

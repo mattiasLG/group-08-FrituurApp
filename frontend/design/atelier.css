@@ -441,11 +441,15 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   transform-origin: center top;
 }
 .catalog-toolbar {
+  position: sticky;
+  top: 6.25rem;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 26px var(--page-gutter);
   gap: 24px;
+  background: var(--cream);
   border-bottom: 1px solid var(--line);
 }
 .choices {
@@ -1518,6 +1522,9 @@ select {
 @media (max-width: 760px) {
   .header {
     padding: 18px var(--page-gutter);
+  }
+  .catalog-toolbar {
+    top: 5.25rem;
   }
   .brand .brand-monogram {
     width: 32px;

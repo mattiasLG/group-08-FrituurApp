@@ -63,9 +63,6 @@ export class MenuPage {
   protected readonly sections = computed(() => {
     const query = this.query().toLocaleLowerCase().trim();
     return (['fries', 'sauces', 'burgers', 'snacks', 'drinks', 'alcohol'] as ProductCategory[])
-      .filter(
-        (category) => this.selectedCategory() === 'all' || category === this.selectedCategory(),
-      )
       .map((category) => ({
         category,
         products: this.products.filter(
@@ -228,6 +225,35 @@ export class MenuPage {
     if (!this.lenis) return;
     event.preventDefault();
     this.lenis.scrollTo('#catalog', { duration: 1.4 });
+  }
+
+  protected selectCategory(category: 'all' | ProductCategory): void {
+    const targetCategory =
+      category === 'all' ? this.sections()[0]?.category : category;
+    if (!targetCategory) return;
+
+    const target = this.host.nativeElement.querySelector<HTMLElement>(
+      `#heading-${targetCategory}`,
+    );
+    const toolbar = this.host.nativeElement.querySelector<HTMLElement>('.catalog-toolbar');
+    if (!target || !toolbar) return;
+
+    this.selectedCategory.set(category);
+    const toolbarTop = Number.parseFloat(getComputedStyle(toolbar).top) || 0;
+    const reveal = target.closest<HTMLElement>('.will-reveal:not(.is-revealed)');
+    const revealY = reveal
+      ? Number.parseFloat(getComputedStyle(reveal).getPropertyValue('translate').split(' ')[1]) || 0
+      : 0;
+    const scrollTop =
+      target.getBoundingClientRect().top +
+      window.scrollY -
+      revealY -
+      (toolbarTop + toolbar.offsetHeight + 16);
+    if (this.lenis) {
+      this.lenis.scrollTo(scrollTop, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: Math.max(0, scrollTop), behavior: 'smooth' });
+    }
   }
 
   protected keepProductInView(event: FocusEvent): void {
