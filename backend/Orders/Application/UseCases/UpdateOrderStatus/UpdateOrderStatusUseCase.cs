@@ -18,7 +18,7 @@ public sealed class UpdateOrderStatusUseCase(
 
         if (order is null)
         {
-            throw new InvalidOperationException(
+            throw new KeyNotFoundException(
                 $"Order '{command.OrderId}' was not found.");
         }
 
