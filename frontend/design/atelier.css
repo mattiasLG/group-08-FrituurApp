@@ -561,6 +561,8 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   color: var(--cream);
   text-align: center;
   font: 400 clamp(1.5rem, 2vw, 2.75rem)/1.05 var(--font-heading);
+  overflow-wrap: anywhere;
+  hyphens: auto;
   text-transform: uppercase;
   transform: scale(0.9);
   opacity: 0;
@@ -755,6 +757,12 @@ select {
 .product-dialog-content h2 {
   font-size: clamp(2rem, 3.7vw, 4rem);
   margin: 24px auto;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.dialog-product-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .product-dialog-content p {
   max-width: 550px;

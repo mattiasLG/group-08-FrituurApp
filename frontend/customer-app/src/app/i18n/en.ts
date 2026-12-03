@@ -168,6 +168,8 @@ export const en: Record<TranslationKey, string> = {
   'cart.total': 'Total',
   'cart.discount': 'Fries + drink discount',
   'cart.combo': 'Fries + drink? Save €0.50 per pair.',
+  'cart.totalInclVat': 'Total incl. VAT',
+  'cart.includedVat': 'Included VAT',
 
   // Payment
   'payment.success': 'Payment successful. Your order is below.',

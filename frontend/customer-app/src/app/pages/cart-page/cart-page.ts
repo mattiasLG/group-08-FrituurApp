@@ -90,9 +90,17 @@ import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
             ><span>{{ cart.count() }}</span>
           </div>
           <div class="cart-summary-line cart-summary-total">
-            <strong>{{ 'cart.total' | t }}</strong
+            <strong>{{ 'cart.totalInclVat' | t }}</strong
             ><strong>{{ i18n.money(cart.totalCents()) }}</strong>
           </div>
+          @for( vat of cart.vatBreakdown(); track vat.rate) {
+            <div class="cart-summary-line">
+              <span>
+                {{ 'cart.includedVat' | t}} ({{ vat.rate }}%)
+              </span>
+              <span>{{ i18n.money(vat.vatCents)}}</span>
+            </div>
+          } 
           <button type="button" class="primary full" disabled>{{ 'cart.checkout' | t }}</button>
         </aside>
       </div>
