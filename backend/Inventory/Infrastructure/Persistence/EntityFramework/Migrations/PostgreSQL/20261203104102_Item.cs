@@ -22,8 +22,8 @@ namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Migrat
                     Price = table.Column<decimal>(type: "numeric", nullable: false),
                     StockQuantity = table.Column<int>(type: "integer", nullable: false),
                     MinimumStockQuantity = table.Column<int>(type: "integer", nullable: false),
-                    IsAvailable = table.Column<bool>(type: "boolean", nullable: false),
-                    Allergens = table.Column<string>(type: "jsonb", nullable: true)
+                    Allergens = table.Column<string>(type: "jsonb", nullable: false),
+                    IsAvailable = table.Column<bool>(type: "boolean", nullable: false)
                 },
                 constraints: table =>
                 {

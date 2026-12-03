@@ -1,4 +1,5 @@
 using System.Text.Json;
+using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using Microsoft.EntityFrameworkCore;
@@ -49,10 +50,20 @@ public sealed class ItemConfiguration : IEntityTypeConfiguration<Item>
             .IsRequired();
 
         // Allergens
-        builder.OwnsMany(x => x.Allergens, allergen =>
-        {
-            allergen.ToJson();
-        });
+        builder.Property(x => x.Allergens)
+            .HasConversion(
+                allergens => JsonSerializer.Serialize(
+                    allergens.Select(a => a.AllergenChoice.ToString()).ToList(),
+                    (JsonSerializerOptions?)null
+                ),
+                json => JsonSerializer.Deserialize<List<string>>(
+                    json,
+                    (JsonSerializerOptions?)null
+                )!
+                .Select(Allergen.Create)
+                .ToList()
+            )
+            .HasColumnType("jsonb");
     }
 
     private static PropertyBuilder<LocalizedText> ConfigureLocalizedText(

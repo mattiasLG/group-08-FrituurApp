@@ -27,6 +27,10 @@ namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Migrat
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Allergens")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("jsonb");
@@ -54,32 +58,6 @@ namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Migrat
                     b.HasKey("Id");
 
                     b.ToTable("Item", (string)null);
-                });
-
-            modelBuilder.Entity("FrituurApp.Inventory.Domain.Items.Item", b =>
-                {
-                    b.OwnsMany("FrituurApp.Inventory.Domain.Enums.Allergen", "Allergens", b1 =>
-                        {
-                            b1.Property<Guid>("ItemId");
-
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAdd();
-
-                            b1.Property<int>("AllergenChoice");
-
-                            b1.HasKey("ItemId", "__synthesizedOrdinal");
-
-                            b1.ToTable("Item");
-
-                            b1
-                                .ToJson("Allergens")
-                                .HasColumnType("jsonb");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ItemId");
-                        });
-
-                    b.Navigation("Allergens");
                 });
 #pragma warning restore 612, 618
         }

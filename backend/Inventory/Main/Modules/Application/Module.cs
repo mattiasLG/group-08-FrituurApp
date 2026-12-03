@@ -14,10 +14,10 @@ public static class ApplicationModule{
     )
     {
         services.AddScoped<IUseCase<AddItemInput, Guid>, AddItem>();
-        services.AddScoped<IUseCase<DecreaseItemStockInput, Guid>, DecreaseItemStock>();
         services.AddScoped<IUseCase<DeleteItemInput>, DeleteItem>();
         services.AddScoped<IGetAllItems, GetAllItemsQuery>();
         services.AddScoped<IUseCase<IncreaseItemStockInput>, IncreaseItemStock>();
+        services.AddScoped<IUseCase<DecreaseItemStockInput>, DecreaseItemStock>();
         services.AddScoped<IUseCase<UpdateItemInput, Guid>, UpdateItem>();
         services.RegisterPolicies();
         return services;

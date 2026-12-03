@@ -14,9 +14,9 @@ public sealed record DecreaseItemStockInput(
 public sealed class DecreaseItemStock(
     IUnitOfWork uow,
     ILogger<DecreaseItemStock> logger
-) : IUseCase<DecreaseItemStockInput, Guid>
+) : IUseCase<DecreaseItemStockInput>
 {
-    async public Task<Guid> Execute(DecreaseItemStockInput input)
+    async public Task Execute(DecreaseItemStockInput input)
     {
         logger.LogInformation("Updating Item from Inventory");
 
@@ -35,7 +35,5 @@ public sealed class DecreaseItemStock(
         await uow.Do();
 
         logger.LogInformation($"Successfully decreased Item [{item.Id.Value}] stock [{item.StockQuantity.Amount}]");
-
-        return item.Id.Value;
     }
 }
