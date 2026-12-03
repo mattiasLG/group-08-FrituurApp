@@ -57,7 +57,7 @@ public static class TicketEndpoints
         {
             group.MapPost("/dev/simulate", (
                 CreateTicketFromPaymentUseCase useCase,
-                CancellationToken CancellationToken) =>
+                CancellationToken cancellationToken) =>
                 HandleAsync(() => useCase.HandleAsync(CreateDemoCommand(), cancellationToken))
             );
         }
