@@ -38,7 +38,7 @@
 
 <footer class="ticket-panel__actions">
   @if (ticket().status === 'Waiting') {
-  <button type="button" class="primary" [disabled]="busy()" (click)="start.emit()">
+  <button type="button" class="primary ticket-panel__start" [disabled]="busy()" (click)="start.emit()">
     {{ 'kitchen.start' | t }}
   </button>
   } @else {

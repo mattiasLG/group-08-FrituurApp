@@ -87,8 +87,8 @@
 
 .ticket-list-item {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 2px 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
   width: 100%;
   padding: 10px 12px;
   border: 2px solid transparent;
@@ -107,25 +107,47 @@
   }
 
 .ticket-list-item__number {
-  grid-row: span 2;
   font-size: 1.15rem;
   font-weight: 800;
 }
 
 .ticket-list-item__summary {
   overflow: hidden;
+  color: var(--muted);
+  font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ticket-list-item__meta {
-  color: var(--muted);
-  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
 }
 
-.ticket-list-item.is-preparing .ticket-list-item__meta {
-  color: var(--green);
+.ticket-list-item__status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.875rem;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.ticket-list-item.is-preparing .ticket-list-item__status {
+  background: var(--green);
+  color: #fff;
+}
+
+.ticket-list-item__age {
+  margin-inline-start: auto;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ---------- rechterkant: open tickets ---------- */
@@ -162,5 +184,9 @@
   .ticket-stage {
     grid-template-columns: 1fr !important;
     grid-template-rows: none !important;
+  }
+
+  app-ticket-panel {
+    scroll-margin-top: calc(var(--kitchen-header-height) + 12px);
   }
 }

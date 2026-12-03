@@ -31,11 +31,12 @@
                 [class.is-preparing]="ticket.status === 'Preparing'"
                 [attr.aria-pressed]="openSet().has(ticket.id)"
                 (click)="toggle(ticket)">
-          <span class="ticket-list-item__number">#{{ ticket.orderNumber }}</span>
-          <span class="ticket-list-item__summary">{{ summary(ticket) }}</span>
           <span class="ticket-list-item__meta">
-            {{ statusKey(ticket) | t }} · {{ waitingMinutes(ticket) }} min
+            <span class="ticket-list-item__number">#{{ ticket.orderNumber }}</span>
+            <span class="ticket-list-item__status">{{ statusKey(ticket) | t }}</span>
+            <span class="ticket-list-item__age">{{ waitingMinutes(ticket) }} min</span>
           </span>
+          <span class="ticket-list-item__summary">{{ summary(ticket) }}</span>
         </button>
       </li>
       }
@@ -47,7 +48,8 @@
        [style.grid-template-rows]="layout().rows"
        [style.--ticket-scale]="layout().scale">
     @for (ticket of openTickets(); track ticket.id) {
-    <app-ticket-panel [ticket]="ticket"
+    <app-ticket-panel [id]="'ticket-panel-' + ticket.id"
+                      [ticket]="ticket"
                       [busy]="busySet().has(ticket.id)"
                       [waitingMinutes]="waitingMinutes(ticket)"
                       (start)="start(ticket)"

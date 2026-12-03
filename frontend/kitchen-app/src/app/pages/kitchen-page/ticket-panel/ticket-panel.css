@@ -113,7 +113,26 @@
   border-top: 1px solid var(--line);
 }
 
-  .ticket-panel__actions button {
-    width: 100%;
-    font-size: 1.1em;
-  }
+.ticket-panel__actions .primary {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ticket-panel__start:enabled {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.ticket-panel__start:enabled:hover {
+  border-color: var(--ink);
+}
+
+.ticket-panel__actions .primary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

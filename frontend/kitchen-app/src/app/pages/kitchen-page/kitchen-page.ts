@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   EMPTY,
@@ -20,6 +20,7 @@ import { TicketPanel } from './ticket-panel/ticket-panel';
 
 /** Meer dan 9 tegelijk wordt onleesbaar; de oudste open sluit dan automatisch. */
 const MAX_OPEN_TICKETS = 9;
+const MOBILE_BOARD_QUERY = '(max-width: 760px)';
 
 /**
  * Keukenscherm: links alle open bestellingen, rechts de aangeklikte bestellingen in het groot.
@@ -33,6 +34,8 @@ const MAX_OPEN_TICKETS = 9;
 })
 export class KitchenPage {
   private readonly api = inject(TicketApi);
+  private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
   protected readonly i18n = inject(LanguageService);
   private readonly reload$ = new Subject<void>();
 
@@ -101,11 +104,25 @@ export class KitchenPage {
 
   /** Klik in de lijst: open het ticket in het groot, of sluit het als het al open is. */
   protected toggle(ticket: Ticket): void {
-    this.openIds.update((ids) =>
-      ids.includes(ticket.id)
-        ? ids.filter((id) => id !== ticket.id)
-        : [...ids, ticket.id].slice(-MAX_OPEN_TICKETS),
-    );
+    if (this.openSet().has(ticket.id)) {
+      this.openIds.update((ids) => ids.filter((id) => id !== ticket.id));
+      return;
+    }
+
+    this.openIds.update((ids) => [...ids, ticket.id].slice(-MAX_OPEN_TICKETS));
+    if (this.document.defaultView?.matchMedia?.(MOBILE_BOARD_QUERY).matches) {
+      afterNextRender(
+        {
+          write: () => {
+            this.document.getElementById(`ticket-panel-${ticket.id}`)?.scrollIntoView({
+              behavior: 'instant',
+              block: 'start',
+            });
+          },
+        },
+        { injector: this.injector },
+      );
+    }
   }
 
   protected start(ticket: Ticket): void {
