@@ -1,17 +1,18 @@
 using Aornis;
 using Microsoft.EntityFrameworkCore;
 using FrituurApp.Shared.Domain;
-using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
 
-namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Repositories;
+namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Repositories;
 
-public abstract class EfCoreGenericRepository<TAggregateRoot, TId>
+public abstract class EfCoreGenericRepository<TAggregateRoot, TId, TDomainDbContext>
 (
-    DomainDbContext context
+    TDomainDbContext context
 )
     : IRepository<TAggregateRoot, TId>
     where TAggregateRoot : AggregateRoot<TId>
     where TId : struct, IEntityId
+    where TDomainDbContext : DomainDbContext
 {
     protected readonly DomainDbContext _context = context;
     public virtual Task<bool> Exists(TId id)

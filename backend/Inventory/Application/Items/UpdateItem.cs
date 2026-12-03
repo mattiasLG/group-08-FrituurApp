@@ -3,10 +3,11 @@ using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Shared.Application.Contracts.Ports;
-using Howestprime.Movies.Shared.Exceptions;
+using FrituurApp.Shared.Exceptions;
 using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Application.Items;
+
 
 public sealed record UpdateItemInput(
     Guid Id,
@@ -22,7 +23,7 @@ public sealed record UpdateItemInput(
 
 public sealed class UpdateItem(
     IUnitOfWork uow,
-    ILogger logger
+    ILogger<UpdateItem> logger
 ) : IUseCase<UpdateItemInput, Guid>
 {
     public async Task<Guid> Execute(UpdateItemInput input)
@@ -38,58 +39,45 @@ public sealed class UpdateItem(
                 $"Item with ID {input.Id} not found."
             ));
 
+        // Update localized text.
+        LocalizedText? name = input.Name is not null
+            ? LocalizedText.Create(input.Name)
+            : null;
 
-        ItemInformation? itemInformation = null;
+        LocalizedText? description = input.Description is not null
+            ? LocalizedText.Create(input.Description)
+            : null;
 
-        if (input.Name is not null ||
-            input.Description is not null ||
-            input.Ingredients is not null)
-        {
-            itemInformation = ItemInformation.Create(
-                input.Name is not null
-                    ? LocalizedText.Create(input.Name)
-                    : item.ItemInformation.Name,
+        LocalizedText? ingredients = input.Ingredients is not null
+            ? LocalizedText.Create(input.Ingredients)
+            : null;
 
-                input.Description is not null
-                    ? LocalizedText.Create(input.Description)
-                    : item.ItemInformation.Description,
-
-                input.Ingredients is not null
-                    ? LocalizedText.Create(input.Ingredients)
-                    : item.ItemInformation.Ingrediants
-            );
-        }
-
+        // Update price.
         Price? price = input.Price.HasValue
             ? Price.Create(input.Price.Value)
             : null;
 
+        // Update stock quantity.
+        StockQuantity? stockQuantity = input.StockQuantity.HasValue
+            ? StockQuantity.Create(input.StockQuantity.Value)
+            : null;
 
-        StockQuantity? stockQuantity = null;
-
-        if (input.StockQuantity.HasValue)
-        {
-            stockQuantity = StockQuantity.Create(
-                input.StockQuantity ?? item.StockQuantity.Amount
-            );
-        }
-
-        MinimumStockQuantity? minimumStockQuantity = null;
-        if (input.LowStockThreshold.HasValue)
-        {
-            minimumStockQuantity = MinimumStockQuantity.Create(
-                input.LowStockThreshold ?? item.MinimumStockQuantity.Amount);
-        }
-
+        // Update minimum stock quantity.
+        MinimumStockQuantity? minimumStockQuantity =
+            input.LowStockThreshold.HasValue
+                ? MinimumStockQuantity.Create(input.LowStockThreshold.Value)
+                : null;
 
         // Update allergens.
         List<Allergen>? allergens = input.Allergens is not null
-            ? [.. input.Allergens.Select(a=> Allergen.Create(a))]
+            ? [.. input.Allergens.Select(Allergen.Create)]
             : null;
 
         // Apply changes.
         item.Update(
-            itemInformation,
+            name,
+            description,
+            ingredients,
             price,
             stockQuantity,
             minimumStockQuantity,
@@ -100,7 +88,10 @@ public sealed class UpdateItem(
         await uow.Save<IItemRepository>(item);
         await uow.Do();
 
-        logger.LogInformation("Successfully updated Item {ItemId}", item.Id);
+        logger.LogInformation(
+            "Successfully updated Item {ItemId}",
+            item.Id
+        );
 
         return input.Id;
     }

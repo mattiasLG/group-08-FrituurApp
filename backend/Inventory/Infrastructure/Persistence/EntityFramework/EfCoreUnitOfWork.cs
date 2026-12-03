@@ -1,13 +1,13 @@
 using Microsoft.Extensions.Logging;
 using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Logging;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
-using FrituurApp.Inventory.Shared.Logging;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework;
 
 public sealed class EntityFrameworkUoW (
-    DomainDbContext dbContext,
+    InventoryDomainDbContext dbContext,
     ILogger<EntityFrameworkUoW> logger
 ) : IUnitOfWork
 {

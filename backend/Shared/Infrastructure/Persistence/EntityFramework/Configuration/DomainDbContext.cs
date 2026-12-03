@@ -1,11 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using FrituurApp.Shared.Domain.DomainEvents;
-using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 
-namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
+namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
 
 public abstract class DomainDbContext : DbContext
-{    private readonly Queue<IDomainEvent> _queuedDomainEvents = new();
+{    
+    private readonly Queue<IDomainEvent> _queuedDomainEvents = new();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {

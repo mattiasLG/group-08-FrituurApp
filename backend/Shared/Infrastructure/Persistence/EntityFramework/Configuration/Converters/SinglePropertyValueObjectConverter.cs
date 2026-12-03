@@ -3,7 +3,7 @@ using FrituurApp.Shared.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
-namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
+namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 
 public static class SinglePropertyValueObjectConverter
 {

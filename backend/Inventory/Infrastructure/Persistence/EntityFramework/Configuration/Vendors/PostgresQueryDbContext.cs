@@ -1,3 +1,4 @@
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
@@ -5,7 +6,7 @@ namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Config
 
 public sealed class PostgresQueryDbContext(
     IConfiguration configuration
-) : QueryDbContext
+) : InventoryQueryDbContext
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

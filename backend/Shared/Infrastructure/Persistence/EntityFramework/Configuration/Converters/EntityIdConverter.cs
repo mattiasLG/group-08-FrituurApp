@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using FrituurApp.Shared.Domain;
 
-namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
+namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 
 public static class EntityIdConverter
 {

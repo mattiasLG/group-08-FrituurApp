@@ -1,7 +1,7 @@
 using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Application.Contracts.Ports;
-using Howestprime.Movies.Shared.Exceptions;
+using FrituurApp.Shared.Exceptions;
 using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Application.Items;
@@ -13,7 +13,7 @@ public sealed record DecreaseItemStockInput(
 
 public sealed class DecreaseItemStock(
     IUnitOfWork uow,
-    ILogger logger
+    ILogger<DecreaseItemStock> logger
 ) : IUseCase<DecreaseItemStockInput, Guid>
 {
     async public Task<Guid> Execute(DecreaseItemStockInput input)

@@ -39,9 +39,9 @@ public sealed class EmptyItemDescriptionDomainException: DomainException
     public EmptyItemDescriptionDomainException() : base("Empty Description name Has been passed"){}
 }
 
-public sealed class EmptyItemNameIngrediantsListException: DomainException
+public sealed class EmptyItemNameIngredientsListException: DomainException
 {
-    public EmptyItemNameIngrediantsListException() : base("Empty list of Item ingrediants Has been passed"){}
+    public EmptyItemNameIngredientsListException() : base("Empty list of Item Ingredients Has been passed"){}
 }
 
 public sealed class InvalidItemPriceException: DomainException

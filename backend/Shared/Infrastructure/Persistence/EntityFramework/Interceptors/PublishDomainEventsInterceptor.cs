@@ -2,13 +2,13 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
 using FrituurApp.Shared.Domain;
 using FrituurApp.Shared.Domain.DomainEvents;
-using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
-using FrituurApp.Inventory.Shared.Logging;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
+using FrituurApp.Shared.Logging;
 
-namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Interceptors;
+namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 
 public sealed class PublishDomainEventsInterceptor(
-    IDomainEventPublisher domainEventPublisher,
+    // IDomainEventPublisher domainEventPublisher,
     ILogger<PublishDomainEventsInterceptor> logger
 ) 
     : SaveChangesInterceptor
@@ -51,8 +51,8 @@ public sealed class PublishDomainEventsInterceptor(
         {
             IReadOnlyCollection<IDomainEvent> eventsToPublish = domainContext.GetQueuedDomainEvents();
             
-            foreach (var domainEvent in eventsToPublish)
-                await domainEventPublisher.Publish(domainEvent);
+            // foreach (var domainEvent in eventsToPublish)
+            //     await domainEventPublisher.Publish(domainEvent);
 
             domainContext.ClearQueuedDomainEvents();
         }

@@ -7,8 +7,14 @@ using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configurat
 using Microsoft.Extensions.Logging;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Seeders;
 using Microsoft.EntityFrameworkCore;
-using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Interceptors;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration.Vendors;
+using FrituurApp.Inventory.Domain.Items;
+using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Repositories;
+using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Inventory.Application.Items;
+using FrituurApp.Inventory.Application.Contracts.Data;
 
 
 namespace FrituurApp.Inventory.Main.Modules.Persistence.EntityFramework;
@@ -39,12 +45,16 @@ public static class EFCoreServices
                 ILogger<EntityFrameworkUoW> logger =
                     sp.GetRequiredService<ILogger<EntityFrameworkUoW>>();
 
-                DomainDbContext context =
-                    sp.GetRequiredService<DomainDbContext>();
+                InventoryDomainDbContext context =
+                    sp.GetRequiredService<InventoryDomainDbContext>();
 
                 EntityFrameworkUoW uow = new (
                     context,
                     logger
+                );
+
+                uow.RegisterRepository(
+                    sp.GetRequiredService<IItemRepository>()
                 );
 
                 return uow;
@@ -62,14 +72,14 @@ public static class EFCoreServices
         this IServiceCollection services
     )
     {
-        return services;
+        return services.AddScoped<IItemRepository, ItemRepository>();
     }
 
     private static IServiceCollection AddQueries(
         this IServiceCollection services
     )
     {
-        return services;
+        return services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>();;
     }
     
     public static WebApplication ApplyMigrations(this WebApplication app)
@@ -108,8 +118,8 @@ public static class EFCoreServices
         switch (databaseProvider)
         {
             case "PostgreSQL":
-                services.AddDbContext<DomainDbContext, PostgresDomainDbContext>();
-                services.AddDbContext<QueryDbContext, PostgresQueryDbContext>();
+                services.AddDbContext<InventoryDomainDbContext, PostgresDomainDbContext>();
+                services.AddDbContext<InventoryQueryDbContext, PostgresQueryDbContext>();
                 break;
             default:
                 throw new NotSupportedException($"Database provider '{databaseProvider}' is not supported.");

@@ -9,7 +9,9 @@ public readonly record struct ItemId(Guid Value) : IEntityId;
 
 public sealed class Item : AggregateRoot<ItemId>
 {
-    public ItemInformation ItemInformation { get; private set; }
+    public LocalizedText Name { get; private set; }
+    public LocalizedText Description { get; private set; }
+    public LocalizedText Ingredients { get; private set; }
     public Price Price { get; private set; }
     public StockQuantity StockQuantity { get; private set; }
     public MinimumStockQuantity MinimumStockQuantity { get; private set; }
@@ -17,7 +19,9 @@ public sealed class Item : AggregateRoot<ItemId>
     public bool IsAvailable { get; private set; }
 
     public static Item Create(
-        ItemInformation itemInformation,
+        LocalizedText name,
+        LocalizedText description,
+        LocalizedText Ingredients,
         Price price,
         StockQuantity stockQuantity,
         MinimumStockQuantity minimumStockQuantity,
@@ -28,7 +32,9 @@ public sealed class Item : AggregateRoot<ItemId>
     {
         Item item = new Item(
             id ?? EntityId.New<ItemId>(),
-            itemInformation,
+            name,
+            description,
+            Ingredients,
             price,
             stockQuantity,
             minimumStockQuantity,
@@ -43,7 +49,9 @@ public sealed class Item : AggregateRoot<ItemId>
 
     private Item(
         ItemId id,
-        ItemInformation itemInformation,
+        LocalizedText name,
+        LocalizedText description,
+        LocalizedText ingredients,
         Price price,
         StockQuantity stockQuantity,
         MinimumStockQuantity minimumStockQuantity,
@@ -51,7 +59,9 @@ public sealed class Item : AggregateRoot<ItemId>
         bool isAvailable
         ) : base(id)
     {
-        ItemInformation = itemInformation;
+        Name = name;
+        Description = description;
+        Ingredients = ingredients;
         Price = price;
         StockQuantity = stockQuantity;
         MinimumStockQuantity = minimumStockQuantity;
@@ -65,7 +75,9 @@ public sealed class Item : AggregateRoot<ItemId>
 
 
     public void Update(
-        ItemInformation? itemInformation = null,
+        LocalizedText? name = null,
+        LocalizedText? description = null,
+        LocalizedText? Ingredients = null,
         Price? price = null,
         StockQuantity? stockQuantity = null,
         MinimumStockQuantity? minimumStockQuantity = null,
@@ -73,7 +85,9 @@ public sealed class Item : AggregateRoot<ItemId>
         bool? isAvailable = null
         )
     {
-        ItemInformation = itemInformation ?? ItemInformation;
+        Name = name ?? Name;
+        Description = description ?? Description;
+        Ingredients = Ingredients ?? Ingredients;
         Price = price ?? Price;
         StockQuantity = stockQuantity ?? StockQuantity;
         MinimumStockQuantity = minimumStockQuantity ?? MinimumStockQuantity;
@@ -100,7 +114,9 @@ public sealed class Item : AggregateRoot<ItemId>
     public override void ValidateState()
     {
         BaseDomainAsserts.EnsureListNotEmpty<EmptyItemAllergensList, Allergen>(Allergens);
-        Asserts.EnsureNotEmpty(ItemInformation);
+        Asserts.EnsureNotEmpty(Name);
+        Asserts.EnsureNotEmpty(Description);
+        Asserts.EnsureNotEmpty(Ingredients);
         Asserts.EnsureNotEmpty(Price);
         Asserts.EnsureNotEmpty(StockQuantity);
         Asserts.EnsureNotEmpty(MinimumStockQuantity);

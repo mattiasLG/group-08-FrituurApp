@@ -1,9 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
+namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
 
 public abstract class QueryDbContext : DbContext
 {
+
     protected QueryDbContext()
     {
         ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;

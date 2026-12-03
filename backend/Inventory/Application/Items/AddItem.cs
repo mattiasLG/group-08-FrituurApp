@@ -2,7 +2,7 @@ using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
-using FrituurApp.Inventory.Shared.Logging;
+using FrituurApp.Shared.Logging;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using Microsoft.Extensions.Logging;
 
@@ -21,18 +21,16 @@ public sealed record AddItemInput(
 
 public sealed class AddItem(
     IUnitOfWork uow,
-    ILogger logger
+    ILogger<AddItem> logger
 ) : IUseCase<AddItemInput, Guid>
 {
     async public Task<Guid> Execute(AddItemInput input)
     {
         logger.LogInformation("Adding new Item to Inventory");
 
-        ItemInformation itemInformation = ItemInformation.Create(
-            LocalizedText.Create(input.Name),
-            LocalizedText.Create(input.Description),
-            LocalizedText.Create(input.Ingredients)
-        );
+        LocalizedText name = LocalizedText.Create(input.Name);
+        LocalizedText description = LocalizedText.Create(input.Description);
+        LocalizedText Ingredients = LocalizedText.Create(input.Ingredients);
 
         Price price = Price.Create(input.Price);
 
@@ -47,7 +45,9 @@ public sealed class AddItem(
         List<Allergen> allergens = [.. input.Allergens.Select(a=> Allergen.Create(a))];
 
         var item = Item.Create(
-            itemInformation,
+            name,
+            description,
+            Ingredients,
             price,
             stockQuantity,
             minimumStockQuantity,

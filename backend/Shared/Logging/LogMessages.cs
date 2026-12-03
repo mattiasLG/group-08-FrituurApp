@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace FrituurApp.Inventory.Shared.Logging;
+namespace FrituurApp.Shared.Logging;
 
 /// <summary>
 /// Centralized logging messages using LoggerMessage Source Generator for high-performance logging.

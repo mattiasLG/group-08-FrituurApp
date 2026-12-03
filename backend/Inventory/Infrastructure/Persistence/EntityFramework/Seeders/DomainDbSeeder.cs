@@ -4,7 +4,7 @@ using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Seeders;
 
-public class DomainDbSeeder(DomainDbContext context, ILogger<DomainDbSeeder> _logger)
+public class DomainDbSeeder(InventoryDomainDbContext context, ILogger<DomainDbSeeder> _logger)
 {
     public async Task Seed()
     {

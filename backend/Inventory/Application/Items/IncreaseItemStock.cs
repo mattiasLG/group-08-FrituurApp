@@ -1,7 +1,7 @@
 using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Application.Contracts.Ports;
-using Howestprime.Movies.Shared.Exceptions;
+using FrituurApp.Shared.Exceptions;
 using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Application.Items;
@@ -13,10 +13,10 @@ public sealed record IncreaseItemStockInput(
 
 public sealed class IncreaseItemStock(
     IUnitOfWork uow,
-    ILogger logger
-) : IUseCase<IncreaseItemStockInput, Guid>
+    ILogger<IncreaseItemStock> logger
+) : IUseCase<IncreaseItemStockInput>
 {
-    async public Task<Guid> Execute(IncreaseItemStockInput input)
+    async public Task Execute(IncreaseItemStockInput input)
     {
         logger.LogInformation("Updating Item from Inventory");
 
@@ -35,7 +35,5 @@ public sealed class IncreaseItemStock(
         await uow.Do();
 
         logger.LogInformation($"Successfully increased Item [{item.Id.Value}] stock [{item.StockQuantity.Amount}]");
-
-        return item.Id.Value;
     }
 }

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using Microsoft.EntityFrameworkCore;
@@ -11,29 +12,33 @@ public sealed class ItemConfiguration : IEntityTypeConfiguration<Item>
     {
         builder.ToTable("Item");
 
-        builder.HasKey(i=>i.Id);
+        builder.HasKey(x => x.Id);
 
-        builder.OwnsOne(x => x.ItemInformation, info =>
-        {
-            info.ToJson();
+        builder.Property(x => x.Id)
+            .HasConversion(
+                id => id.Value,
+                guid => new ItemId(guid)
+            );
 
-            info.OwnsOne(x => x.Name);
-            info.OwnsOne(x => x.Description);
-            info.OwnsOne(x => x.Ingrediants);
-        });
-
+        // Localized properties
+        ConfigureLocalizedText(builder.Property(x => x.Name));
+        ConfigureLocalizedText(builder.Property(x => x.Description));
+        ConfigureLocalizedText(builder.Property(x => x.Ingredients));
+        // Price
         builder.Property(x => x.Price)
             .HasConversion(
                 x => x.Amount,
                 x => new Price(x)
             );
 
+        // Stock quantity
         builder.Property(x => x.StockQuantity)
             .HasConversion(
                 x => x.Amount,
                 x => new StockQuantity(x)
             );
 
+        // Minimum stock quantity
         builder.Property(x => x.MinimumStockQuantity)
             .HasConversion(
                 x => x.Amount,
@@ -47,7 +52,28 @@ public sealed class ItemConfiguration : IEntityTypeConfiguration<Item>
         builder.OwnsMany(x => x.Allergens, allergen =>
         {
             allergen.ToJson();
-            allergen.Property(x => x.AllergenChoice.ToString());
         });
+    }
+
+    private static PropertyBuilder<LocalizedText> ConfigureLocalizedText(
+    PropertyBuilder<LocalizedText> property)
+    {
+        return property
+            .HasConversion(
+                value => JsonSerializer.Serialize(
+                    value.Values.ToDictionary(
+                        x => x.Key.ToString(),
+                        x => x.Value
+                    ),
+                    (JsonSerializerOptions?)null
+                ),
+                json => LocalizedText.Create(
+                    JsonSerializer.Deserialize<Dictionary<string, string>>(
+                        json,
+                        (JsonSerializerOptions?)null
+                    )!
+                )
+            )
+            .HasColumnType("jsonb");
     }
 }

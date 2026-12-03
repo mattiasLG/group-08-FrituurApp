@@ -1,3 +1,5 @@
+using FrituurApp.Inventory.Main.Modules.Persistence.EntityFramework;
+
 namespace FrituurApp.Main.Modules.Persistence.EntityFramework;
 
 public static class PersistenceModule
@@ -7,7 +9,7 @@ public static class PersistenceModule
         IConfiguration configuration
     )
     {
-        return services;
+        return services.AddInventoryEFCoreServices(configuration);
     }
 
     public static async Task<WebApplication> UseEFCoreModule(this WebApplication app)

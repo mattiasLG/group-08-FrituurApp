@@ -2,7 +2,7 @@ using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using Microsoft.Extensions.Logging;
-using Howestprime.Movies.Shared.Exceptions;
+using FrituurApp.Shared.Exceptions;
 
 namespace FrituurApp.Inventory.Application.Items;
 
@@ -12,10 +12,11 @@ public sealed record DeleteItemInput(
 
 public sealed class DeleteItem(
     IUnitOfWork uow,
-    ILogger logger
-) : IUseCase<DeleteItemInput, Guid>
+    ILogger<DeleteItem> logger
+) : IUseCase<DeleteItemInput>
 {
-    async public Task<Guid> Execute(DeleteItemInput input)
+
+    async Task IUseCase<DeleteItemInput>.Execute(DeleteItemInput input)
     {
         logger.LogInformation($"Removing Item with id: {input.Id}");
         IItemRepository repo = uow.Repo<IItemRepository>();
@@ -26,7 +27,5 @@ public sealed class DeleteItem(
 
         await repo.Remove(item);
         await uow.Do();
-
-        return item.Id.Value;
     }
 }

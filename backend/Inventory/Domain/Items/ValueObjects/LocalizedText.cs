@@ -10,16 +10,31 @@ public enum Language
     En
 }
 
-public sealed record LocalizedText(IReadOnlyDictionary<Language, string> Values) : ValueObject
+public sealed record LocalizedText : ValueObject
 {
-    public static LocalizedText Create(IReadOnlyDictionary<Language, string> values)
+    public IReadOnlyDictionary<Language, string> Values { get; private init; }
+        = new Dictionary<Language, string>();
+
+    // Required by EF Core
+    private LocalizedText()
+    {
+    }
+
+    private LocalizedText(IReadOnlyDictionary<Language, string> values)
+    {
+        Values = values;
+    }
+
+    public static LocalizedText Create(
+        IReadOnlyDictionary<Language, string> values)
     {
         ItemEventAsserts.EnsureLocalizedTextIsCorrect(values);
 
         return new LocalizedText(values);
     }
 
-    public static LocalizedText Create(IReadOnlyDictionary<string, string> values)
+    public static LocalizedText Create(
+        IReadOnlyDictionary<string, string> values)
     {
         IReadOnlyDictionary<Language, string> mapped = values
             .ToDictionary(
@@ -30,5 +45,6 @@ public sealed record LocalizedText(IReadOnlyDictionary<Language, string> Values)
         return Create(mapped);
     }
 
-    public string Get(Language language=Language.Nl) => Values[language];
+    public string Get(Language language = Language.Nl)
+        => Values[language];
 }
