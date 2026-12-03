@@ -1,4 +1,3 @@
-
 using FrituurApp.Orders.Domain.Entities;
 using FrituurApp.Orders.Domain.Repositories;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
@@ -33,11 +32,28 @@ public sealed class EfCoreOrderRepository : IOrderRepository
                 cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Order>> GetAllAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Orders
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task UpdateAsync(
         Order order,
         CancellationToken cancellationToken = default)
     {
-        _context.Orders.Update(order);
+        var existingOrder = await _context.Orders
+            .FirstOrDefaultAsync(
+                existing => existing.Id == order.Id,
+                cancellationToken);
+
+        if (existingOrder is null)
+        {
+            throw new InvalidOperationException(
+                $"Order with ID {order.Id} was not found.");
+        }
 
         await _context.SaveChangesAsync(cancellationToken);
     }

@@ -3,6 +3,7 @@ using FrituurApp.Orders.Domain.Repositories;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FrituurApp.Orders.Infrastructure;
@@ -11,9 +12,37 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddOrdersInfrastructure(
         this IServiceCollection services,
-        Action<DbContextOptionsBuilder> configureDbContext)
+        IConfiguration configuration)
     {
-        services.AddDbContext<OrdersDbContext>(configureDbContext);
+        string databaseProvider =
+            configuration.GetValue<string>("Database:Provider")!;
+
+        switch (databaseProvider)
+        {
+            case "PostgreSQL":
+                services.AddDbContext<OrdersDbContext>(options =>
+                {
+                    string connectionString =
+                        configuration.GetValue<string>("Database:ConnectionString")!;
+
+                    string username =
+                        configuration.GetValue<string>("Database:Username")!;
+
+                    string password =
+                        configuration.GetValue<string>("Database:Password")!;
+
+                    connectionString = connectionString
+                        .Replace("{username}", username)
+                        .Replace("{password}", password);
+
+                    options.UseNpgsql(connectionString);
+                });
+                break;
+
+            default:
+                throw new NotSupportedException(
+                    $"Database provider '{databaseProvider}' is not supported.");
+        }
 
         services.AddScoped<IOrderRepository, EfCoreOrderRepository>();
 
