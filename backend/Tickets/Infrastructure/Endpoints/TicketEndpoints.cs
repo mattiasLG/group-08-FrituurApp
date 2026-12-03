@@ -92,9 +92,9 @@ public static class TicketEndpoints
             Guid.NewGuid(),
             Random.Shared.Next(100, 1000),
             [
-                new CreateTicketItem(1, Guid.NewGuid(), "Frieten", "Fries", 2, "large", [], ["zout"], null),
-                new CreateTicketItem(2, Guid.NewGuid(), "Klassieke burger", "Classic burger", 1, null, ["extra kaas"], ["sla"], null),
-                new CreateTicketItem(3, Guid.NewGuid(), "Bicky", "Bicky", 1, null, [], [], "Goed doorbakken"),
+                new CreateTicketItem(1, Guid.NewGuid(), "Verse frietjes", "Belgian fries", 2, "large", [], [], null),
+                new CreateTicketItem(2, Guid.NewGuid(), "Dorvé cheeseburger", "Dorvé cheeseburger", 1, null, [], ["Sla"], null),
+                new CreateTicketItem(3, Guid.NewGuid(), "Bicky burger", "Bicky burger", 1, null, [], ["Krokante uitjes"], null),
             ]
         );
     }
