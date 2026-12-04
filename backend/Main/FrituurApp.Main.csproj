@@ -6,6 +6,7 @@
         <ProjectReference Include="../Orders/Application/FrituurApp.Orders.Application.csproj" />
         <ProjectReference Include="../Orders/Infrastructure/FrituurApp.Orders.Infrastructure.csproj" />
         <ProjectReference Include="../Orders/Main/FrituurApp.Orders.Main.csproj" />
+        <ProjectReference Include="../Tickets/Main/FrituurApp.Tickets.Main.csproj" />
     </ItemGroup>
 
     <PropertyGroup>

@@ -195,23 +195,19 @@ export const en: Record<TranslationKey, string> = {
   'admin.inStock': 'in stock',
 
   // Kitchen
+  'kitchen.orders': 'Orders',
+  'kitchen.loading': 'Loading orders…',
+  'kitchen.loadError': 'Could not load the orders. Retrying shortly.',
+  'kitchen.empty': 'No open orders.',
+  'kitchen.selectHint': 'Click an order on the left to open it here.',
+  'kitchen.items': 'items',
+  'kitchen.status.waiting': 'Waiting',
+  'kitchen.status.preparing': 'Preparing',
   'kitchen.start': 'Start preparing',
-  'kitchen.ready': 'Ready for pickup',
-  'kitchen.collect': 'Mark collected',
-  'kitchen.title': 'Everything under control.',
-  'kitchen.hint': 'Live overview of orders, batches and fryer baskets.',
-  'kitchen.fryerFree': 'Available',
-  'kitchen.frying': 'Frying',
-  'kitchen.startFryer': 'Start frying',
-  'kitchen.fryer': 'Fryer basket',
-  'kitchen.fryers': 'Fryer baskets',
-  'kitchen.batches': 'Cook together',
-  'kitchen.groups': 'groups',
-  'kitchen.activeOrders': 'Active orders',
-  'kitchen.readyOrders': 'Ready for pickup',
-  'kitchen.activeFryers': 'Active fryers',
-  'kitchen.processOrders': 'Process orders',
-  'kitchen.noBatches': 'All caught up. New orders will appear here.',
+  'kitchen.done': 'Done',
+  'kitchen.closePanel': 'Close this ticket',
+
+
 
   // Demo
   'demo.simulateOrders': 'Simulate 8 orders',
