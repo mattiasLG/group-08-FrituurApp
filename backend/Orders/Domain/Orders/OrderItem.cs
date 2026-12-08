@@ -1,0 +1,51 @@
+using FrituurApp.Orders.Domain.Orders.DomainExceptions;
+using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Domain.ValueObjects;
+
+namespace FrituurApp.Orders.Domain.Orders;
+
+public readonly record struct OrderItemId(Guid Value) : IEntityId;
+
+public sealed class OrderItem:Entity<OrderItemId>
+{
+    public Guid InventoryItemId { get; private set; }
+
+    public Price Price { get; private set; }
+
+    public int Quantity { get; private set; }
+
+    public Price LineTotal => Price.Create(Price.Amount * Quantity);
+
+    private OrderItem(
+        Guid inventoryItemId,
+        Price price,
+        int quantity
+        )
+    {
+        InventoryItemId = inventoryItemId;
+        Price = price;
+        Quantity = quantity;
+    }
+
+    public static OrderItem Create(
+        Guid inventoryItemId,
+        Price price,
+        int quantity
+        )
+    {
+        OrderItem item = new(
+            inventoryItemId,
+            price,
+            quantity
+            );
+        
+        item.ValidateState();
+
+        return item;
+    }
+
+    public override void ValidateState()
+    {
+        BaseDomainAsserts.EnsureNotNegative<InvalidOrderItemQuantityException>(Quantity);
+    }
+}
