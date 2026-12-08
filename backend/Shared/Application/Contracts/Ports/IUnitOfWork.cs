@@ -1,6 +1,6 @@
 using FrituurApp.Shared.Domain;
 
-namespace FrituurApp.Inventory.Application.Contracts.Ports;
+namespace FrituurApp.Shared.Application.Contracts.Ports;
 
 public interface IUnitOfWork
 {

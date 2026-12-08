@@ -59,6 +59,7 @@ public sealed class CustomerInformationNameIsEmpty : OrderDomainException
 public sealed class InvalidOrderStatusException : OrderDomainException
 {
     public InvalidOrderStatusException(string message) : base($"Invalid Orders status has been passed. {message} is not valid"){}
+    public InvalidOrderStatusException() : base($"An Empty Order Status has been passed"){}
 }
 
 public sealed class InvalidOrderStatusTransitionException(string currentStatus, string newStatus) : OrderDomainException($"{currentStatus} to {newStatus} is a invalid transiotion")
@@ -83,6 +84,26 @@ public sealed class DeliveryAddressIsEmptyException()
 
 public sealed class InvalidOrderItemQuantityException()
     : OrderDomainException("Order item quantity must be greater than zero")
+{
+}
+
+public sealed class InvalidOrderItemListException()
+    : OrderDomainException("Order item list is empty")
+{
+}
+
+public sealed class InvalidOrderTotalPriceException()
+    : OrderDomainException("Order item total price is empty")
+{
+}
+
+public sealed class InvalidOrderDetailsException()
+    : OrderDomainException("Order item total price is empty")
+{
+}
+
+public sealed class InvalidOrderCustomerException()
+    : OrderDomainException("Order item total price is empty")
 {
 }
 

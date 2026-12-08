@@ -10,7 +10,7 @@ public readonly record struct OrderId(Guid Value) : IEntityId;
 
 public sealed class Order : AggregateRoot<OrderId>
 {
-    public IEnumerable<OrderItem> Items { get; private set; }
+    public List<OrderItem> Items { get; private set; }
 
     public Price TotalCost { get; private set; }
 
@@ -22,7 +22,7 @@ public sealed class Order : AggregateRoot<OrderId>
 
     private Order(
         OrderId id,
-        IEnumerable<OrderItem> items,
+        List<OrderItem> items,
         CustomerInformation customer,
         OrderDetails details) : base(id)
     {
@@ -37,7 +37,7 @@ public sealed class Order : AggregateRoot<OrderId>
 
     // Creates a new order
     public static Order Create(
-        IEnumerable<OrderItem> items,
+        List<OrderItem> items,
         CustomerInformation customer,
         OrderDetails details)
     {
@@ -91,15 +91,37 @@ public sealed class Order : AggregateRoot<OrderId>
     public void CompleteOrder()
     {
         TransitionOrderStatus(OrderStatus.Done());
-        
+
         RaiseDomainEvent(new PaymentRequestedEvent(
             Id,
             TotalCost.Amount
         ));
     }
 
+    public void Update(
+    List<OrderItem>? items,
+    CustomerInformation? customer,
+    OrderDetails? details)
+    {
+        if (items is not null)
+            Items = items.ToList();
+
+        if (customer is not null)
+            Customer = customer;
+
+        if (details is not null)
+            Details = details;
+
+        TotalCost = CalculateTotalCost();
+    }
+
     public override void ValidateState()
     {
-        throw new NotImplementedException();
+        BaseDomainAsserts.EnsureListNotEmpty<InvalidOrderItemListException, OrderItem>(Items);
+        BaseDomainAsserts.EnsureNotEmpty<InvalidOrderTotalPriceException>(TotalCost);
+        BaseDomainAsserts.EnsureNotEmpty<InvalidOrderDetailsException>(Details);
+        BaseDomainAsserts.EnsureNotEmpty<InvalidOrderCustomerException>(Customer);
+        BaseDomainAsserts.EnsureNotEmpty<InvalidOrderStatusException>(Status);
+
     }
 }

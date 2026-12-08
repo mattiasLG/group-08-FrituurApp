@@ -1,10 +1,9 @@
-using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
-using FrituurApp.Shared.Logging;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using Microsoft.Extensions.Logging;
+using FrituurApp.Shared.Domain.ValueObjects;
 
 namespace FrituurApp.Inventory.Application.Items;
 

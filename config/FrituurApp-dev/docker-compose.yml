@@ -1,5 +1,5 @@
 services:
-  movies-db:
+  inventory-db:
     image: postgres:15
     restart: always
     container_name: inventory-db
@@ -12,8 +12,22 @@ services:
     volumes: 
       - inventory-db-data:/var/lib/postgresql/data
 
+  order-db:
+    image: postgres:15
+    restart: always
+    container_name: order-db
+    env_file:
+    - ./.order-db.frituurApp.dev.env
+    ports:
+      - "40022:5001"
+    networks:
+      - frituurApp-dev
+    volumes: 
+      - order-db-data:/var/lib/postgresql/data
+
 volumes:
   inventory-db-data:
+  order-db-data:
 
 networks:
   frituurApp-dev:
