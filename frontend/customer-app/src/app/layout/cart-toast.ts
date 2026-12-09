@@ -17,7 +17,7 @@ const VISIBLE_MS = 4000;
   selector: 'app-cart-toast',
   imports: [TranslatePipe],
   template: `
-    <div class="cart-toast-region" role="status" aria-live="polite">
+    <div class="cart-toast-region">
       @if (visible() && cart.lastAddition(); as addition) {
         <div
           class="cart-toast"
@@ -43,6 +43,11 @@ const VISIBLE_MS = 4000;
             ×
           </button>
         </div>
+      }
+    </div>
+    <div class="cart-toast-status sr-only" role="status" aria-live="polite" aria-atomic="true">
+      @if (visible() && cart.lastAddition(); as addition) {
+        {{ addition.quantity }}× {{ i18n.text(addition.product.name) }} {{ 'cart.toastAdded' | t }}
       }
     </div>
   `,

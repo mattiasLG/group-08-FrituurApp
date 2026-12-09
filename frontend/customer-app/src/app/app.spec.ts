@@ -399,6 +399,9 @@ describe('App', () => {
     const toast = page.querySelector('.cart-toast')!;
     expect(toast.textContent).toContain('3× Dorvé cheeseburger');
     expect(toast.textContent).toContain('toegevoegd aan je winkelwagen');
+    expect(page.querySelector('.cart-toast-status')?.textContent).toContain(
+      '3× Dorvé cheeseburger',
+    );
     expect(page.querySelector('.mobile-cart-bar')).toBeNull();
 
     page.querySelector<HTMLButtonElement>('.cart-toast-link')!.click();
