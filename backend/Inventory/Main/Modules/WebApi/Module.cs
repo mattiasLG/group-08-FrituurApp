@@ -1,14 +1,12 @@
 using FrituurApp.Inventory.Infrastructure.WebApi;
-using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
 
 namespace FrituurApp.Inventory.Main.Modules.WebApi;
 
-public static class ApplicationModule{
-    public static WebApplication AddInventoryRoutes(
-        this WebApplication webApplication
-    )
+public static class WebApiModule
+{
+    public static IEndpointRouteBuilder MapInventoryWebApiModule(this IEndpointRouteBuilder app)
     {
-        webApplication.MapRoutes();
-        return webApplication;
+        return app.MapInventoryRoutes();
     }
 }

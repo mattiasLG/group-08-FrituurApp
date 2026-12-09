@@ -1,14 +1,14 @@
-using Microsoft.Extensions.Logging;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
-using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Logging;
+using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Seeders;
 
-public class DomainDbSeeder(InventoryDomainDbContext context, ILogger<DomainDbSeeder> _logger)
+public sealed class DomainDbSeeder(InventoryDomainDbContext context, ILogger<DomainDbSeeder> logger)
 {
     public async Task Seed()
     {
-        _logger.LogInformation("Seeding inventory data...");
+        logger.LogSeedingInitialData();
         await context.SaveChangesAsync();
     }
 }

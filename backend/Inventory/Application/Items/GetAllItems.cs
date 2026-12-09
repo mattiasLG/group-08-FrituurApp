@@ -4,14 +4,12 @@ using FrituurApp.Shared.Application.Contracts.Ports;
 
 namespace FrituurApp.Inventory.Application.Items;
 
-public sealed record GetAllItemsInput();
-
 public sealed class GetAllItems(
-    IGetAllItems getAllItems
+    IAllItemsQuery allItemsQuery
 ) : IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>
 {
     public Task<IReadOnlyList<ItemData>> Execute(GetAllItemsInput input, CancellationToken cancellationToken = default)
     {
-        return getAllItems.Fetch();
+        return allItemsQuery.Fetch(cancellationToken);
     }
 }

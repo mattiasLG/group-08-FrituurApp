@@ -1,11 +1,7 @@
-using FrituurApp.Inventory.Domain.Enums;
-using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Inventory.Domain.Items;
-
-public readonly record struct ItemId(Guid Value) : IEntityId;
 
 public sealed class Item : AggregateRoot<ItemId>
 {

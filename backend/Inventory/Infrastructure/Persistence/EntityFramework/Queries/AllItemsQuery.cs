@@ -5,14 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Queries;
 
-public sealed class GetAllItemsQuery(
+public sealed class AllItemsQuery(
     InventoryQueryDbContext context
-) : IGetAllItems
+) : IAllItemsQuery
 {
-    public async Task<IReadOnlyList<ItemData>> Fetch()
+    public async Task<IReadOnlyList<ItemData>> Fetch(CancellationToken cancellationToken = default)
     {
-        return await context.Item
-                .AsNoTracking()
-                .ToListAsync();
+        return await context.Item.ToListAsync(cancellationToken);
     }
 }

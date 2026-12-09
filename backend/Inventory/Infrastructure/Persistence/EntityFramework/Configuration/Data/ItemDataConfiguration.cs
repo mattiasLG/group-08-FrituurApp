@@ -43,9 +43,8 @@ public sealed class ItemDataConfiguration
                     v, (JsonSerializerOptions?)null) ?? new()
             );
 
-        // Price
-        builder.Property(x => x.Price)
-            .HasPrecision(18, 2);
+        // Price: unbounded "numeric", exactly like the column created by the migrations.
+        builder.Property(x => x.Price);
 
         builder.Property(x => x.StockQuantity)
             .IsRequired();

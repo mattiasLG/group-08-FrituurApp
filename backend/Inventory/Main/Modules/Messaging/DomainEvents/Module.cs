@@ -1,6 +1,6 @@
 using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FrituurApp.Inventory.Main.Modules.Messaging.DomainEvents;
 

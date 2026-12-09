@@ -1,10 +1,9 @@
-using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Configuration;
-using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Inventory.Application.Contracts.Data;
 using FrituurApp.Inventory.Application.Items;
-using FrituurApp.Inventory.Application.Contracts.Ports;
-using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Queries;
+using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FrituurApp.Inventory.Main.Modules.Application;
 
@@ -15,18 +14,19 @@ public static class ApplicationModule
         IConfiguration _configuration
     )
     {
+        // Command use cases
         services.AddScoped<IUseCase<AddItemInput, Guid>, AddItem>();
+        services.AddScoped<IUseCase<UpdateItemInput, Guid>, UpdateItem>();
         services.AddScoped<IUseCase<DeleteItemInput>, DeleteItem>();
-        services.AddScoped<IGetAllItems, GetAllItemsQuery>();
         services.AddScoped<IUseCase<IncreaseItemStockInput>, IncreaseItemStock>();
         services.AddScoped<IUseCase<DecreaseItemStockInput>, DecreaseItemStock>();
-        services.AddScoped<IUseCase<UpdateItemInput, Guid>, UpdateItem>();
-        services.RegisterPolicies();
-        return services.AddDomainEventServices();
-    }
 
-    private static IServiceCollection RegisterPolicies(this IServiceCollection services)
-    {
+        // Query use cases
+        services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>();
+
+        // Policies
+        services.AddPolicies(typeof(AddItem).Assembly);
+
         return services;
     }
 }

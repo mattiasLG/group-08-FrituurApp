@@ -1,14 +1,6 @@
-using FrituurApp.Inventory.Domain.Enums;
-using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Inventory.Domain.Items.ValueObjects;
-
-public enum Language
-{
-    Nl,
-    En
-}
 
 public sealed record LocalizedText : ValueObject
 {
@@ -28,7 +20,7 @@ public sealed record LocalizedText : ValueObject
     public static LocalizedText Create(
         IReadOnlyDictionary<Language, string> values)
     {
-        ItemEventAsserts.EnsureLocalizedTextIsCorrect(values);
+        ItemAsserts.EnsureLocalizedTextIsCorrect(values);
 
         return new LocalizedText(values);
     }

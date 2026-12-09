@@ -2,7 +2,7 @@ using FrituurApp.Inventory.Application.Contracts.Data;
 
 namespace FrituurApp.Inventory.Application.Contracts.Ports;
 
-public interface IGetAllItems
+public interface IAllItemsQuery
 {
-    public Task<IReadOnlyList<ItemData>> Fetch();
+    Task<IReadOnlyList<ItemData>> Fetch(CancellationToken cancellationToken = default);
 }

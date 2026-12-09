@@ -1,20 +1,12 @@
 using FrituurApp.Inventory.Application.Items;
-using FrituurApp.Inventory.Domain.Items;
-using FrituurApp.Shared.Application.Contracts.Ports;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
-namespace FrituurApp.Inventory.Infrastructure.WebApi.Controllers;
-
-public record DeleteItemRequest(
-    [FromServices] IUseCase<DeleteItemInput> UseCase,
-    [FromRoute] Guid ItemId
-);
+namespace FrituurApp.Inventory.Infrastructure.WebApi.Controllers.Items;
 
 public static class DeleteItemController
 {
-    public static async Task<Results<NoContent, BadRequest>> Invoke(
+    public static async Task<NoContent> Invoke(
         [AsParameters] DeleteItemRequest request
     )
     {
