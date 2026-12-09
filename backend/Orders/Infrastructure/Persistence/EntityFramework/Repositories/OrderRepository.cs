@@ -4,7 +4,7 @@ using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Repositories;
 
 namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Repositories;
 
-public sealed class ItemRepository(OrderDomainDbContext context): EfCoreGenericRepository<Order, OrderId, OrderDomainDbContext>(context), IOrderRepository
+public sealed class OrderRepository(OrderDomainDbContext context): EfCoreGenericRepository<Order, OrderId, OrderDomainDbContext>(context), IOrderRepository
 {
     
 }

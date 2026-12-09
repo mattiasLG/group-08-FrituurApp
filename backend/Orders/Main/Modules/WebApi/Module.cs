@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Routing;
 
 namespace FrituurApp.Orders.Main.Modules.WebApi;
 
-public static class Module
+public static class WebApiModule
 {
-    public static IEndpointRouteBuilder MapOrdersModule(
+    public static IEndpointRouteBuilder AddOrderRoutes(
         this IEndpointRouteBuilder endpoints)
     {
-        return endpoints.MapOrdersRoutes();
+        return endpoints.MapRoutes();
     }
 }
