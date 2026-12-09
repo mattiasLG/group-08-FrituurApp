@@ -12,6 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   IsActiveMatchOptions,
   NavigationEnd,
+  NavigationStart,
   Router,
   RouterLink,
   RouterLinkActive,
@@ -21,6 +22,7 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { CURRENT_APP, NAV_ITEMS, appUrl } from './app-links';
 import { BrandLogo } from './brand-logo';
 import { CartService } from '../cart/cart.service';
+import { browseMenu } from './menu-navigation';
 
 @Component({
   selector: 'app-site-header',
@@ -31,6 +33,7 @@ import { CartService } from '../cart/cart.service';
 })
 export class SiteHeader {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly router = inject(Router);
   protected readonly menuOpen = signal(false);
   protected readonly cart = inject(CartService);
   /** Short pulse on the cart icon when its count goes up. */
@@ -55,10 +58,19 @@ export class SiteHeader {
       });
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(this.bumpTimer));
-    inject(Router)
-      .events.pipe(takeUntilDestroyed())
+    let navigationTrigger: string | undefined;
+    let hasPreviousNavigation = false;
+    this.router.events.pipe(takeUntilDestroyed())
       .subscribe((event) => {
-        if (event instanceof NavigationEnd) this.closeMenu(false);
+        if (event instanceof NavigationStart) {
+          navigationTrigger = event.navigationTrigger;
+          hasPreviousNavigation = this.router.lastSuccessfulNavigation !== null;
+        }
+        if (event instanceof NavigationEnd) {
+          this.closeMenu(false);
+          if (hasPreviousNavigation && navigationTrigger === 'imperative')
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
       });
   }
 
@@ -76,6 +88,27 @@ export class SiteHeader {
     this.menuOpen.set(false);
     if (restoreFocus)
       this.host.nativeElement.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();
+  }
+
+  protected async browseMenu(event: MouseEvent): Promise<void> {
+    if (
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    this.closeMenu(false);
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    return browseMenu(this.router, event);
+  }
+
+  protected isMenuActive(): boolean {
+    return this.router.isActive('/', this.activeOptions);
   }
 
   protected skipToContent(event: MouseEvent): void {

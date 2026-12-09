@@ -16,6 +16,7 @@ import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
 import { LanguageService } from '../../i18n/language.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { BrandLogo } from '../../layout/brand-logo';
+import { browseMenu } from '../../layout/menu-navigation';
 import {
   CATEGORIES,
   PLACEHOLDER_IMAGE,
@@ -40,7 +41,8 @@ export class MenuPage {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly zone = inject(NgZone);
-  private readonly navigation = inject(Router).currentNavigation();
+  private readonly router = inject(Router);
+  private readonly navigation = this.router.currentNavigation();
   protected readonly intro = signal<'loading' | 'leaving' | 'off'>(
     this.navigation?.previousNavigation === null && !this.navigation.extractedUrl.fragment
       ? 'loading'
@@ -222,10 +224,8 @@ export class MenuPage {
     if (event.target === event.currentTarget && this.intro() === 'leaving') this.intro.set('off');
   }
 
-  protected browse(event: Event): void {
-    if (!this.lenis) return;
-    event.preventDefault();
-    this.lenis.scrollTo('#catalog', { duration: 1.4 });
+  protected browse(event: MouseEvent): Promise<void> {
+    return browseMenu(this.router, event);
   }
 
   protected selectCategory(category: ProductCategory): void {

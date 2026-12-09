@@ -39,7 +39,7 @@
     </h1>
     <p class="hero-intro hero-reveal">{{ 'home.intro' | t }}</p>
   </div>
-  <a class="hero-discover" href="#catalog" (click)="browse($event)">{{ 'design.scroll' | t }}</a>
+  <a class="hero-discover" href="/" (click)="browse($event)">{{ 'design.scroll' | t }}</a>
 </section>
 
 <div class="menu-sections" id="catalog" [attr.inert]="selectedProduct() ? '' : null">

@@ -199,6 +199,59 @@ describe('App', () => {
     expect(document.activeElement).toBe(firstCategory);
     expect(firstCategory.getAttribute('aria-pressed')).toBe('true');
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+
+    page.querySelector<HTMLAnchorElement>('.footer-links a')!.click();
+    expect(window.location.href).toBe(url);
+    expect(document.activeElement).toBe(firstCategory);
+    expect(firstCategory.getAttribute('aria-pressed')).toBe('true');
+    scrollTo.mockRestore();
+  });
+
+  it('should browse to the menu from the header navigation without adding a fragment', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const firstCategory = page.querySelector<HTMLElement>('#catalog .choice')!;
+    page.querySelector<HTMLElement>('.choice[data-category="snacks"]')!.click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+    fixture.detectChanges();
+    Array.from(page.querySelectorAll<HTMLAnchorElement>('.site-menu nav a'))
+      .find((link) => link.textContent?.trim() === 'Menu')!
+      .click();
+    await fixture.whenStable();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    fixture.detectChanges();
+
+    expect(TestBed.inject(Router).url).toBe('/');
+    expect(window.location.hash).toBe('');
+    expect(document.activeElement).toBe(firstCategory);
+    expect(firstCategory.getAttribute('aria-pressed')).toBe('true');
+    expect(page.querySelector('.menu-toggle')?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('should reset the scroll position when navigating to another page from the menu', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    page.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+    fixture.detectChanges();
+    Array.from(page.querySelectorAll<HTMLAnchorElement>('.site-menu nav a'))
+      .find((link) => link.textContent?.trim() === 'Bestellingen')!
+      .click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(TestBed.inject(Router).url).toBe('/orders');
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    expect(page.querySelector('.menu-toggle')?.getAttribute('aria-expanded')).toBe('false');
     scrollTo.mockRestore();
   });
 
@@ -224,6 +277,51 @@ describe('App', () => {
     scrollTo.mockRestore();
   });
 
+  it('should browse to the menu from the populated cart', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    TestBed.inject(CartService).add(PRODUCTS.find((product) => product.available)!);
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/cart');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    page.querySelector<HTMLAnchorElement>('.cart-page-items > a')!.click();
+    await fixture.whenStable();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    fixture.detectChanges();
+
+    const firstCategory = page.querySelector<HTMLElement>('#catalog .choice')!;
+    expect(TestBed.inject(Router).url).toBe('/');
+    expect(window.location.hash).toBe('');
+    expect(document.activeElement).toBe(firstCategory);
+    expect(firstCategory.getAttribute('aria-pressed')).toBe('true');
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    scrollTo.mockRestore();
+  });
+
+  it('should browse to the menu from the orders page', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/orders');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    page.querySelector<HTMLAnchorElement>('.order-list .empty-state a')!.click();
+    await fixture.whenStable();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    fixture.detectChanges();
+
+    const firstCategory = page.querySelector<HTMLElement>('#catalog .choice')!;
+    expect(TestBed.inject(Router).url).toBe('/');
+    expect(window.location.hash).toBe('');
+    expect(document.activeElement).toBe(firstCategory);
+    expect(firstCategory.getAttribute('aria-pressed')).toBe('true');
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    scrollTo.mockRestore();
+  });
+
   it('should scroll to categories without filtering the menu', async () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(App);
@@ -231,6 +329,7 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
+    scrollTo.mockClear();
     const select = (label: string) => {
       Array.from(page.querySelectorAll<HTMLButtonElement>('.choice'))
         .find((button) => button.textContent?.trim() === label)!
@@ -300,14 +399,14 @@ describe('App', () => {
     const toast = page.querySelector('.cart-toast')!;
     expect(toast.textContent).toContain('3× Dorvé cheeseburger');
     expect(toast.textContent).toContain('toegevoegd aan je winkelwagen');
-    expect(page.querySelector('.mobile-cart-bar')?.textContent).toContain('3');
+    expect(page.querySelector('.mobile-cart-bar')).toBeNull();
 
     page.querySelector<HTMLButtonElement>('.cart-toast-link')!.click();
     await fixture.whenStable();
     fixture.detectChanges();
     expect(TestBed.inject(Router).url).toBe('/cart');
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
-    // Neither the toast nor the mobile bar is shown on the cart page itself.
+    // The toast is not shown on the cart page itself.
     expect(page.querySelector('.cart-toast')).toBeNull();
     expect(page.querySelector('.mobile-cart-bar')).toBeNull();
     scrollTo.mockRestore();

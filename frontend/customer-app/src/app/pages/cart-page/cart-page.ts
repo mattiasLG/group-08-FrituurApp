@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { LanguageService } from '../../i18n/language.service';
 import { CartService } from '../../cart/cart.service';
@@ -9,7 +9,7 @@ import { browseMenu } from '../../layout/menu-navigation';
 
 @Component({
   selector: 'app-cart-page',
-  imports: [RouterLink, TranslatePipe],
+  imports: [TranslatePipe],
   template: `
     <section class="content cart-page" aria-labelledby="cart-page-title">
       <div class="cart-page-heading">
@@ -73,7 +73,9 @@ import { browseMenu } from '../../layout/menu-navigation';
                 </div>
               </article>
             }
-            <a class="ghost" routerLink="/">{{ 'cart.continue' | t }}</a>
+            <a class="ghost" [href]="appUrl('customer', '/')" (click)="browseMenu($event)">
+              {{ 'cart.continue' | t }}
+            </a>
           </div>
         } @else {
           <div class="cart-page-empty">

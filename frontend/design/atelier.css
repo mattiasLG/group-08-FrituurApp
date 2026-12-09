@@ -35,6 +35,7 @@
 }
 html {
   scroll-padding-top: 100px;
+  overflow-x: clip;
 }
 html.lenis,
 html.lenis body {
@@ -1673,7 +1674,8 @@ select {
     margin-bottom: 32px;
   }
   .food-section-heading h2 {
-    font-size: 2.75rem;
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    overflow-wrap: anywhere;
   }
   .food-section-heading p {
     min-height: 5.6em;
@@ -1691,11 +1693,21 @@ select {
     padding: 14px 0 0;
   }
   .choices {
-    gap: 4px 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 8px;
   }
   .choice {
-    padding: 10px 0;
+    width: 100%;
+    min-width: 0;
+    height: 56px;
+    padding: 6px 2px;
     font-size: 0.75rem;
+    text-wrap: balance;
+  }
+  .choice[data-category='drinks'],
+  .choice[data-category='alcohol'] {
+    font-size: 0.6875rem;
   }
   .sharing-section {
     padding: 70px 6%;
@@ -1766,6 +1778,19 @@ select {
   }
   .content .section-heading {
     margin-bottom: 36px;
+  }
+  .orders-page {
+    padding-top: 115px;
+  }
+  .orders-page .section-heading {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+  }
+  .orders-page .empty-state {
+    padding: 32px 20px;
+  }
+  .orders-page .empty-state p {
+    margin-bottom: 18px;
   }
   .kitchen-dashboard {
     padding-top: 125px;
@@ -1861,7 +1886,7 @@ select {
   }
 }
 
-/* --- Add-to-cart feedback: toast, cart icon pulse, mobile cart bar --- */
+/* --- Add-to-cart feedback: toast and cart icon pulse --- */
 .cart-toast-region {
   position: fixed;
   left: 50%;
@@ -1940,36 +1965,7 @@ select {
     transform: scale(0.92);
   }
 }
-.mobile-cart-bar {
-  display: none;
-}
 @media (max-width: 760px) {
-  .mobile-cart-bar {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 52px;
-    padding: 14px 18px;
-    background: var(--green);
-    color: var(--cream);
-    text-decoration: none;
-    font-size: 0.9375rem;
-    box-shadow: 0 14px 32px #12121240;
-  }
-  /* Keep the end of the page readable above the bar. */
-  body:has(.mobile-cart-bar) .dorve-footer {
-    padding-bottom: 96px;
-  }
-  /* The toast sits just above the bar. */
-  body:has(.mobile-cart-bar) .cart-toast-region {
-    bottom: 76px;
-  }
   .cart-toast {
     gap: 10px;
     padding: 12px 10px 12px 14px;

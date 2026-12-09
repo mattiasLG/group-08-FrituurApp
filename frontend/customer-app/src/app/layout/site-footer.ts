@@ -31,7 +31,9 @@ import { browseMenu } from './menu-navigation';
         </div>
         <div class="footer-links">
           <p class="eyebrow">{{ 'footer.explore' | t }}</p>
-          <a [href]="appUrl('customer', '/')">{{ 'nav.menu' | t }}</a>
+          <a [href]="appUrl('customer', '/')" (click)="scrollToCatalog($event)">
+            {{ 'nav.menu' | t }}
+          </a>
           <a [href]="appUrl('customer', '/cart')">{{ 'nav.cart' | t }}</a>
           <a [href]="appUrl('customer', '/orders')">{{ 'nav.orders' | t }}</a>
         </div>

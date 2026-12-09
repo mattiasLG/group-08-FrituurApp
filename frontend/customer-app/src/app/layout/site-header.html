@@ -65,7 +65,15 @@
     <p class="eyebrow">DORVÉ · FRITURE</p>
     <nav id="site-navigation" [attr.aria-label]="'a11y.navigation' | t">
       @for (item of navItems; track item.labelKey) {
-        @if (item.app === currentApp) {
+        @if (item.app === currentApp && item.labelKey === 'nav.menu') {
+          <a
+            [href]="appUrl(item.app, item.path)"
+            [class.active]="isMenuActive()"
+            [attr.aria-current]="isMenuActive() ? 'page' : null"
+            (click)="browseMenu($event)"
+            >{{ item.labelKey | t }}</a
+          >
+        } @else if (item.app === currentApp) {
           <a
             [routerLink]="item.path"
             routerLinkActive="active"
