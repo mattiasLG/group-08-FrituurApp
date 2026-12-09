@@ -1,28 +1,34 @@
-using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
+using Aornis;
+using FrituurApp.Orders.Application.Catalog;
+using FrituurApp.Orders.Application.Contracts.Data;
+using FrituurApp.Orders.Application.Orders;
 using FrituurApp.Shared.Application.Contracts.Ports;
-using FrituurApp.Orders.Application.DTOs;
-using FrituurApp.Orders.Application.UseCases.GetAllOrders;
-using FrituurApp.Orders.Application.UseCases.GetCatalog;
-using FrituurApp.Orders.Application.UseCases.GetOrderDetails;
-using FrituurApp.Orders.Application.UseCases.GetOrderStatus;
-using FrituurApp.Orders.Application.UseCases.PlaceOrder;
-using FrituurApp.Orders.Application.UseCases.UpdateOrderStatus;
+using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FrituurApp.Orders.Main.Modules.Application;
 
-public static class Module
+public static class ApplicationModule
 {
     public static IServiceCollection AddOrdersApplicationModule(
-        this IServiceCollection services)
+        this IServiceCollection services,
+        IConfiguration _configuration
+    )
     {
-        services.AddDomainEventServices();
-        services.AddScoped<IUseCase<GetCatalogQuery, IReadOnlyList<CatalogItemDto>>, GetCatalogUseCase>();
-        services.AddScoped<IUseCase<GetOrderStatusQuery, OrderStatusDto>, GetOrderStatusUseCase>();
-        services.AddScoped<IUseCase<GetOrderDetailsQuery, OrderDetailsDto>, GetOrderDetailsUseCase>();
-        services.AddScoped<IUseCase<GetAllOrdersQuery, IReadOnlyList<OrderDetailsDto>>, GetAllOrdersUseCase>();
-        services.AddScoped<IUseCase<PlaceOrderCommand, OrderCreatedDto>, PlaceOrderUseCase>();
-        services.AddScoped<IUseCase<UpdateOrderStatusCommand, OrderStatusDto>, UpdateOrderStatusUseCase>();
+        // Command use cases
+        services.AddScoped<IUseCase<PlaceOrderInput, PlaceOrderOutput>, PlaceOrder>();
+        services.AddScoped<IUseCase<UpdateOrderStatusInput, OrderStatusData>, UpdateOrderStatus>();
+
+        // Query use cases
+        services.AddScoped<IUseCase<GetAllOrdersInput, IReadOnlyList<OrderData>>, GetAllOrders>();
+        services.AddScoped<IUseCase<GetOrderDetailsInput, Optional<OrderData>>, GetOrderDetails>();
+        services.AddScoped<IUseCase<GetOrderStatusInput, Optional<OrderStatusData>>, GetOrderStatus>();
+        services.AddScoped<IUseCase<GetCatalogInput, IReadOnlyList<CatalogItemData>>, GetCatalog>();
+
+        // Policies
+        services.AddPolicies(typeof(PlaceOrder).Assembly);
+
         return services;
     }
 }

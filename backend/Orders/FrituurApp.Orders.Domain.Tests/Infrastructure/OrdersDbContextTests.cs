@@ -1,8 +1,5 @@
-using FrituurApp.Orders.Domain.Repositories;
-
-using FrituurApp.Orders.Domain.Entities;
-using FrituurApp.Orders.Domain.Enums;
-using FrituurApp.Orders.Domain.ValueObjects;
+using FrituurApp.Orders.Domain.Orders;
+using FrituurApp.Orders.Domain.Orders.ValueObjects;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Repositories;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework;
@@ -105,7 +102,7 @@ public class OrdersDbContextTests
         // Act: save the order
         await using (var writeContext = new OrdersDbContext(options))
         {
-            var repository = new EfCoreOrderRepository(writeContext);
+            var repository = new OrderRepository(writeContext);
             var unitOfWork = new OrdersUnitOfWork(writeContext, repository);
             await unitOfWork.Save<IOrderRepository>(order);
             await unitOfWork.Do();
@@ -114,7 +111,7 @@ public class OrdersDbContextTests
         // Act: retrieve it using a fresh DbContext
         await using var readContext = new OrdersDbContext(options);
 
-        var readRepository = new EfCoreOrderRepository(readContext);
+        var readRepository = new OrderRepository(readContext);
 
         var savedOrder = (await readRepository.ById(orderId)).OrElseThrow(() => new InvalidOperationException("Order missing."));
 

@@ -1,14 +1,12 @@
 using FrituurApp.Orders.Infrastructure.WebApi;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 
 namespace FrituurApp.Orders.Main.Modules.WebApi;
 
-public static class Module
+public static class WebApiModule
 {
-    public static IEndpointRouteBuilder MapOrdersModule(
-        this IEndpointRouteBuilder endpoints)
+    public static IEndpointRouteBuilder MapOrdersWebApiModule(this IEndpointRouteBuilder app)
     {
-        return endpoints.MapOrdersRoutes();
+        return app.MapOrdersRoutes();
     }
 }

@@ -25,7 +25,7 @@ namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Migration
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("FrituurApp.Orders.Domain.Entities.Order", b =>
+            modelBuilder.Entity("FrituurApp.Orders.Domain.Orders.Order", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -41,9 +41,9 @@ namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Migration
                     b.ToTable("Orders", (string)null);
                 });
 
-            modelBuilder.Entity("FrituurApp.Orders.Domain.Entities.Order", b =>
+            modelBuilder.Entity("FrituurApp.Orders.Domain.Orders.Order", b =>
                 {
-                    b.OwnsOne("FrituurApp.Orders.Domain.ValueObjects.Money", "TotalCost", b1 =>
+                    b.OwnsOne("FrituurApp.Orders.Domain.Orders.ValueObjects.Money", "TotalCost", b1 =>
                         {
                             b1.Property<Guid>("OrderId")
                                 .HasColumnType("uuid");
@@ -61,7 +61,7 @@ namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Migration
                                 .HasForeignKey("OrderId");
                         });
 
-                    b.OwnsMany("FrituurApp.Orders.Domain.Entities.OrderItem", "Items", b1 =>
+                    b.OwnsMany("FrituurApp.Orders.Domain.Orders.OrderItem", "Items", b1 =>
                         {
                             b1.Property<Guid>("Id")
                                 .ValueGeneratedOnAdd()
@@ -108,7 +108,7 @@ namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Migration
                             b1.WithOwner()
                                 .HasForeignKey("OrderId");
 
-                            b1.OwnsOne("FrituurApp.Orders.Domain.ValueObjects.Money", "Price", b2 =>
+                            b1.OwnsOne("FrituurApp.Orders.Domain.Orders.ValueObjects.Money", "Price", b2 =>
                                 {
                                     b2.Property<Guid>("OrderItemId")
                                         .HasColumnType("uuid");
@@ -130,7 +130,7 @@ namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Migration
                                 .IsRequired();
                         });
 
-                    b.OwnsOne("FrituurApp.Orders.Domain.ValueObjects.CustomerInformation", "Customer", b1 =>
+                    b.OwnsOne("FrituurApp.Orders.Domain.Orders.ValueObjects.CustomerInformation", "Customer", b1 =>
                         {
                             b1.Property<Guid>("OrderId")
                                 .HasColumnType("uuid");
@@ -155,7 +155,7 @@ namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Migration
                                 .HasForeignKey("OrderId");
                         });
 
-                    b.OwnsOne("FrituurApp.Orders.Domain.ValueObjects.OrderDetails", "Details", b1 =>
+                    b.OwnsOne("FrituurApp.Orders.Domain.Orders.ValueObjects.OrderDetails", "Details", b1 =>
                         {
                             b1.Property<Guid>("OrderId")
                                 .HasColumnType("uuid");

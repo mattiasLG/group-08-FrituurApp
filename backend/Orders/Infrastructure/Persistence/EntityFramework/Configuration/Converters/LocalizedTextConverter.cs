@@ -1,10 +1,9 @@
 
 using System.Text.Json;
-using FrituurApp.Orders.Domain.Enums;
-using FrituurApp.Orders.Domain.ValueObjects;
+using FrituurApp.Orders.Domain.Orders.ValueObjects;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
-namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configurations.Converters;
+namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 
 public sealed class LocalizedTextConverter
     : ValueConverter<LocalizedText, string>

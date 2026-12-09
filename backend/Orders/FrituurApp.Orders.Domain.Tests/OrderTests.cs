@@ -1,8 +1,7 @@
 
-using FrituurApp.Orders.Domain.Entities;
-using FrituurApp.Orders.Domain.Enums;
-using FrituurApp.Orders.Domain.Events;
-using FrituurApp.Orders.Domain.ValueObjects;
+using FrituurApp.Orders.Domain.Orders;
+using FrituurApp.Orders.Domain.Orders.Events;
+using FrituurApp.Orders.Domain.Orders.ValueObjects;
 
 namespace FrituurApp.Orders.Domain.Tests;
 
@@ -82,7 +81,7 @@ public class OrderTests
             false
         );
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<OrderDomainException>(() =>
             Order.Create(
                 new[] { unavailableItem },
                 CustomerInformation.Create(
@@ -107,7 +106,7 @@ public class OrderTests
     {
         var order = CreateTestOrder();
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<OrderDomainException>(() =>
             order.SetOrderStatus(OrderStatus.Done));
     }
 
@@ -122,7 +121,7 @@ public class OrderTests
 
         Assert.Contains(
             order.DomainEvents,
-            e => e is PaymentRequestedEvent);
+            e => e is PaymentRequested);
 
         order.SetOrderStatus(OrderStatus.Preparing);
         order.SetOrderStatus(OrderStatus.Done);
@@ -147,7 +146,7 @@ public void CancelOrder_WhenPreparing_ShouldThrowException()
 
     order.SetOrderStatus(OrderStatus.Preparing);
 
-    Assert.Throws<InvalidOperationException>(() =>
+    Assert.Throws<OrderDomainException>(() =>
         order.SetOrderStatus(OrderStatus.Cancelled));
 }
 
@@ -158,7 +157,7 @@ public void CancelledOrder_CannotChangeToPreparing()
 
     order.SetOrderStatus(OrderStatus.Cancelled);
 
-    Assert.Throws<InvalidOperationException>(() =>
+    Assert.Throws<OrderDomainException>(() =>
         order.SetOrderStatus(OrderStatus.Preparing));
 }
 

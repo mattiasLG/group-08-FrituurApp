@@ -1,23 +1,21 @@
-
-using FrituurApp.Orders.Domain.Entities;
+using System.Reflection;
+using FrituurApp.Orders.Domain.Orders;
+using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration.Domain;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
 using Microsoft.EntityFrameworkCore;
 
 namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
 
-public class OrdersDbContext : DbContext
+/// <summary>Write side of Orders: maps the <see cref="Order"/> aggregate. Owns the migrations.</summary>
+public class OrdersDbContext(DbContextOptions<OrdersDbContext> options) : DomainDbContext(options)
 {
-    public OrdersDbContext(DbContextOptions<OrdersDbContext> options)
-        : base(options)
-    {
-    }
-
     public DbSet<Order> Orders => Set<Order>();
+
+    protected override Assembly DomainAssembly => typeof(Order).Assembly;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
-        modelBuilder.ApplyConfigurationsFromAssembly(
-            typeof(OrdersDbContext).Assembly);
+        modelBuilder.ApplyConfiguration(new OrderConfiguration());
     }
 }

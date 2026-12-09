@@ -4,6 +4,11 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
     <ItemGroup>
         <ProjectReference Include="../Application/FrituurApp.Orders.Application.csproj" />
         <ProjectReference Include="../Infrastructure/FrituurApp.Orders.Infrastructure.csproj" />
