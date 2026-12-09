@@ -80,15 +80,16 @@ export class SiteHeader {
 
   protected skipToContent(event: MouseEvent): void {
     event.preventDefault();
-    const target =
-      document.querySelector<HTMLElement>('#catalog .catalog-toolbar') ??
-      document.querySelector<HTMLElement>('#main-content');
+    const categoryChoice = document.querySelector<HTMLElement>('#catalog .choice');
+    const target = categoryChoice ?? document.querySelector<HTMLElement>('#main-content');
     if (!target) return;
 
     target.focus({ preventScroll: true });
+    const scrollTarget =
+      document.querySelector<HTMLElement>('#catalog .catalog-toolbar') ?? target;
     const scrollPadding =
       Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const top = target.getBoundingClientRect().top + window.scrollY - scrollPadding;
+    const top = scrollTarget.getBoundingClientRect().top + window.scrollY - scrollPadding;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 

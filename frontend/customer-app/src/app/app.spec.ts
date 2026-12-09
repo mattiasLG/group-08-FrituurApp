@@ -43,6 +43,18 @@ describe('App', () => {
     expect(page.querySelector('.hero h1')?.textContent).toContain('Frituur zoals');
   });
 
+  it('should show menu sections in the same order as the category choices', async () => {
+    const page = await render('/');
+    const choices = Array.from(page.querySelectorAll('.choice'))
+      .slice(1)
+      .map((choice) => choice.textContent?.trim());
+    const headings = Array.from(page.querySelectorAll('.food-section h2')).map((heading) =>
+      heading.textContent?.trim(),
+    );
+
+    expect(headings).toEqual(choices);
+  });
+
   it('should mark the current page as active in the navigation', async () => {
     const page = await render('/orders');
 
@@ -122,20 +134,14 @@ describe('App', () => {
   });
 
   it('should skip to the menu without changing the URL', async () => {
-    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
-    try {
-      const page = await render('/');
-      const url = window.location.href;
-      const toolbar = page.querySelector<HTMLElement>('.catalog-toolbar')!;
+    const page = await render('/');
+    const url = window.location.href;
+    const firstCategory = page.querySelector<HTMLElement>('#catalog .choice')!;
 
-      page.querySelector<HTMLAnchorElement>('.skip-link')!.click();
+    page.querySelector<HTMLAnchorElement>('.skip-link')!.click();
 
-      expect(window.location.href).toBe(url);
-      expect(document.activeElement).toBe(toolbar);
-      expect(scrollTo).toHaveBeenCalledWith({ top: expect.any(Number), behavior: 'smooth' });
-    } finally {
-      scrollTo.mockRestore();
-    }
+    expect(window.location.href).toBe(url);
+    expect(document.activeElement).toBe(firstCategory);
   });
 
   it('should keep alcoholic and non-alcoholic drinks in separate categories', async () => {

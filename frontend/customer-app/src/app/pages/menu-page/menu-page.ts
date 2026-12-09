@@ -62,7 +62,8 @@ export class MenuPage {
   protected readonly selectedProduct = signal<Product | null>(null);
   protected readonly sections = computed(() => {
     const query = this.query().toLocaleLowerCase().trim();
-    return (['fries', 'sauces', 'burgers', 'snacks', 'drinks', 'alcohol'] as ProductCategory[])
+    return this.categories
+      .filter((category): category is ProductCategory => category !== 'all')
       .map((category) => ({
         category,
         products: this.products.filter(
