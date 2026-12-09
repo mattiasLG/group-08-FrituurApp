@@ -1,6 +1,39 @@
 import { TranslationKey } from './nl';
 
 export const en: Record<TranslationKey, string> = {
+  'burger.ingredients': 'Make it your burger',
+  'burger.hint': 'Untick anything you would like to leave out.',
+  'burger.without': 'Without',
+  'portion.small': 'Small',
+  'portion.medium': 'Medium',
+  'portion.large': 'Large',
+  'cart.itemAdded': 'Added to your shopping cart.',
+  'cart.toastAdded': 'added to your shopping cart',
+  'cart.view': 'View cart',
+  'cart.continue': 'Choose something else',
+  'cart.summary': 'Order summary',
+  'footer.tagline': 'A golden moment.',
+  'footer.about':
+    'Belgian chip shop classics with a signature of their own. For a little appetite, a big craving and everything in between.',
+  'footer.explore': 'Discover Dorvé',
+  'footer.ourWay': 'Our way',
+  'footer.promise': 'Twice-fried Belgian fries. Familiar flavours. Prepared with care.',
+  'design.foodDrink': 'Food and drinks',
+  'design.scroll': 'Scroll to discover more',
+  'design.categoriesFound': 'categories found',
+  'design.friesIntro':
+    'Our Belgian fries are carefully fried twice. Golden, deliciously crisp and always freshly prepared. A Belgian classic, just as it should be.',
+  'design.saucesIntro':
+    'From creamy mayonnaise to spicy samurai. Choose your favourite sauce and complete your fries moment.',
+  'design.burgersIntro':
+    'A soft bun, a delicious burger and just the right toppings. Discover our classics, freshly prepared for you.',
+  'design.snacksIntro':
+    'Your chip shop favourites. Crisp on the outside, full of flavour within. Share them, or keep them all to yourself.',
+  'design.drinksIntro':
+    'A refreshing pairing for your favourite fries. Discover our chilled drinks.',
+  'design.alcoholIntro':
+    'Belgian beers, a glass of wine or a gin and tonic. Discover our selection to pair with your fries.',
+
   // Language switcher
   'language.label': 'Language',
   'language.nl': 'Dutch',
@@ -11,12 +44,18 @@ export const en: Record<TranslationKey, string> = {
   'app.welcome': 'Welcome! What would you like?',
 
   // Navigation
-  'nav.cart': 'Basket',
+  'nav.cart': 'Shopping cart',
   'nav.menu': 'Menu',
   'nav.orders': 'Orders',
   'nav.kitchen': 'Kitchen',
   'nav.admin': 'Admin',
   'nav.demo': 'Demo',
+
+  // Page not found (404)
+  'notFound.title': 'Page not found',
+  'notFound.hint': 'This link is wrong or the page has moved.',
+  'notFound.back': 'Back to the home page',
+
   'nav.login': 'Log in',
   'nav.logout': 'Sign out',
 
@@ -52,7 +91,6 @@ export const en: Record<TranslationKey, string> = {
   'home.intro': 'Golden fries, Belgian classics and your favourite sauce. What will it be today?',
   'home.browse': 'Explore the menu',
   'home.pickup': 'Freshly prepared · for pickup',
-  'home.prototype': 'PROTOTYPE · no real orders',
   'home.favourites': 'THE CLASSICS & YOUR FAVOURITES',
   'home.orderOnline': 'Hungry for something good?',
 
@@ -68,7 +106,8 @@ export const en: Record<TranslationKey, string> = {
   'category.fries': 'Fries',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',
-  'category.drinks': 'Drinks',
+  'category.drinks': 'Non-alcoholic drinks',
+  'category.alcohol': 'Alcoholic drinks',
   'category.sauces': 'Sauces',
 
   // Product
@@ -78,17 +117,38 @@ export const en: Record<TranslationKey, string> = {
   'product.quickAdd': 'Add +',
   'product.soldOut': 'Sold out for now',
   'product.variant': 'Size',
-  'product.addToCart': 'Add to basket',
+  'product.addToCart': 'Add to cart',
 
   // Allergens
   'allergen.title': 'Allergens',
-  'allergen.unknown': 'Not verified',
-  'allergen.gluten': 'Gluten',
+  'allergen.unknown': 'Allergens have not been verified.',
+  'allergen.gluten': 'Cereals containing gluten',
+  'allergen.crustaceans': 'Crustaceans',
+  'allergen.fish': 'Fish',
+  'allergen.peanuts': 'Peanuts',
+  'allergen.nuts': 'Tree nuts',
+  'allergen.celery': 'Celery',
+  'allergen.sulphites': 'Sulphur dioxide and sulphites',
+  'allergen.lupin': 'Lupin',
+  'allergen.molluscs': 'Molluscs',
   'allergen.milk': 'Milk',
   'allergen.egg': 'Egg',
   'allergen.mustard': 'Mustard',
   'allergen.soy': 'Soy',
   'allergen.sesame': 'Sesame',
+  'foodInfo.title': 'Allergens and ingredients',
+  'foodInfo.manufacturerAllergens': 'Listed in the specification for the standard product:',
+  'foodInfo.labelAllergens': 'Contains according to this example label:',
+  'foodInfo.demoAllergens': 'Provisional demo data. This list may be incomplete:',
+  'foodInfo.ingredients': 'Ingredients',
+  'foodInfo.ingredientsSummary': 'Ingredients from the product specification (summary)',
+  'foodInfo.exampleLabel': 'Example label. Dorvé has not confirmed the supplier or variant.',
+  'foodInfo.demoIngredients': 'Example ingredients for the demo menu. The actual recipe may differ.',
+  'foodInfo.ingredientsUnknown': 'A full ingredient list is not yet available.',
+  'foodInfo.source': 'View the product specification',
+  'foodInfo.traces': 'This label lists possible traces of:',
+  'foodInfo.customisation': 'Removing toppings does not change this allergen information.',
+  'foodInfo.check': 'If you have an allergy, ask about the current ingredients and possible cross-contact.',
 
   // Fries calculator
   'calculator.title': 'Fries for the whole table',
@@ -101,17 +161,19 @@ export const en: Record<TranslationKey, string> = {
   'cart.added': 'added to basket. Item count:',
   'cart.removed': 'removed from basket',
   'cart.loginToCheckout': 'Log in before checking out.',
-  'cart.title': 'Your basket',
-  'cart.checkout': 'Continue to demo payment',
+  'cart.title': 'Your shopping cart',
+  'cart.checkout': 'Check out',
   'cart.empty': 'Your fries adventure starts here.',
   'cart.emptyHint': 'Pick something tasty from the menu.',
   'cart.total': 'Total',
   'cart.discount': 'Fries + drink discount',
   'cart.combo': 'Fries + drink? Save €0.50 per pair.',
+  'cart.totalInclVat': 'Total incl. VAT',
+  'cart.includedVat': 'Included VAT',
 
   // Payment
-  'payment.success': 'Demo payment successful. Your order is below.',
-  'payment.failed': 'Demo payment failed. You can order again.',
+  'payment.success': 'Payment successful. Your order is below.',
+  'payment.failed': 'Payment failed. You can order again.',
 
   // Orders
   'order.none': 'No orders yet. Time for fries?',
@@ -138,7 +200,8 @@ export const en: Record<TranslationKey, string> = {
   'auth.username': 'Username',
   'auth.password': 'Password',
   'auth.existingAccount': 'I already have an account',
-  'auth.credentialsHint': 'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
+  'auth.credentialsHint':
+    'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
 
   // Account types
   'account.administrator': 'Administrator',
@@ -199,5 +262,5 @@ export const en: Record<TranslationKey, string> = {
   'demo.noEvents': 'No activity yet.',
 
   // Footer
-  'footer.photoCredits': 'Photo credits',
+  'footer.photoCredits': 'About our images',
 };

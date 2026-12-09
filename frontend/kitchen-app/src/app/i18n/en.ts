@@ -1,6 +1,21 @@
 import { TranslationKey } from './nl';
 
 export const en: Record<TranslationKey, string> = {
+  'burger.ingredients': 'Make it your burger',
+  'burger.hint': 'Untick anything you would like to leave out.',
+  'burger.without': 'Without',
+  'portion.small': 'Small',
+  'portion.medium': 'Medium',
+  'portion.large': 'Large',
+  'cart.itemAdded': 'Added to your shopping cart.',
+  'cart.continue': 'Choose something else',
+  'cart.summary': 'Order summary',
+  'footer.tagline': 'A golden moment.',
+  'footer.about':
+    'Belgian chip shop classics with a signature of their own. For a little appetite, a big craving and everything in between.',
+  'footer.explore': 'Discover Dorvé',
+  'footer.ourWay': 'Our way',
+  'footer.promise': 'Twice-fried Belgian fries. Familiar flavours. Prepared with care.',
   // Language switcher
   'language.label': 'Language',
   'language.nl': 'Dutch',
@@ -11,12 +26,18 @@ export const en: Record<TranslationKey, string> = {
   'app.welcome': 'Welcome! What would you like?',
 
   // Navigation
-  'nav.cart': 'Basket',
+  'nav.cart': 'Shopping cart',
   'nav.menu': 'Menu',
   'nav.orders': 'Orders',
   'nav.kitchen': 'Kitchen',
   'nav.admin': 'Admin',
   'nav.demo': 'Demo',
+
+  // Page not found (404)
+  'notFound.title': 'Page not found',
+  'notFound.hint': 'This link is wrong or the page has moved.',
+  'notFound.back': 'Back to the home page',
+
   'nav.login': 'Log in',
   'nav.logout': 'Sign out',
 
@@ -52,7 +73,6 @@ export const en: Record<TranslationKey, string> = {
   'home.intro': 'Golden fries, Belgian classics and your favourite sauce. What will it be today?',
   'home.browse': 'Explore the menu',
   'home.pickup': 'Freshly prepared · for pickup',
-  'home.prototype': 'PROTOTYPE · no real orders',
   'home.favourites': 'THE CLASSICS & YOUR FAVOURITES',
   'home.orderOnline': 'Hungry for something good?',
 
@@ -68,7 +88,8 @@ export const en: Record<TranslationKey, string> = {
   'category.fries': 'Fries',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',
-  'category.drinks': 'Drinks',
+  'category.drinks': 'Non-alcoholic drinks',
+  'category.alcohol': 'Alcoholic drinks',
   'category.sauces': 'Sauces',
 
   // Product
@@ -78,7 +99,7 @@ export const en: Record<TranslationKey, string> = {
   'product.quickAdd': 'Add +',
   'product.soldOut': 'Sold out for now',
   'product.variant': 'Size',
-  'product.addToCart': 'Add to basket',
+  'product.addToCart': 'Add to cart',
 
   // Allergens
   'allergen.title': 'Allergens',
@@ -101,8 +122,8 @@ export const en: Record<TranslationKey, string> = {
   'cart.added': 'added to basket. Item count:',
   'cart.removed': 'removed from basket',
   'cart.loginToCheckout': 'Log in before checking out.',
-  'cart.title': 'Your basket',
-  'cart.checkout': 'Continue to demo payment',
+  'cart.title': 'Your shopping cart',
+  'cart.checkout': 'Check out',
   'cart.empty': 'Your fries adventure starts here.',
   'cart.emptyHint': 'Pick something tasty from the menu.',
   'cart.total': 'Total',
@@ -110,8 +131,8 @@ export const en: Record<TranslationKey, string> = {
   'cart.combo': 'Fries + drink? Save €0.50 per pair.',
 
   // Payment
-  'payment.success': 'Demo payment successful. Your order is below.',
-  'payment.failed': 'Demo payment failed. You can order again.',
+  'payment.success': 'Payment successful. Your order is below.',
+  'payment.failed': 'Payment failed. You can order again.',
 
   // Orders
   'order.none': 'No orders yet. Time for fries?',
@@ -138,7 +159,8 @@ export const en: Record<TranslationKey, string> = {
   'auth.username': 'Username',
   'auth.password': 'Password',
   'auth.existingAccount': 'I already have an account',
-  'auth.credentialsHint': 'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
+  'auth.credentialsHint':
+    'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
 
   // Account types
   'account.administrator': 'Administrator',
@@ -173,23 +195,19 @@ export const en: Record<TranslationKey, string> = {
   'admin.inStock': 'in stock',
 
   // Kitchen
+  'kitchen.orders': 'Orders',
+  'kitchen.loading': 'Loading orders…',
+  'kitchen.loadError': 'Could not load the orders. Retrying shortly.',
+  'kitchen.empty': 'No open orders.',
+  'kitchen.selectHint': 'Click an order on the left to open it here.',
+  'kitchen.items': 'items',
+  'kitchen.status.waiting': 'Waiting',
+  'kitchen.status.preparing': 'Preparing',
   'kitchen.start': 'Start preparing',
-  'kitchen.ready': 'Ready for pickup',
-  'kitchen.collect': 'Mark collected',
-  'kitchen.title': 'Everything under control.',
-  'kitchen.hint': 'Live overview of orders, batches and fryer baskets.',
-  'kitchen.fryerFree': 'Available',
-  'kitchen.frying': 'Frying',
-  'kitchen.startFryer': 'Start frying',
-  'kitchen.fryer': 'Fryer basket',
-  'kitchen.fryers': 'Fryer baskets',
-  'kitchen.batches': 'Cook together',
-  'kitchen.groups': 'groups',
-  'kitchen.activeOrders': 'Active orders',
-  'kitchen.readyOrders': 'Ready for pickup',
-  'kitchen.activeFryers': 'Active fryers',
-  'kitchen.processOrders': 'Process orders',
-  'kitchen.noBatches': 'All caught up. New orders will appear here.',
+  'kitchen.done': 'Done',
+  'kitchen.closePanel': 'Close this ticket',
+
+
 
   // Demo
   'demo.simulateOrders': 'Simulate 8 orders',
@@ -199,5 +217,5 @@ export const en: Record<TranslationKey, string> = {
   'demo.noEvents': 'No activity yet.',
 
   // Footer
-  'footer.photoCredits': 'Photo credits',
+  'footer.photoCredits': 'About our images',
 };

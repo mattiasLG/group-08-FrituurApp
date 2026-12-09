@@ -1,0 +1,23 @@
+services:
+  movies-db:
+    image: postgres:15
+    restart: always
+    container_name: inventory-db
+    env_file:
+    - ./.inventory-db.frituurApp.dev.env
+    ports:
+      - "40021:5000"
+    networks:
+      - frituurApp-dev
+    volumes: 
+      - inventory-db-data:/var/lib/postgresql/data
+
+volumes:
+  inventory-db-data:
+
+networks:
+  frituurApp-dev:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.20.0.0/16

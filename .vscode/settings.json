@@ -1,3 +1,32 @@
 {
-    "dotnet.defaultSolution": "FrituurApp.slnx"
+    "dotnet.defaultSolution": "FrituurApp.slnx",
+
+    // C# IntelliSense: suggest types from namespaces that aren't imported yet and add the `using` automatically.
+    "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+    "dotnet.completion.provideRegexCompletions": true,
+    "dotnet.server.useOmnisharp": false,
+    "[csharp]": {
+        "editor.quickSuggestions": { "other": "on", "comments": "off", "strings": "off" },
+        "editor.suggestOnTriggerCharacters": true
+    },
+
+    // TypeScript IntelliSense for the Angular apps (overrides user settings that turn it off).
+    "typescript.validate.enable": true,
+    "typescript.suggest.enabled": true,
+    "typescript.suggest.autoImports": true,
+    "typescript.suggest.paths": true,
+    "typescript.suggest.includeCompletionsForImportStatements": true,
+    "typescript.suggest.completeJSDocs": true,
+    "typescript.suggestionActions.enabled": true,
+    "typescript.updateImportsOnFileMove.enabled": "prompt",
+    "typescript.tsserver.useSyntaxServer": "auto",
+
+    // The project formats with Prettier (see frontend/*/.prettierrc), not the TypeScript formatter.
+    "typescript.format.semicolons": "ignore",
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
 }

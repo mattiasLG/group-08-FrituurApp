@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Domain\FrituurApp.Orders.Domain.csproj" />
+    <ProjectReference Include="..\Infrastructure\FrituurApp.Orders.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

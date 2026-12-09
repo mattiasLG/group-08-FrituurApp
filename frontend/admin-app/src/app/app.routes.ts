@@ -1,8 +1,20 @@
 import { Routes } from '@angular/router';
-import { AdminPage } from './pages/admin-page/admin-page';
 
+/**
+ * Staff (admin) app routes. Each page is loaded only when it is opened (lazy loading).
+ * `title` is a translation key; see TranslatedTitleStrategy.
+ */
 export const routes: Routes = [
-  { path: '', component: AdminPage, title: 'Bosrand · Beheer' },
-  // Unknown URLs go back to the dashboard.
-  { path: '**', redirectTo: '' },
+  {
+    path: '',
+    loadComponent: () => import('./pages/admin-page/admin-page').then((m) => m.AdminPage),
+    title: 'nav.admin',
+  },
+  // Unknown URLs show a 404 page (the URL is kept, no silent redirect).
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./pages/not-found-page/not-found-page').then((m) => m.NotFoundPage),
+    title: 'notFound.title',
+  },
 ];

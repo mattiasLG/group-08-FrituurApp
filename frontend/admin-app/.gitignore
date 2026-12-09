@@ -42,3 +42,9 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local reference studies only; shared website assets live in ../design/assets/
+/public/assets/local/
+
+# Generated copy of ../design/assets; prepared by npm scripts
+/.generated-assets/

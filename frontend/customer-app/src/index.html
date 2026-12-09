@@ -2,17 +2,79 @@
 <html lang="nl-BE">
   <head>
     <meta charset="utf-8" />
-    <title>Bosrand · Belgische frietjes & klassiekers</title>
+    <title>Dorvé · Belgische frietjes & klassiekers</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#17392c" />
+    <meta name="theme-color" content="#131c3b" />
     <meta
       name="description"
-      content="Stel je favoriete frituurbestelling samen bij Bosrand. Frietjes, Belgische snacks en een sausje erbij."
+      content="Stel je favoriete frituurbestelling samen bij Dorvé. Frietjes, Belgische snacks en een sausje erbij."
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      /* First paint: Angular replaces this loader with the fully loaded first route. */
+      .document-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: #131c3b;
+        color: #dfaf50;
+      }
+      .document-loader .brand-lockup {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(0.65rem, 2svh, 1.15rem);
+      }
+      .document-loader .brand-symbol {
+        width: clamp(4.5rem, 10svh, 6.5rem);
+        height: auto;
+      }
+      .document-loader .brand-wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .document-loader .brand-name {
+        font: 400 clamp(2.5rem, 5vw, 4.25rem)/1 var(--font-heading, Georgia, serif);
+        letter-spacing: 0.09em;
+      }
+      .document-loader .brand-caption {
+        font: 400 0.8rem/1 var(--font-body, Arial, sans-serif);
+        letter-spacing: 0.3em;
+      }
+    </style>
+    <script>
+      // Angular restores scroll on Back/Forward. A fresh document opens at the top.
+      history.scrollRestoration = 'manual';
+    </script>
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div class="document-loader" role="status" aria-label="Dorvé laden">
+        <span class="brand-lockup" aria-hidden="true">
+          <svg class="brand-symbol" viewBox="0 0 64 64" fill="none">
+            <path
+              d="M23 8h8c17 0 25 9 25 24S48 56 31 56h-8"
+              stroke="currentColor"
+              stroke-width="1.4"
+            />
+            <path
+              d="M28 16h3c12 0 17 6 17 16s-5 16-17 16h-3"
+              stroke="currentColor"
+              stroke-width="1.4"
+            />
+            <path d="M10 23v18M16 16v32M22 12v40" stroke="currentColor" stroke-width="2.4" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-name">DORVÉ</span>
+            <span class="brand-caption">FRITURE</span>
+          </span>
+        </span>
+      </div>
+    </app-root>
   </body>
 </html>

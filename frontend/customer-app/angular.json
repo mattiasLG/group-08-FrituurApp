@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "e8eb0156-444b-4503-a596-ccd889cd3f13"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -21,7 +22,13 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["assets/local/**"]
+              },
+              {
+                "glob": "**/*",
+                "input": ".generated-assets",
+                "output": "assets"
               }
             ],
             "styles": [

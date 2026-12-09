@@ -10,7 +10,7 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
     <section class="content">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">BOSRAND · {{ 'nav.orders' | t }}</p>
+          <p class="eyebrow">DORVÉ · {{ 'nav.orders' | t }}</p>
           <h1>{{ 'nav.orders' | t }}</h1>
         </div>
         <button type="button" class="ghost">↻ {{ 'common.refresh' | t }}</button>

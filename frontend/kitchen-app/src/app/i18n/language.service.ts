@@ -34,9 +34,7 @@ export class LanguageService {
    * so a missing translation is visible instead of an empty spot.
    */
   translate(key: string): string {
-    return (
-      TRANSLATIONS[this.currentLanguage()][key] ?? TRANSLATIONS[DEFAULT_LANGUAGE][key] ?? key
-    );
+    return TRANSLATIONS[this.currentLanguage()][key] ?? TRANSLATIONS[DEFAULT_LANGUAGE][key] ?? key;
   }
 
   /** Picks the current language from data text like `{ nl: 'Friet', en: 'Fries' }`. */
@@ -49,7 +47,9 @@ export class LanguageService {
     return new Intl.NumberFormat(NUMBER_LOCALES[this.currentLanguage()], {
       style: 'currency',
       currency: 'EUR',
-    }).format(cents / 100);
+    })
+      .format(cents / 100)
+      .replace(/[\u00a0\u202f]/g, ' ');
   }
 
   /** Stored choice, or the default when nothing (valid) was stored. */

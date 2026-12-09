@@ -43,5 +43,8 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Manufacturer photos: local use only, never commit (see public/photo-credits.html)
+# Local reference studies only; shared website assets live in ../design/assets/
 /public/assets/local/
+
+# Generated copy of ../design/assets; prepared by npm scripts
+/.generated-assets/

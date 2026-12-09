@@ -1,5 +1,9 @@
+﻿@layer legacy, atelier;
+@import '../../design/atelier.css' layer(atelier);
+
+@layer legacy {
 /*
- * Bosrand design, ported from the Frituur App prototype (app.css).
+ * Dorvé design, ported from the Frituur App prototype (app.css).
  * Global on purpose: all components share these classes.
  */
 :root {
@@ -1448,7 +1452,7 @@ footer .brand {
   html {
     scroll-behavior: auto;
   }
-  * {
+  :where(:not([data-menu-motion], [data-menu-motion] *)) {
     transition: none !important;
   }
 }
@@ -1539,4 +1543,6 @@ a.ghost {
   align-items: center;
   justify-content: center;
   text-decoration: none;
+}
+
 }

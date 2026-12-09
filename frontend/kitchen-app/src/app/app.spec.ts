@@ -29,21 +29,58 @@ describe('App', () => {
     expect(page.querySelector('footer')).toBeTruthy();
   });
 
-  it('should show the kitchen board on the default route', async () => {
+  it('should list the open orders on the default route', async () => {
     const page = await render('/');
 
-    expect(page.querySelector('.content h1')?.textContent).toContain('Alles onder controle.');
-    expect(page.querySelectorAll('.fryer').length).toBe(4);
+    expect(page.querySelector('.ticket-sidebar h1')?.textContent).toContain('Bestellingen');
+    expect(page.querySelectorAll('.ticket-list-item').length).toBe(5);
+    expect(page.querySelector('app-ticket-panel')).toBeNull();
     expect(page.querySelector('nav a.active')?.textContent?.trim()).toBe('Keuken');
   });
 
-  it('should only offer fried products in the fryer baskets', async () => {
-    const page = await render('/');
+  it('should open several orders at once and close them again', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const items = page.querySelectorAll<HTMLButtonElement>('.ticket-list-item');
 
-    const options = Array.from(page.querySelectorAll('.fryer:first-child option'));
-    expect(options.length).toBeGreaterThan(0);
-    expect(options.map((option) => (option as HTMLOptionElement).value)).not.toContain('cola');
+    items[0].click();
+    items[1].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(page.querySelectorAll('app-ticket-panel').length).toBe(2);
+
+    items[0].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(page.querySelectorAll('app-ticket-panel').length).toBe(1);
   });
+
+  it('should start and finish an order', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+
+    page.querySelector<HTMLButtonElement>('.ticket-list-item')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    page.querySelector<HTMLButtonElement>('app-ticket-panel .primary')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(page.querySelector('app-ticket-panel .ticket-panel__status')?.textContent).toContain(
+      'In bereiding',
+    );
+
+    page.querySelector<HTMLButtonElement>('app-ticket-panel .primary')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(page.querySelector('app-ticket-panel')).toBeNull();
+    expect(page.querySelectorAll('.ticket-list-item').length).toBe(4);
+  });
+
 
   it('should open the demo page', async () => {
     const page = await render('/demo');
@@ -52,10 +89,13 @@ describe('App', () => {
     expect(page.querySelector('nav a.active')?.textContent?.trim()).toBe('Demo');
   });
 
-  it('should send unknown URLs back to the kitchen board', async () => {
-    await render('/does-not-exist');
+  it('should show a 404 page for unknown URLs', async () => {
+    const page = await render('/does-not-exist');
 
-    expect(TestBed.inject(Router).url).toBe('/');
+    // The URL is kept and a 404 page with a way back is shown.
+    expect(TestBed.inject(Router).url).toBe('/does-not-exist');
+    expect(page.querySelector('app-not-found-page h1')?.textContent).toContain('Pagina niet gevonden');
+    expect(page.querySelector('app-not-found-page a')?.getAttribute('href')).toBe('/');
   });
 
   it('should update the text after switching to English', async () => {
@@ -67,6 +107,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('.content h1')?.textContent).toContain('Everything under control.');
+    expect(page.querySelector('.ticket-sidebar h1')?.textContent).toContain('Orders');
+
   });
 });

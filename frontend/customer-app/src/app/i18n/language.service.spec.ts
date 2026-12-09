@@ -26,6 +26,12 @@ describe('LanguageService', () => {
     expect(service.translate('cart.total')).toBe('Total');
   });
 
+  it('should keep the currency separator readable with the Atelier font', () => {
+    expect(service.money(320)).toBe('€ 3,20');
+    service.setLanguage('en');
+    expect(service.money(320)).toBe('€3.20');
+  });
+
   it('should return the key when a translation is missing', () => {
     expect(service.translate('does.not.exist')).toBe('does.not.exist');
   });

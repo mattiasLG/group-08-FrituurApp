@@ -1,4 +1,37 @@
 export const nl = {
+  'burger.ingredients': 'Maak je burger persoonlijk',
+  'burger.hint': 'Vink uit wat je liever weglaat.',
+  'burger.without': 'Zonder',
+  'portion.small': 'Klein',
+  'portion.medium': 'Medium',
+  'portion.large': 'Groot',
+  'cart.itemAdded': 'Toegevoegd aan je winkelwagen.',
+  'cart.toastAdded': 'toegevoegd aan je winkelwagen',
+  'cart.view': 'Bekijk winkelwagen',
+  'cart.continue': 'Nog iets lekkers kiezen',
+  'cart.summary': 'Overzicht',
+  'footer.tagline': 'Een gouden moment.',
+  'footer.about':
+    'Belgische frituurklassiekers met een eigen signatuur. Voor de kleine trek, de grote goesting en alles daartussen.',
+  'footer.explore': 'Ontdek Dorvé',
+  'footer.ourWay': 'Op onze manier',
+  'footer.promise': 'Dubbel gebakken frietjes. Vertrouwde smaken. Met aandacht bereid.',
+  'design.foodDrink': 'Eten en drinken',
+  'design.scroll': 'Scroll en ontdek meer',
+  'design.categoriesFound': 'categorieën gevonden',
+  'design.friesIntro':
+    'Onze frietjes worden met zorg dubbel gebakken. Goudgeel, heerlijk krokant en altijd vers bereid. Een Belgische klassieker, helemaal zoals het hoort.',
+  'design.saucesIntro':
+    'Van romige mayonaise tot pittige samourai. Kies je favoriete saus en maak jouw frietmoment compleet.',
+  'design.burgersIntro':
+    'Een zacht broodje, een heerlijke burger en de juiste toppings. Ontdek onze klassiekers, vers voor jou bereid.',
+  'design.snacksIntro':
+    'De vertrouwde favorieten van de frituur. Krokant vanbuiten, vol smaak vanbinnen. Om te delen of helemaal voor jezelf.',
+  'design.drinksIntro':
+    'Een frisse afsluiter bij jouw favoriete frietjes. Ontdek onze gekoelde dranken.',
+  'design.alcoholIntro':
+    'Belgische bieren, een glas wijn of een gin-tonic. Ontdek onze selectie voor bij jouw frietmoment.',
+
   // Taalwisselaar
   'language.label': 'Taal',
   'language.nl': 'Nederlands',
@@ -9,12 +42,18 @@ export const nl = {
   'app.welcome': 'Welkom! Wat mag het zijn?',
 
   // Navigatie
-  'nav.cart': 'Mandje',
+  'nav.cart': 'Winkelwagen',
   'nav.menu': 'Menu',
   'nav.orders': 'Bestellingen',
   'nav.kitchen': 'Keuken',
   'nav.admin': 'Beheer',
   'nav.demo': 'Demo',
+
+  // Page not found (404)
+  'notFound.title': 'Pagina niet gevonden',
+  'notFound.hint': 'Deze link klopt niet of de pagina is verplaatst.',
+  'notFound.back': 'Terug naar de startpagina',
+
   'nav.login': 'Inloggen',
   'nav.logout': 'Afmelden',
 
@@ -47,10 +86,10 @@ export const nl = {
   // Startpagina
   'home.hero': 'Frituur zoals',
   'home.heroAccent': 'het hoort.',
-  'home.intro': 'Goudgele frietjes, Belgische klassiekers en jouw favoriete saus. Wat wordt het vandaag?',
+  'home.intro':
+    'Goudgele frietjes, Belgische klassiekers en jouw favoriete saus. Wat wordt het vandaag?',
   'home.browse': 'Ontdek het menu',
   'home.pickup': 'Vers bereid · om af te halen',
-  'home.prototype': 'PROTOTYPE · geen echte bestellingen',
   'home.favourites': 'DE KLASSIEKERS & JOUW FAVORIETEN',
   'home.orderOnline': 'Zin in iets goeds?',
 
@@ -66,7 +105,8 @@ export const nl = {
   'category.fries': 'Friet',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',
-  'category.drinks': 'Drank',
+  'category.drinks': 'Alcoholvrije dranken',
+  'category.alcohol': 'Alcoholische dranken',
   'category.sauces': 'Sauzen',
 
   // Product
@@ -76,17 +116,38 @@ export const nl = {
   'product.quickAdd': 'Toevoegen +',
   'product.soldOut': 'Even uitverkocht',
   'product.variant': 'Formaat',
-  'product.addToCart': 'Toevoegen aan mandje',
+  'product.addToCart': 'In winkelwagen',
 
   // Allergenen
   'allergen.title': 'Allergenen',
-  'allergen.unknown': 'Niet gevalideerd',
-  'allergen.gluten': 'Gluten',
+  'allergen.unknown': 'Allergenen nog niet geverifieerd.',
+  'allergen.gluten': 'Glutenbevattende granen',
+  'allergen.crustaceans': 'Schaaldieren',
+  'allergen.fish': 'Vis',
+  'allergen.peanuts': 'Pinda’s',
+  'allergen.nuts': 'Noten',
+  'allergen.celery': 'Selderij',
+  'allergen.sulphites': 'Zwaveldioxide en sulfieten',
+  'allergen.lupin': 'Lupine',
+  'allergen.molluscs': 'Weekdieren',
   'allergen.milk': 'Melk',
   'allergen.egg': 'Ei',
   'allergen.mustard': 'Mosterd',
   'allergen.soy': 'Soja',
   'allergen.sesame': 'Sesam',
+  'foodInfo.title': 'Allergenen en ingrediënten',
+  'foodInfo.manufacturerAllergens': 'Vermeld in de productfiche voor het standaardproduct:',
+  'foodInfo.labelAllergens': 'Bevat volgens dit voorbeeldetiket:',
+  'foodInfo.demoAllergens': 'Voorlopige demogegevens. Deze lijst kan onvolledig zijn:',
+  'foodInfo.ingredients': 'Ingrediënten',
+  'foodInfo.ingredientsSummary': 'Ingrediënten uit de productfiche (samenvatting)',
+  'foodInfo.exampleLabel': 'Voorbeeldetiket. Dorvé heeft de leverancier en variant nog niet bevestigd.',
+  'foodInfo.demoIngredients': 'Voorbeeldsamenstelling voor het demomenu. Het echte recept kan afwijken.',
+  'foodInfo.ingredientsUnknown': 'Een volledige ingrediëntenlijst is nog niet beschikbaar.',
+  'foodInfo.source': 'Bekijk de productfiche',
+  'foodInfo.traces': 'Kan volgens dit etiket sporen bevatten van:',
+  'foodInfo.customisation': 'Toppings weglaten wijzigt deze allergeneninformatie niet.',
+  'foodInfo.check': 'Vraag bij een allergie naar de actuele samenstelling en mogelijke kruisbesmetting.',
 
   // Frietcalculator
   'calculator.title': 'Frietjes voor de hele tafel',
@@ -99,17 +160,19 @@ export const nl = {
   'cart.added': 'toegevoegd aan mandje. Aantal producten:',
   'cart.removed': 'verwijderd uit mandje',
   'cart.loginToCheckout': 'Je moet eerst inloggen om af te rekenen.',
-  'cart.title': 'Jouw mandje',
-  'cart.checkout': 'Naar de demo-betaling',
+  'cart.title': 'Jouw winkelwagen',
+  'cart.checkout': 'Afrekenen',
   'cart.empty': 'Hier begint jouw frietmoment.',
   'cart.emptyHint': 'Kies iets lekkers uit het menu.',
   'cart.total': 'Totaal',
   'cart.discount': 'Friet + drank voordeel',
   'cart.combo': 'Friet + drank? € 0,50 voordeel per duo.',
+  'cart.totalInclVat': 'Totaal incl. btw',
+  'cart.includedVat': 'Inbegrepen btw',
 
   // Betaling
-  'payment.success': 'Demo-betaling geslaagd. Je bestelling staat hieronder.',
-  'payment.failed': 'De demo-betaling is niet geslaagd. Je kunt opnieuw bestellen.',
+  'payment.success': 'Betaling geslaagd. Je bestelling staat hieronder.',
+  'payment.failed': 'De betaling is niet geslaagd. Je kunt opnieuw bestellen.',
 
   // Bestellingen
   'order.none': 'Nog geen bestellingen. Tijd voor frietjes?',
@@ -136,7 +199,8 @@ export const nl = {
   'auth.username': 'Gebruikersnaam',
   'auth.password': 'Wachtwoord',
   'auth.existingAccount': 'Ik heb al een account',
-  'auth.credentialsHint': 'Gebruikersnaam: 3–40 letters, cijfers, punten of streepjes. Wachtwoord: minstens 10 tekens.',
+  'auth.credentialsHint':
+    'Gebruikersnaam: 3–40 letters, cijfers, punten of streepjes. Wachtwoord: minstens 10 tekens.',
 
   // Accounttypes
   'account.administrator': 'Beheerder',
@@ -145,7 +209,8 @@ export const nl = {
   // Foutmeldingen
   'error.network': 'Dit lukte niet. Controleer je verbinding en probeer opnieuw.',
   'error.loginFailed': 'Gebruikersnaam of wachtwoord klopt niet.',
-  'error.invalidCredentials': 'Gebruik een geldige gebruikersnaam en minstens 10 tekens voor je wachtwoord.',
+  'error.invalidCredentials':
+    'Gebruik een geldige gebruikersnaam en minstens 10 tekens voor je wachtwoord.',
   'error.usernameTaken': 'Deze gebruikersnaam is al in gebruik.',
   'error.outOfStock': 'Er is onvoldoende voorraad voor deze keuze.',
   'error.unavailable': 'Dit product of deze optie is niet meer beschikbaar.',
@@ -197,7 +262,7 @@ export const nl = {
   'demo.noEvents': 'Nog geen activiteit.',
 
   // Footer
-  'footer.photoCredits': 'Fotobronnen',
+  'footer.photoCredits': 'Over onze beelden',
 };
 
 export type TranslationKey = keyof typeof nl;

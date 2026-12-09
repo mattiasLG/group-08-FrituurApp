@@ -1,105 +1,62 @@
-<section class="content kitchen-dashboard">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">BOSRAND · {{ 'nav.kitchen' | t }}</p>
-      <h1>{{ 'kitchen.title' | t }}</h1>
-    </div>
-    <button type="button" class="ghost">↻ {{ 'common.refresh' | t }}</button>
-  </div>
+<section class="kitchen-board">
+  <aside class="ticket-sidebar" [attr.aria-label]="'kitchen.orders' | t">
+    <header class="ticket-sidebar__header">
+      <h1>{{ 'kitchen.orders' | t }}</h1>
+      <span class="ticket-count">{{ tickets().length }}</span>
+      <button type="button"
+              class="ticket-refresh"
+              (click)="refresh()"
+              [attr.aria-label]="'common.refresh' | t"
+              [title]="'common.refresh' | t">
+        ↻
+      </button>
+    </header>
 
-  <div class="kitchen-toolbar">
-    <p>{{ 'kitchen.hint' | t }}</p>
-    <button type="button" class="primary">{{ 'demo.simulateOrders' | t }}</button>
-  </div>
+    @if (loadError()) {
+    <p class="ticket-message ticket-message--error" role="alert">{{ 'kitchen.loadError' | t }}</p>
+    }
 
-  <div class="kitchen-stats">
-    <div>
-      <small>{{ 'kitchen.activeOrders' | t }}</small><b>0</b>
-    </div>
-    <div>
-      <small>{{ 'kitchen.readyOrders' | t }}</small><b>0</b>
-    </div>
-    <div>
-      <small>{{ 'kitchen.activeFryers' | t }}</small><b>0/{{ fryers.length }}</b>
-    </div>
-  </div>
+    @if (loading()) {
+    <p class="ticket-message">{{ 'kitchen.loading' | t }}</p>
+    } @else if (tickets().length === 0) {
+    <p class="ticket-message">{{ 'kitchen.empty' | t }}</p>
+    }
 
-  <section class="kitchen-panel">
-    <div class="panel-heading">
-      <div>
-        <p class="eyebrow">BATCHING</p>
-        <h2>{{ 'kitchen.batches' | t }}</h2>
-      </div>
-      <div class="panel-controls">
-        <span>0 {{ 'kitchen.groups' | t }}</span>
-        <button
-          type="button"
-          class="collapse-button"
-          aria-expanded="true"
-          [attr.aria-label]="'common.collapse' | t"
-        >
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+    <ul class="ticket-list">
+      @for (ticket of tickets(); track ticket.id) {
+      <li>
+        <button type="button"
+                class="ticket-list-item"
+                [class.is-open]="openSet().has(ticket.id)"
+                [class.is-preparing]="ticket.status === 'Preparing'"
+                [attr.aria-pressed]="openSet().has(ticket.id)"
+                (click)="toggle(ticket)">
+          <span class="ticket-list-item__meta">
+            <span class="ticket-list-item__number">#{{ ticket.orderNumber }}</span>
+            <span class="ticket-list-item__status">{{ statusKey(ticket) | t }}</span>
+            <span class="ticket-list-item__age">{{ waitingMinutes(ticket) }} min</span>
+          </span>
+          <span class="ticket-list-item__summary">{{ summary(ticket) }}</span>
         </button>
-      </div>
-    </div>
-    <div class="batch-grid">
-      <p>{{ 'kitchen.noBatches' | t }}</p>
-    </div>
-  </section>
-
-  <section class="kitchen-panel">
-    <div class="panel-heading">
-      <div>
-        <p class="eyebrow">TIMERS</p>
-        <h2>{{ 'kitchen.fryers' | t }}</h2>
-      </div>
-      <button
-        type="button"
-        class="collapse-button"
-        aria-expanded="true"
-        [attr.aria-label]="'common.collapse' | t"
-      >
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
-      </button>
-    </div>
-    <div class="fryer-grid">
-      @for (fryer of fryers; track fryer) {
-        <article class="fryer">
-          <h3>{{ 'kitchen.fryer' | t }} {{ fryer }}</h3>
-          <div class="timer">0:00</div>
-          <p>{{ 'kitchen.fryerFree' | t }}</p>
-          <select [attr.aria-label]="('kitchen.fryer' | t) + ' ' + fryer">
-            @for (product of fryerProducts; track product.id) {
-              <option [value]="product.id">{{ i18n.text(product.name) }}</option>
-            }
-          </select>
-          <button type="button" class="primary small">{{ 'kitchen.startFryer' | t }}</button>
-        </article>
+      </li>
       }
-    </div>
-  </section>
+    </ul>
+  </aside>
 
-  <div class="panel-heading orders-heading">
-    <div>
-      <p class="eyebrow">ORDER FLOW</p>
-      <h2>{{ 'kitchen.processOrders' | t }}</h2>
-    </div>
-    <div class="panel-controls">
-      <span>0 {{ ('nav.orders' | t).toLocaleLowerCase() }}</span>
-      <button
-        type="button"
-        class="collapse-button"
-        aria-expanded="true"
-        [attr.aria-label]="'common.collapse' | t"
-      >
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
-      </button>
-    </div>
-  </div>
-  <div class="order-list">
-    <div class="empty-state">
-      <p>{{ 'kitchen.noBatches' | t }}</p>
-      <a class="ghost" [href]="menuUrl">{{ 'home.browse' | t }}</a>
-    </div>
+  <div class="ticket-stage"
+       [style.grid-template-columns]="layout().columns"
+       [style.grid-template-rows]="layout().rows"
+       [style.--ticket-scale]="layout().scale">
+    @for (ticket of openTickets(); track ticket.id) {
+    <app-ticket-panel [id]="'ticket-panel-' + ticket.id"
+                      [ticket]="ticket"
+                      [busy]="busySet().has(ticket.id)"
+                      [waitingMinutes]="waitingMinutes(ticket)"
+                      (start)="start(ticket)"
+                      (finish)="finish(ticket)"
+                      (closePanel)="toggle(ticket)" />
+    } @empty {
+    <p class="ticket-stage__empty">{{ 'kitchen.selectHint' | t }}</p>
+    }
   </div>
 </section>
