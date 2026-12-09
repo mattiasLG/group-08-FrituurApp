@@ -77,7 +77,7 @@ public sealed class Item : AggregateRoot<ItemId>
     public void Update(
         LocalizedText? name = null,
         LocalizedText? description = null,
-        LocalizedText? Ingredients = null,
+        LocalizedText? ingredients = null,
         Price? price = null,
         StockQuantity? stockQuantity = null,
         MinimumStockQuantity? minimumStockQuantity = null,
@@ -87,7 +87,7 @@ public sealed class Item : AggregateRoot<ItemId>
     {
         Name = name ?? Name;
         Description = description ?? Description;
-        Ingredients = Ingredients ?? Ingredients;
+        Ingredients = ingredients ?? Ingredients;
         Price = price ?? Price;
         StockQuantity = stockQuantity ?? StockQuantity;
         MinimumStockQuantity = minimumStockQuantity ?? MinimumStockQuantity;
@@ -120,6 +120,6 @@ public sealed class Item : AggregateRoot<ItemId>
         Asserts.EnsureNotEmpty(Price);
         Asserts.EnsureNotEmpty(StockQuantity);
         Asserts.EnsureNotEmpty(MinimumStockQuantity);
-        
+
     }
 }
