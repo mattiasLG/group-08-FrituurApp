@@ -5,6 +5,7 @@
         <Project Path="backend/Shared/FrituurApp.Shared.csproj" />
         <Project Path="backend/Shared/Domain/FrituurApp.Shared.Domain.csproj" />
         <Project Path="backend/Shared/Application/FrituurApp.Shared.Application.csproj" />
+        <Project Path="backend/Shared/Infrastructure/FrituurApp.Shared.Infrastructure.csproj" />
         <Project Path="backend/FrituurApp.Backend.Tests/FrituurApp.Backend.Tests.csproj" />
     </Folder>
 
@@ -19,6 +20,7 @@
     <Folder Name="/Backend/Orders/">
         <Project Path="backend/Orders/Application/FrituurApp.Orders.Application.csproj" />
         <Project Path="backend/Orders/Domain/FrituurApp.Orders.Domain.csproj" />
+        <Project Path="backend/Orders/FrituurApp.Orders.Domain.Tests/FrituurApp.Orders.Domain.Tests.csproj" />
         <Project Path="backend/Orders/Infrastructure/FrituurApp.Orders.Infrastructure.csproj" />
         <Project Path="backend/Orders/Main/FrituurApp.Orders.Main.csproj" />
         <Project Path="backend/Orders/Shared/FrituurApp.Orders.Shared.csproj" />
@@ -27,6 +29,7 @@
     <Folder Name="/Backend/Payments/">
         <Project Path="backend/Payments/Application/FrituurApp.Payments.Application.csproj" />
         <Project Path="backend/Payments/Domain/FrituurApp.Payments.Domain.csproj" />
+        <Project Path="backend/Payments/FrituurApp.Payments.Domain.Tests/FrituurApp.Payments.Domain.Tests.csproj" />
         <Project Path="backend/Payments/Infrastructure/FrituurApp.Payments.Infrastructure.csproj" />
         <Project Path="backend/Payments/Main/FrituurApp.Payments.Main.csproj" />
         <Project Path="backend/Payments/Shared/FrituurApp.Payments.Shared.csproj" />

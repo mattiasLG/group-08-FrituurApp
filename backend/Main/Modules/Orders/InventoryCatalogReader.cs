@@ -1,36 +1,24 @@
-
+using FrituurApp.Inventory.Application.Contracts.Data;
 using FrituurApp.Inventory.Application.Contracts.Ports;
-using FrituurApp.Orders.Application.DTOs;
-using FrituurApp.Orders.Application.Ports;
+using FrituurApp.Orders.Application.Contracts.Data;
+using FrituurApp.Orders.Application.Contracts.Ports;
 
 namespace FrituurApp.Main.Modules.Orders;
 
+/// <summary>Anti-corruption layer: translates the Inventory read model into what Orders needs.</summary>
 public sealed class InventoryCatalogReader(
-    IGetAllItems getAllItems) : ICatalogReader
+    IAllItemsQuery allItemsQuery
+) : ICatalogReader
 {
-    public async Task<IReadOnlyList<CatalogItemDto>> GetAllAsync(
-        CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<CatalogItemData>> All(CancellationToken cancellationToken = default)
     {
-        var items = await getAllItems.Fetch();
+        IReadOnlyList<ItemData> items = await allItemsQuery.Fetch(cancellationToken);
 
-        return items.Select(MapToDto).ToList();
+        return items.Select(ToCatalogItem).ToList();
     }
 
-    public async Task<CatalogItemDto?> GetByIdAsync(
-        Guid itemId,
-        CancellationToken cancellationToken = default)
-    {
-        var items = await getAllItems.Fetch();
-
-        var item = items.FirstOrDefault(item => item.Id == itemId);
-
-        return item is null ? null : MapToDto(item);
-    }
-
-    private static CatalogItemDto MapToDto(
-        FrituurApp.Inventory.Application.Contracts.Data.ItemData item)
-    {
-        return new CatalogItemDto(
+    private static CatalogItemData ToCatalogItem(ItemData item) =>
+        new(
             item.Id,
             item.Name,
             item.Description,
@@ -39,5 +27,4 @@ public sealed class InventoryCatalogReader(
             item.Allergens,
             item.StockQuantity,
             item.IsAvailable);
-    }
 }

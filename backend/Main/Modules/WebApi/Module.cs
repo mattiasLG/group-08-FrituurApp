@@ -1,9 +1,9 @@
+using System.Text.Json.Serialization;
 using FrituurApp.Inventory.Main.Modules.WebApi;
 using FrituurApp.Orders.Main.Modules.WebApi;
-using FrituurApp.Orders.Infrastructure.WebApi.Controllers.Order;
-using FrituurApp.Payments.Infrastructure.WebApi.Controllers;
+using FrituurApp.Payments.Main.Modules.WebApi;
+using FrituurApp.Tickets.Main.Modules.WebApi;
 using FrituurApp.Shared.Infrastructure.WebApi;
-using FrituurApp.Tickets.Main;
 using Microsoft.OpenApi;
 
 namespace FrituurApp.Main.Modules.WebApi;
@@ -15,9 +15,10 @@ public static class WebApiModule
         IConfiguration configuration
     )
     {
-        services.AddControllers()
-            .AddApplicationPart(typeof(PlaceOrderController).Assembly)
-            .AddApplicationPart(typeof(PaymentController).Assembly);
+        // Enums travel as names ("Credit"); numbers are still accepted on input.
+        services.ConfigureHttpJsonOptions(options =>
+            options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
@@ -69,14 +70,15 @@ public static class WebApiModule
         if (!app.Environment.IsProduction())
         {
             app.UseSwaggerUI(options => options.SwaggerEndpoint(specificationFullPath, specificationName));
-        }
+    }
 
         app.UseHttpsRedirection();
         app.MapHealthChecks("/health");
-        app.AddInventoryRoutes();
-        app.MapOrdersModule();
-        app.MapTicketsModule();
+        app.MapInventoryWebApiModule();
+        app.MapOrdersWebApiModule();
+        app.MapPaymentsWebApiModule();
+        app.MapTicketsWebApiModule();
 
         return app;
-        }
+    }
 }
