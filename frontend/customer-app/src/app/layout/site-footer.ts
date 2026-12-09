@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { appUrl } from './app-links';
 import { BrandLogo } from './brand-logo';
+import { browseMenu } from './menu-navigation';
 
 @Component({
   selector: 'app-site-footer',
@@ -49,14 +51,10 @@ import { BrandLogo } from './brand-logo';
   styles: ':host { display: contents; }',
 })
 export class SiteFooter {
+  private readonly router = inject(Router);
   protected readonly appUrl = appUrl;
 
-  protected scrollToCatalog(event: MouseEvent): void {
-    const firstCategory = document.querySelector<HTMLButtonElement>('#catalog .choice');
-    if (!firstCategory) return;
-
-    event.preventDefault();
-    firstCategory.focus({ preventScroll: true });
-    firstCategory.click();
+  protected async scrollToCatalog(event: MouseEvent): Promise<void> {
+    return browseMenu(this.router, event);
   }
 }

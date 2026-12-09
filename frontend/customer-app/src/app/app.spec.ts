@@ -202,6 +202,28 @@ describe('App', () => {
     scrollTo.mockRestore();
   });
 
+  it('should navigate from the empty cart directly to the menu', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/cart');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    page.querySelector<HTMLAnchorElement>('.cart-page-empty a')!.click();
+    await fixture.whenStable();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    fixture.detectChanges();
+
+    const firstCategory = page.querySelector<HTMLElement>('#catalog .choice')!;
+    expect(TestBed.inject(Router).url).toBe('/');
+    expect(window.location.hash).toBe('');
+    expect(document.activeElement).toBe(firstCategory);
+    expect(firstCategory.getAttribute('aria-pressed')).toBe('true');
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    scrollTo.mockRestore();
+  });
+
   it('should scroll to categories without filtering the menu', async () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(App);

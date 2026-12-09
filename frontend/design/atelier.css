@@ -1437,9 +1437,9 @@ select {
 }
 .dialog-photo-wrapper {
   justify-self: center;
-  width: min(calc(64dvh - 62px), 416px);
+  width: min(calc(67.2dvh - 65px), 437px);
   max-width: 100%;
-  height: min(calc(80dvh - 77px), 520px);
+  height: min(calc(84dvh - 81px), 546px);
   margin: 0;
   aspect-ratio: 4/5;
   background: #111412;
@@ -1781,7 +1781,8 @@ select {
     padding: 24px 6vw 8px;
   }
   .dialog-photo-wrapper {
-    height: min(calc(80dvh - 77px), 520px);
+    width: min(calc(67.2dvh - 65px), 437px);
+    height: min(calc(84dvh - 81px), 546px);
   }
   .product-dialog-content h2 {
     font-size: clamp(1.6rem, 2.2vw, 2.2rem);
@@ -1826,6 +1827,7 @@ select {
     padding: 8px 7% 10px;
   }
   .dialog-photo-wrapper {
+    width: 100%;
     height: clamp(72px, 12svh, 96px);
   }
   .product-dialog-content h2 {

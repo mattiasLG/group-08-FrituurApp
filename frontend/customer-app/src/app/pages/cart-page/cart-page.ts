@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { LanguageService } from '../../i18n/language.service';
 import { CartService } from '../../cart/cart.service';
 import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
+import { appUrl } from '../../layout/app-links';
+import { browseMenu } from '../../layout/menu-navigation';
 
 @Component({
   selector: 'app-cart-page',
@@ -80,7 +82,9 @@ import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
             </svg>
             <h2>{{ 'cart.empty' | t }}</h2>
             <p>{{ 'cart.emptyHint' | t }}</p>
-            <a class="primary" routerLink="/">{{ 'home.browse' | t }}</a>
+            <a class="primary" [href]="appUrl('customer', '/')" (click)="browseMenu($event)">
+              {{ 'home.browse' | t }}
+            </a>
           </div>
         }
         <aside class="cart-summary" aria-labelledby="cart-summary-title">
@@ -108,9 +112,14 @@ import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
   `,
 })
 export class CartPage {
+  private readonly router = inject(Router);
   protected readonly cart = inject(CartService);
   protected readonly i18n = inject(LanguageService);
+  protected readonly appUrl = appUrl;
   protected readonly photoFor = burgerPhoto;
+  protected browseMenu(event: MouseEvent): Promise<void> {
+    return browseMenu(this.router, event);
+  }
   protected omitted(productId: string, removed: readonly string[]): string {
     return (BURGER_OPTIONS[productId] ?? [])
       .filter((option) => removed.includes(option.id))
