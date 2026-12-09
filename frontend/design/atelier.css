@@ -191,7 +191,12 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   gap: 18px;
 }
 .header .login {
-  min-height: 48px;
+  box-sizing: border-box;
+  flex: 0 0 8rem;
+  width: 8rem;
+  height: 48px;
+  text-align: center;
+  white-space: nowrap;
   padding: 12px 24px;
   border: 1px solid currentColor;
   border-radius: 100px;
@@ -418,7 +423,14 @@ html[data-nav-theme="light"] body:has(.hero) .header {
 }
 .hero-discover {
   position: absolute;
+  left: 50%;
   bottom: 4.4rem;
+  box-sizing: border-box;
+  width: 17rem;
+  max-width: calc(100% - 2 * var(--page-gutter));
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
   color: inherit;
   font-size: 0.875rem;
   text-decoration: none;
@@ -453,15 +465,37 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   border-bottom: 1px solid var(--line);
 }
 .choices {
-  gap: 6px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 6px 12px;
 }
 .choice {
+  box-sizing: border-box;
+  flex: 0 0 5rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
   border: 0;
   border-bottom: 1px solid transparent;
   border-radius: 0;
-  padding: 10px 0;
   font-size: 0.875rem;
   text-transform: uppercase;
+}
+.choice[data-category='burgers'] {
+  flex-basis: 5.5rem;
+}
+.choice[data-category='drinks'],
+.choice[data-category='alcohol'] {
+  flex-basis: 8rem;
 }
 .choice.selected {
   background: transparent;
@@ -1505,6 +1539,10 @@ select {
     align-items: stretch;
     flex-direction: column;
     gap: 16px;
+  }
+  .choices {
+    flex: none;
+    width: 100%;
   }
   .atelier-search {
     width: 100%;

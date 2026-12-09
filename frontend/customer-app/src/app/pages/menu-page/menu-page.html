@@ -43,6 +43,7 @@
         <button
           type="button"
           class="choice"
+          [attr.data-category]="category"
           [class.selected]="selectedCategory() === category"
           [attr.aria-pressed]="selectedCategory() === category"
           (click)="selectCategory(category)"
