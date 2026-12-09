@@ -1,4 +1,6 @@
-﻿<a class="skip-link" href="#main-content">{{ 'a11y.skipContent' | t }}</a>
+<a class="skip-link" href="#catalog" (click)="skipToContent($event)">
+  {{ 'a11y.skipContent' | t }}
+</a>
 <header class="header" [class.navigation-open]="menuOpen()">
   @if (currentApp === 'customer') {
     <a class="brand" routerLink="/" aria-label="Dorvé"><app-brand-logo /></a>

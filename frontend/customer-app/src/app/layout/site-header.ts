@@ -78,6 +78,20 @@ export class SiteHeader {
       this.host.nativeElement.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();
   }
 
+  protected skipToContent(event: MouseEvent): void {
+    event.preventDefault();
+    const target =
+      document.querySelector<HTMLElement>('#catalog .catalog-toolbar') ??
+      document.querySelector<HTMLElement>('#main-content');
+    if (!target) return;
+
+    target.focus({ preventScroll: true });
+    const scrollPadding =
+      Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - scrollPadding;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
   @HostListener('document:keydown', ['$event'])
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.menuOpen()) return;

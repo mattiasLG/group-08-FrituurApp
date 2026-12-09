@@ -121,6 +121,23 @@ describe('App', () => {
     expect(page.querySelector('.site-menu')?.hasAttribute('inert')).toBe(true);
   });
 
+  it('should skip to the menu without changing the URL', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    try {
+      const page = await render('/');
+      const url = window.location.href;
+      const toolbar = page.querySelector<HTMLElement>('.catalog-toolbar')!;
+
+      page.querySelector<HTMLAnchorElement>('.skip-link')!.click();
+
+      expect(window.location.href).toBe(url);
+      expect(document.activeElement).toBe(toolbar);
+      expect(scrollTo).toHaveBeenCalledWith({ top: expect.any(Number), behavior: 'smooth' });
+    } finally {
+      scrollTo.mockRestore();
+    }
+  });
+
   it('should keep alcoholic and non-alcoholic drinks in separate categories', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');
