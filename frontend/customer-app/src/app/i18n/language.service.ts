@@ -42,14 +42,14 @@ export class LanguageService {
     return value?.[this.currentLanguage()] || value?.[DEFAULT_LANGUAGE] || '';
   }
 
-  /** Formats a price in cents as euro, e.g. 320 -> "€ 3,20" (nl) / "€3.20" (en). */
+  /** Formats a price in cents as euro, e.g. 320 -> "€3,20" (nl) / "€3.20" (en). */
   money(cents: number): string {
     return new Intl.NumberFormat(NUMBER_LOCALES[this.currentLanguage()], {
       style: 'currency',
       currency: 'EUR',
     })
       .format(cents / 100)
-      .replace(/[\u00a0\u202f]/g, ' ');
+      .replace(/€\s+/, '€');
   }
 
   /** Stored choice, or the default when nothing (valid) was stored. */

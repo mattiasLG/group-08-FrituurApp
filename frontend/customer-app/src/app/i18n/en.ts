@@ -106,7 +106,7 @@ export const en: Record<TranslationKey, string> = {
   'category.fries': 'Fries',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',
-  'category.drinks': 'Non-alcoholic drinks',
+  'category.drinks': 'Non‑alcoholic drinks',
   'category.alcohol': 'Alcoholic drinks',
   'category.sauces': 'Sauces',
 
