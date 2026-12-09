@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../Application/FrituurApp.Payments.Application.csproj" />
+        <ProjectReference Include="../Infrastructure/FrituurApp.Payments.Infrastructure.csproj" />
+    </ItemGroup>
+
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
