@@ -6,6 +6,6 @@
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="../Domain/FrituurApp.Shared.Domain.csproj" />
-        <Compile Include="../Exceptions/**/*.cs" />
+        <ProjectReference Include="../FrituurApp.Shared.csproj" />
     </ItemGroup>
 </Project>

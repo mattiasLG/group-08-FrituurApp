@@ -1,14 +1,14 @@
+using System.Reflection;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 
 public static class EntityIdConverter
 {
-    public static void AddConventions(ModelConfigurationBuilder configurationBuilder)
+    public static void AddConventions(ModelConfigurationBuilder configurationBuilder, Assembly domainAssembly)
     {
-        var entityIdTypes = typeof(IEntityId).Assembly
+        var entityIdTypes = domainAssembly
             .GetTypes()
             .Where(type =>
                 type.IsValueType &&
@@ -21,17 +21,5 @@ public static class EntityIdConverter
             var converterType = typeof(EntityIdConverter<>).MakeGenericType(type);
             configurationBuilder.Properties(type).HaveConversion(converterType);
         }
-    }
-}
-
-public class EntityIdConverter<TId> : ValueConverter<TId, Guid>
-    where TId : struct, IEntityId
-{
-    public EntityIdConverter() 
-        : base(
-            id => id.Value,                    
-            value => EntityId.New<TId>(value)    
-        )
-    {
     }
 }

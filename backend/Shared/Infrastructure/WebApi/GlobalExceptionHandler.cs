@@ -1,11 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Exceptions;
+using FrituurApp.Shared.Logging;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
-using FrituurApp.Shared.Exceptions;
-using FrituurApp.Shared.Logging;
-using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Shared.Infrastructure.WebApi;
 
@@ -16,17 +16,17 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
         Exception exception,
         CancellationToken cancellationToken)
     {
-        var (statusCode, title) = exception switch
+        (int statusCode, string title) = exception switch
         {
             BadHttpRequestException or DomainException
                 => (StatusCodes.Status400BadRequest, "Bad Request"),
-            ValidationException or ArgumentException or ArgumentNullException 
+            ValidationException or ArgumentException
                 => (StatusCodes.Status422UnprocessableEntity, "Validation Error"),
-            NotFoundException 
+            NotFoundException
                 => (StatusCodes.Status404NotFound, "Not Found"),
             UnauthorizedAccessException
                 => (StatusCodes.Status401Unauthorized, "Unauthorized"),
-            InvalidOperationException 
+            ConflictException or InvalidOperationException
                 => (StatusCodes.Status409Conflict, "Conflict"),
             _ => (StatusCodes.Status500InternalServerError, "An error occurred")
         };
@@ -36,7 +36,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
         else
             logger.LogClientError(title, exception.Message);
 
-        var problemDetails = new ProblemDetails
+        ProblemDetails problemDetails = new()
         {
             Status = statusCode,
             Title = title,
@@ -46,6 +46,6 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
         httpContext.Response.StatusCode = statusCode;
         await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
-        return true; 
+        return true;
     }
 }

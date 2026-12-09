@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+    <!-- Cross-cutting helpers (exceptions, logging) used by every layer except Domain. -->
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -6,21 +7,12 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Remove="Domain/**/*.cs;Application/**/*.cs;Exceptions/**/*.cs" />
-        <ProjectReference Include="Domain/FrituurApp.Shared.Domain.csproj" />
-        <ProjectReference Include="Application/FrituurApp.Shared.Application.csproj" />
+        <!-- Domain, Application and Infrastructure live in sub folders with their own projects. -->
+        <Compile Remove="Domain/**;Application/**;Infrastructure/**" />
+        <None Remove="Domain/**;Application/**;Infrastructure/**" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
-        <PackageReference Include="Optional.net" Version="4.0.0" />
         <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.7" />
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.7" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.7" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.7">
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-            <PrivateAssets>all</PrivateAssets>
-        </PackageReference>
-        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
     </ItemGroup>
 </Project>

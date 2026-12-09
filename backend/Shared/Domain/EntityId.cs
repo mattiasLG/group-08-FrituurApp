@@ -1,11 +1,7 @@
-namespace FrituurApp.Shared.Domain;
 using System.Collections.Concurrent;
 using System.Linq.Expressions;
 
-public interface IEntityId
-{
-    Guid Value { get; }
-}
+namespace FrituurApp.Shared.Domain;
 
 public static class EntityId
 {
