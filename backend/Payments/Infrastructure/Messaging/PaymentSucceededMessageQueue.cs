@@ -1,25 +1,21 @@
 using System.Threading.Channels;
-using FrituurApp.Payments.Domain.Events;
+using FrituurApp.Payments.Domain.Payments.Events;
 
 namespace FrituurApp.Payments.Infrastructure.Messaging;
 
+/// <summary>In-memory queue between the payment policy and the kitchen worker.</summary>
 public sealed class PaymentSucceededMessageQueue
 {
-    private readonly Channel<PaymentSucceededEvent> _channel =
-        Channel.CreateBounded<PaymentSucceededEvent>(
-            new BoundedChannelOptions(100)
-            {
-                FullMode = BoundedChannelFullMode.Wait,
-                SingleReader = true,
-                SingleWriter = false
-            });
+    private readonly Channel<PaymentSucceeded> _channel = Channel.CreateBounded<PaymentSucceeded>(
+        new BoundedChannelOptions(100)
+        {
+            FullMode = BoundedChannelFullMode.Wait,
+            SingleReader = true,
+            SingleWriter = false
+        });
 
-    public ChannelReader<PaymentSucceededEvent> Reader => _channel.Reader;
+    public ChannelReader<PaymentSucceeded> Reader => _channel.Reader;
 
-    public ValueTask PublishAsync(
-        PaymentSucceededEvent payment,
-        CancellationToken cancellationToken)
-    {
-        return _channel.Writer.WriteAsync(payment, cancellationToken);
-    }
+    public ValueTask Publish(PaymentSucceeded payment, CancellationToken cancellationToken) =>
+        _channel.Writer.WriteAsync(payment, cancellationToken);
 }

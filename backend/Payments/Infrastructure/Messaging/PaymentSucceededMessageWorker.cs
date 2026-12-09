@@ -5,8 +5,8 @@ namespace FrituurApp.Payments.Infrastructure.Messaging;
 
 public sealed class PaymentSucceededMessageWorker(
     PaymentSucceededMessageQueue queue,
-    ILogger<PaymentSucceededMessageWorker> logger)
-    : BackgroundService
+    ILogger<PaymentSucceededMessageWorker> logger
+) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -14,7 +14,7 @@ public sealed class PaymentSucceededMessageWorker(
         {
             logger.LogInformation(
                 "Queued kitchen order notification for payment {PaymentId}, order {OrderId}.",
-                payment.PaymentId,
+                payment.PaymentId.Value,
                 payment.OrderId);
         }
     }

@@ -1,16 +1,13 @@
-using FrituurApp.Payments.Application.Ports;
-using FrituurApp.Payments.Domain.Events;
+using FrituurApp.Payments.Application.Contracts.Ports;
+using FrituurApp.Payments.Domain.Payments.Events;
 
 namespace FrituurApp.Payments.Infrastructure.Messaging;
 
-public sealed class QueuedKitchenOrderSender(PaymentSucceededMessageQueue queue)
-    : IKitchenOrderSender
+public sealed class QueuedKitchenOrderSender(PaymentSucceededMessageQueue queue) : IKitchenOrderSender
 {
-    public async Task SendOrderToKitchenAsync(
-        PaymentSucceededEvent payment,
-        CancellationToken cancellationToken = default)
+    public async Task SendOrderToKitchen(PaymentSucceeded payment, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(payment);
-        await queue.PublishAsync(payment, cancellationToken);
+        await queue.Publish(payment, cancellationToken);
     }
 }
