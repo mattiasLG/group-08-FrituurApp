@@ -13,7 +13,12 @@ import { BrandLogo } from './brand-logo';
           <p class="eyebrow">DORVÉ · FRITURE</p>
           <h2>{{ 'footer.tagline' | t }}</h2>
         </div>
-        <a class="footer-menu-link" [href]="appUrl('customer', '/')">{{ 'home.browse' | t }}</a>
+        <a
+          class="footer-menu-link"
+          [href]="appUrl('customer', '/')"
+          (click)="scrollToCatalog($event)"
+          >{{ 'home.browse' | t }}</a
+        >
       </div>
       <div class="footer-columns">
         <div class="footer-about">
@@ -45,4 +50,13 @@ import { BrandLogo } from './brand-logo';
 })
 export class SiteFooter {
   protected readonly appUrl = appUrl;
+
+  protected scrollToCatalog(event: MouseEvent): void {
+    const firstCategory = document.querySelector<HTMLButtonElement>('#catalog .choice');
+    if (!firstCategory) return;
+
+    event.preventDefault();
+    firstCategory.focus({ preventScroll: true });
+    firstCategory.click();
+  }
 }

@@ -57,13 +57,12 @@ export class MenuPage {
   protected readonly foodInformation = MANUFACTURER_INFORMATION;
   protected readonly demoIngredients = DEMO_INGREDIENTS;
   protected readonly categories = CATEGORIES;
-  protected readonly selectedCategory = signal<'all' | ProductCategory>('all');
+  protected readonly selectedCategory = signal<ProductCategory>('fries');
   protected readonly query = signal('');
   protected readonly selectedProduct = signal<Product | null>(null);
   protected readonly sections = computed(() => {
     const query = this.query().toLocaleLowerCase().trim();
     return this.categories
-      .filter((category): category is ProductCategory => category !== 'all')
       .map((category) => ({
         category,
         products: this.products.filter(
@@ -228,13 +227,9 @@ export class MenuPage {
     this.lenis.scrollTo('#catalog', { duration: 1.4 });
   }
 
-  protected selectCategory(category: 'all' | ProductCategory): void {
-    const targetCategory =
-      category === 'all' ? this.sections()[0]?.category : category;
-    if (!targetCategory) return;
-
+  protected selectCategory(category: ProductCategory): void {
     const target = this.host.nativeElement.querySelector<HTMLElement>(
-      `#heading-${targetCategory}`,
+      `#heading-${category}`,
     );
     const toolbar = this.host.nativeElement.querySelector<HTMLElement>('.catalog-toolbar');
     if (!target || !toolbar) return;

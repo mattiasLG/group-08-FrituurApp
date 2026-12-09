@@ -45,9 +45,9 @@ describe('App', () => {
 
   it('should show menu sections in the same order as the category choices', async () => {
     const page = await render('/');
-    const choices = Array.from(page.querySelectorAll('.choice'))
-      .slice(1)
-      .map((choice) => choice.textContent?.trim());
+    const choices = Array.from(page.querySelectorAll('.choice')).map((choice) =>
+      choice.textContent?.trim(),
+    );
     const headings = Array.from(page.querySelectorAll('.food-section h2')).map((heading) =>
       heading.textContent?.trim(),
     );
@@ -90,7 +90,7 @@ describe('App', () => {
     expect(page.querySelector('.product-card h3')?.textContent).toContain('Belgian fries');
   });
 
-  it('should combine category selection with search and reset an empty result', async () => {
+  it('should search across categories and reset an empty result', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
@@ -101,12 +101,13 @@ describe('App', () => {
     )!;
     sauceFilter.click();
     fixture.detectChanges();
-    expect(page.querySelectorAll('.product-card').length).toBe(6);
+    expect(page.querySelectorAll('.product-card').length).toBe(PRODUCTS.length);
     const search = page.querySelector<HTMLInputElement>('input[type="search"]')!;
     search.value = 'mayonaise';
     search.dispatchEvent(new Event('input'));
     fixture.detectChanges();
-    expect(page.querySelectorAll('.product-card').length).toBe(1);
+    expect(page.querySelectorAll('.product-card').length).toBe(3);
+    expect(page.querySelector('.product-card h3')?.textContent).toContain('Julientje');
     search.value = 'onbestaand';
     search.dispatchEvent(new Event('input'));
     fixture.detectChanges();
@@ -144,7 +145,25 @@ describe('App', () => {
     expect(document.activeElement).toBe(firstCategory);
   });
 
-  it('should keep alcoholic and non-alcoholic drinks in separate categories', async () => {
+  it('should browse to the first menu category from the footer without changing the URL', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const page = await render('/');
+    const url = window.location.href;
+    const firstCategory = page.querySelector<HTMLElement>('#catalog .choice')!;
+
+    page.querySelector<HTMLElement>('#catalog .choice[data-category="snacks"]')!.click();
+    scrollTo.mockClear();
+    page.querySelector<HTMLAnchorElement>('.footer-menu-link')!.click();
+
+    expect(window.location.href).toBe(url);
+    expect(document.activeElement).toBe(firstCategory);
+    expect(firstCategory.getAttribute('aria-pressed')).toBe('true');
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    scrollTo.mockRestore();
+  });
+
+  it('should scroll to categories without filtering the menu', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
@@ -157,13 +176,19 @@ describe('App', () => {
       fixture.detectChanges();
     };
     select('Alcoholische dranken');
-    expect(page.querySelectorAll('.product-card').length).toBe(9);
-    expect(page.querySelector('.product-grid')?.textContent).toContain('Stella Artois');
-    expect(page.querySelector('.product-grid')?.textContent).not.toContain('Cola');
+    expect(page.querySelectorAll('.product-card').length).toBe(PRODUCTS.length);
+    expect(
+      page.querySelector('.choice[data-category="alcohol"]')?.getAttribute('aria-pressed'),
+    ).toBe('true');
+    expect(page.querySelector('.menu-sections')?.textContent).toContain('Stella Artois');
     select('Alcoholvrije dranken');
-    expect(page.querySelectorAll('.product-card').length).toBe(11);
-    expect(page.querySelector('.product-grid')?.textContent).toContain('Coca-Cola Zero');
-    expect(page.querySelector('.product-grid')?.textContent).not.toContain('Stella Artois');
+    expect(page.querySelectorAll('.product-card').length).toBe(PRODUCTS.length);
+    expect(
+      page.querySelector('.choice[data-category="drinks"]')?.getAttribute('aria-pressed'),
+    ).toBe('true');
+    expect(page.querySelector('.menu-sections')?.textContent).toContain('Coca-Cola Zero');
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+    scrollTo.mockRestore();
   });
 
   it('opens the separate cart from the header and keeps basket and calculator off the menu', async () => {

@@ -13,7 +13,9 @@ import { BrandLogo } from './brand-logo';
           <p class="eyebrow">DORVÉ · FRITURE</p>
           <h2>{{ 'footer.tagline' | t }}</h2>
         </div>
-        <a class="footer-menu-link" [href]="appUrl('customer', '/')">{{ 'home.browse' | t }}</a>
+        <a class="footer-menu-link" [href]="appUrl('customer', '/')"
+          >{{ 'home.browse' | t }}</a
+        >
       </div>
       <div class="footer-columns">
         <div class="footer-about">

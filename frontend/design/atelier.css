@@ -509,18 +509,20 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   align-items: center;
   position: relative;
   min-width: 200px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--line);
 }
 .atelier-search .search {
   padding: 12px 35px 12px 0;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--line);
   border-radius: 0;
   font-size: 0.875rem;
 }
 .atelier-search svg {
   position: absolute;
-  right: 0;
+  right: 12px;
   width: 20px;
   fill: none;
   stroke: currentColor;
@@ -530,6 +532,12 @@ html[data-nav-theme="light"] body:has(.hero) .header {
 .food-section {
   padding: 64px var(--page-gutter) 80px;
   border-bottom: 1px solid var(--line);
+}
+.food-section:not(:last-child) {
+  padding-bottom: 10px;
+}
+.food-section + .food-section {
+  padding-top: 54.4px;
 }
 .food-section-heading {
   text-align: center;
@@ -1635,6 +1643,12 @@ select {
   .food-section {
     padding-top: 54px;
     padding-bottom: 60px;
+  }
+  .food-section:not(:last-child) {
+    padding-bottom: 30px;
+  }
+  .food-section + .food-section {
+    padding-top: 45.9px;
   }
   .food-section-heading {
     max-width: 100%;
