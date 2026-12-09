@@ -43,7 +43,7 @@ public class OrderTests
     {
         var order = CreateTestOrder();
 
-        Assert.NotEqual(Guid.Empty, order.Id);
+        Assert.NotEqual(Guid.Empty, order.Id.Value);
         Assert.Equal(OrderStatus.Pending, order.Status);
     }
 

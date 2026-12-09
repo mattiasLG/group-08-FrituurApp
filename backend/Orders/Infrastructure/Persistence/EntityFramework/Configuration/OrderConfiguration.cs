@@ -18,6 +18,9 @@ public sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.ToTable("Orders");
 
         builder.HasKey(order => order.Id);
+        builder.Property(order => order.Id)
+            .HasConversion(id => id.Value, value => new OrderId(value))
+            .ValueGeneratedNever();
 
         builder.Property(order => order.Status)
             .HasConversion<string>()

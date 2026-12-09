@@ -1,15 +1,22 @@
 using Aornis;
-
 namespace FrituurApp.Shared.Domain;
 
-public interface IRepository {}
+public interface IRepository
+{
+    Task Save(IAggregateRoot aggregate, CancellationToken cancellationToken = default);
+}
 
-public interface IRepository<TAggregateRoot, TId> : IRepository
-    where TAggregateRoot : AggregateRoot<TId>
+public interface IRepository<TAggregate, TId> : IRepository
+    where TAggregate : AggregateRoot<TId>
     where TId : struct, IEntityId
 {
-    Task<bool> Exists(TId id);
-    Task<Optional<TAggregateRoot>> ById(TId id);
-    Task Save(TAggregateRoot aggregateRoot);
-    Task Remove(TAggregateRoot aggregateRoot);
+    Task<bool> Exists(TId id, CancellationToken cancellationToken = default);
+    Task<Optional<TAggregate>> ById(TId id, CancellationToken cancellationToken = default);
+    Task Save(TAggregate aggregate, CancellationToken cancellationToken = default);
+    Task Remove(TAggregate aggregate, CancellationToken cancellationToken = default);
+
+    Task IRepository.Save(IAggregateRoot aggregate, CancellationToken cancellationToken) =>
+        aggregate is TAggregate typed
+            ? Save(typed, cancellationToken)
+            : throw new ArgumentException($"Expected {typeof(TAggregate).Name}.", nameof(aggregate));
 }

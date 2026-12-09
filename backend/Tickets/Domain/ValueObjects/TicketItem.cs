@@ -11,16 +11,18 @@ public sealed class TicketItem
     public string NameEn { get; private set; }
     public int Quantity { get; private set; }
     public string? Portion { get; private set; }
-    public string[] Extras { get; private set; }
-    public string[] Without { get; private set; }
+    private string[] _extras = [];
+    public IReadOnlyList<string> Extras => Array.AsReadOnly(_extras);
+    private string[] _without = [];
+    public IReadOnlyList<string> Without => Array.AsReadOnly(_without);
     public string? Note { get; private set; }
 
     private TicketItem()
     {
         NameNl = null!;
         NameEn = null!;
-        Extras = [];
-        Without = [];
+        _extras = [];
+        _without = [];
     }
 
     private TicketItem(
@@ -41,8 +43,8 @@ public sealed class TicketItem
         NameEn = nameEn;
         Quantity = quantity;
         Portion = portion;
-        Extras = extras;
-        Without = without;
+        _extras = extras.ToArray();
+        _without = without.ToArray();
         Note = note;
     }
 
@@ -56,7 +58,7 @@ public sealed class TicketItem
         IEnumerable<string>? extras = null,
         IEnumerable<string>? without = null,
         string? note = null
-    ) 
+    )
     {
         if (lineNumber <= 0)
         {

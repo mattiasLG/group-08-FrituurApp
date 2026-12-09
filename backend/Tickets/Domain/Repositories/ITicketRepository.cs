@@ -1,19 +1,8 @@
+using FrituurApp.Shared.Domain;
 using FrituurApp.Tickets.Domain.Entities;
-using FrituurApp.Tickets.Domain.Enums;
-
 namespace FrituurApp.Tickets.Domain.Repositories;
 
-public interface ITicketRepository
+public interface ITicketRepository : IRepository<Ticket, TicketId>
 {
-    Task<Ticket?> GetByIdAsync(Guid ticketId, CancellationToken cancellationToken = default);
-
-    Task<Ticket?> GetByOrderIdAsync(Guid orderId, CancellationToken cancellationToken = default);
-
-    Task<IReadOnlyList<Ticket>> GetByStatusesAsync(
-        IReadOnlyCollection<TicketStatus> statuses,
-        CancellationToken cancellationToken = default
-    );
-
-    Task AddAsync(Ticket ticket, CancellationToken cancellationToken = default);
-
+    Task<Ticket?> ByOrderId(Guid orderId, CancellationToken cancellationToken = default);
 }

@@ -1,3 +1,4 @@
+using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 
@@ -10,6 +11,6 @@ public static class DomainEventModule
         IConfiguration _configuration
     )
     {
-        return services;
+        return services.AddDomainEventServices();
     }
 }

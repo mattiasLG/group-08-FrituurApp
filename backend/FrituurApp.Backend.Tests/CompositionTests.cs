@@ -1,3 +1,5 @@
+using FrituurApp.Orders.Application.DTOs;
+using FrituurApp.Tickets.Application.DTOs;
 using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Application.Items;
 using FrituurApp.Inventory.Main.Modules.Application;
@@ -41,8 +43,8 @@ public sealed class CompositionTests
         using var second = provider.CreateScope();
 
         Assert.NotNull(first.ServiceProvider.GetRequiredService<IUseCase<AddItemInput, Guid>>());
-        Assert.NotNull(first.ServiceProvider.GetRequiredService<GetAllOrdersUseCase>());
-        Assert.NotNull(first.ServiceProvider.GetRequiredService<OpenTicketUseCase>());
+        Assert.NotNull(first.ServiceProvider.GetRequiredService<IUseCase<GetAllOrdersQuery, IReadOnlyList<OrderDetailsDto>>>());
+        Assert.NotNull(first.ServiceProvider.GetRequiredService<IUseCase<OpenTicketCommand, TicketDto>>());
         AssertScoped<IInventoryUnitOfWork>();
         AssertScoped<IOrdersUnitOfWork>();
         AssertScoped<ITicketsUnitOfWork>();

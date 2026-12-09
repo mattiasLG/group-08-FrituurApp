@@ -1,3 +1,6 @@
+using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Tickets.Domain.Entities;
+using FrituurApp.Tickets.Domain.Repositories;
 using FrituurApp.Tickets.Application.Common;
 using FrituurApp.Tickets.Application.DTOs;
 using FrituurApp.Tickets.Application.Exceptions;
@@ -9,11 +12,10 @@ namespace FrituurApp.Tickets.Application.UseCases.OpenTicket;
 
 public sealed class OpenTicketUseCase(
     ITicketsUnitOfWork unitOfWork,
-    ITicketStatusPublisher ticketStatusPublisher,
     TimeProvider timeProvider
-)
+) : IUseCase<OpenTicketCommand, TicketDto>
 {
-    public async Task<TicketDto> HandleAsync(
+    public async Task<TicketDto> Execute(
         OpenTicketCommand command,
         CancellationToken cancellationToken = default
     )
@@ -21,8 +23,8 @@ public sealed class OpenTicketUseCase(
         ArgumentNullException.ThrowIfNull(command);
 
         var ticket =
-            await unitOfWork.GetTicketAsync(command.TicketId, cancellationToken)
-            ?? throw new TicketNotFoundException(command.TicketId);
+            (await unitOfWork.Repo<ITicketRepository>().ById(new TicketId(command.TicketId), cancellationToken))
+                .OrElseThrow(() => new TicketNotFoundException(command.TicketId));
 
         if (ticket.Status == TicketStatus.Preparing)
             return ticket.ToDto();
@@ -43,8 +45,8 @@ public sealed class OpenTicketUseCase(
             throw new TicketConflictException(ex.Message);
         }
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-        await ticketStatusPublisher.PublishStatusChangesAsync(ticket, cancellationToken);
+        await unitOfWork.Save<ITicketRepository>(ticket, cancellationToken);
+        await unitOfWork.Do(cancellationToken);
 
         return ticket.ToDto();
     }

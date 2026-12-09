@@ -25,13 +25,14 @@ public sealed class UpdateItem(
     ILogger<UpdateItem> logger
 ) : IUseCase<UpdateItemInput, Guid>
 {
-    public async Task<Guid> Execute(UpdateItemInput input)
+    public async Task<Guid> Execute(UpdateItemInput input, CancellationToken cancellationToken = default)
     {
         logger.LogInformation("Updating Item from Inventory");
 
         ItemId itemId = new(input.Id);
 
-        Item item = await uow.GetItemAsync(itemId);
+        Item item = (await uow.Repo<IItemRepository>().ById(itemId, cancellationToken))
+            .OrElseThrow(() => new FrituurApp.Shared.Exceptions.NotFoundException($"Item '{itemId.Value}' was not found."));
 
         // Update localized text.
         LocalizedText? name = input.Name is not null
@@ -79,8 +80,8 @@ public sealed class UpdateItem(
             input.IsAvailable
         );
 
-        await uow.SaveItemAsync(item);
-        await uow.SaveChangesAsync();
+        await uow.Save<IItemRepository>(item, cancellationToken);
+        await uow.Do(cancellationToken);
 
         logger.LogInformation(
             "Successfully updated Item {ItemId}",

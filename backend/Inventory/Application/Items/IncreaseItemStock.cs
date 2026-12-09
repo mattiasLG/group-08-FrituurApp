@@ -15,18 +15,19 @@ public sealed class IncreaseItemStock(
     ILogger<IncreaseItemStock> logger
 ) : IUseCase<IncreaseItemStockInput>
 {
-    async public Task Execute(IncreaseItemStockInput input)
+    async public Task Execute(IncreaseItemStockInput input, CancellationToken cancellationToken = default)
     {
         logger.LogInformation("Updating Item from Inventory");
 
         ItemId itemId = new(input.Id);
 
-        Item item = await uow.GetItemAsync(itemId);
+        Item item = (await uow.Repo<IItemRepository>().ById(itemId, cancellationToken))
+            .OrElseThrow(() => new FrituurApp.Shared.Exceptions.NotFoundException($"Item '{itemId.Value}' was not found."));
 
         item.IncreaseStock(input.Amount);
 
-        await uow.SaveItemAsync(item);
-        await uow.SaveChangesAsync();
+        await uow.Save<IItemRepository>(item, cancellationToken);
+        await uow.Do(cancellationToken);
 
         logger.LogInformation($"Successfully increased Item [{item.Id.Value}] stock [{item.StockQuantity.Amount}]");
     }

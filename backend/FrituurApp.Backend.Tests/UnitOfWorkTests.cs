@@ -1,3 +1,5 @@
+using FrituurApp.Orders.Domain.Repositories;
+using FrituurApp.Tickets.Domain.Repositories;
 using FrituurApp.Orders.Domain.Entities;
 using FrituurApp.Orders.Domain.ValueObjects;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework;
@@ -31,17 +33,18 @@ public sealed class UnitOfWorkTests
         var uow = new EntityFrameworkUoW(context, new ItemRepository(context));
         var text = InventoryText.Create(new Dictionary<InventoryLanguage, string>
         {
-            [InventoryLanguage.Nl] = "Frieten", [InventoryLanguage.En] = "Fries"
+            [InventoryLanguage.Nl] = "Frieten",
+            [InventoryLanguage.En] = "Fries"
         });
         Item CreateItem() => Item.Create(text, text, text, Price.Create(3m),
             StockQuantity.Create(10), MinimumStockQuantity.Create(2),
             [FrituurApp.Inventory.Domain.Enums.Allergen.Gluten()], true);
 
-        await uow.SaveItemAsync(CreateItem());
-        await uow.SaveItemAsync(CreateItem());
+        await uow.Save<IItemRepository>(CreateItem());
+        await uow.Save<IItemRepository>(CreateItem());
         Assert.Equal(0, spy.Commits);
 
-        await uow.SaveChangesAsync();
+        await uow.Do();
         Assert.Equal(1, spy.Commits);
         Assert.Equal(2, spy.ItemCount);
     }
@@ -55,11 +58,11 @@ public sealed class UnitOfWorkTests
         await using var context = new OrdersDbContext(options);
         var uow = new OrdersUnitOfWork(context, new EfCoreOrderRepository(context));
 
-        await uow.AddOrderAsync(CreateOrder());
-        await uow.AddOrderAsync(CreateOrder());
+        await uow.Save<IOrderRepository>(CreateOrder());
+        await uow.Save<IOrderRepository>(CreateOrder());
         Assert.Equal(0, spy.Commits);
 
-        await uow.SaveChangesAsync();
+        await uow.Do();
         Assert.Equal(1, spy.Commits);
         Assert.Equal(2, spy.OrderCount);
     }
@@ -73,11 +76,11 @@ public sealed class UnitOfWorkTests
         await using var context = new TicketsDbContext(options);
         var uow = new TicketsUnitOfWork(context, new TicketRepository(context));
 
-        await uow.AddTicketAsync(DomainEventTests.CreateTicket(DateTime.UtcNow));
-        await uow.AddTicketAsync(DomainEventTests.CreateTicket(DateTime.UtcNow));
+        await uow.Save<ITicketRepository>(DomainEventTests.CreateTicket(DateTime.UtcNow));
+        await uow.Save<ITicketRepository>(DomainEventTests.CreateTicket(DateTime.UtcNow));
         Assert.Equal(0, spy.Commits);
 
-        await uow.SaveChangesAsync();
+        await uow.Do();
         Assert.Equal(1, spy.Commits);
         Assert.Equal(2, spy.TicketCount);
     }
@@ -87,6 +90,14 @@ public sealed class UnitOfWorkTests
     {
         var options = new DbContextOptionsBuilder<TicketsDbContext>().UseNpgsql(ConnectionString).Options;
         using var context = new TicketsDbContext(options);
+        Assert.False(context.Database.HasPendingModelChanges());
+    }
+
+    [Fact]
+    public void TypedOrderIdentityDoesNotRequireAnOrdersSchemaMigration()
+    {
+        var options = new DbContextOptionsBuilder<OrdersDbContext>().UseNpgsql(ConnectionString).Options;
+        using var context = new OrdersDbContext(options);
         Assert.False(context.Database.HasPendingModelChanges());
     }
 

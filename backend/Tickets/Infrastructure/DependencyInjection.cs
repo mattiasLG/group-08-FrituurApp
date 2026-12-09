@@ -1,3 +1,4 @@
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 using FrituurApp.Tickets.Application.Ports;
 using FrituurApp.Tickets.Domain.Repositories;
 using FrituurApp.Tickets.Infrastructure.Messaging;
@@ -18,14 +19,17 @@ public static class DependencyInjection
     {
         var connectionString = BuildConnectionString(configuration);
 
-        services.AddDbContext<TicketsDbContext>(options =>
+        services.AddDbContext<TicketsDbContext>((sp, options) =>
             options.UseNpgsql(
                 connectionString,
                 npgsql =>
                     npgsql.MigrationsHistoryTable("__EFMigrationsHistory", TicketsDbContext.Schema)
-            )
+            ).AddInterceptors(sp.GetRequiredService<PublishDomainEventsInterceptor>())
         );
 
+        services.AddScoped<TicketQueries>();
+        services.AddScoped<IActiveTicketsQuery>(sp => sp.GetRequiredService<TicketQueries>());
+        services.AddScoped<ITicketDetailsQuery>(sp => sp.GetRequiredService<TicketQueries>());
         services.AddScoped<ITicketRepository, TicketRepository>();
         services.AddScoped<ITicketsUnitOfWork, TicketsUnitOfWork>();
         services.AddScoped<ITicketStatusPublisher, LoggingTicketStatusPublisher>();

@@ -1,11 +1,10 @@
 namespace FrituurApp.Shared.Application.Contracts.Ports;
 
-public interface IUseCase<in Input, Output>
+public interface IUseCase<in TInput, TOutput>
 {
-    Task<Output> Execute(Input input);
+    Task<TOutput> Execute(TInput input, CancellationToken cancellationToken = default);
 }
-
-public interface IUseCase<in Input>
+public interface IUseCase<in TInput>
 {
-    Task Execute(Input input);
+    Task Execute(TInput input, CancellationToken cancellationToken = default);
 }

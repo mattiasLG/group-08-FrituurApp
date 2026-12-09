@@ -15,18 +15,19 @@ public sealed class DecreaseItemStock(
     ILogger<DecreaseItemStock> logger
 ) : IUseCase<DecreaseItemStockInput>
 {
-    async public Task Execute(DecreaseItemStockInput input)
+    async public Task Execute(DecreaseItemStockInput input, CancellationToken cancellationToken = default)
     {
         logger.LogInformation("Updating Item from Inventory");
 
         ItemId itemId = new(input.Id);
 
-        Item item = await uow.GetItemAsync(itemId);
+        Item item = (await uow.Repo<IItemRepository>().ById(itemId, cancellationToken))
+            .OrElseThrow(() => new FrituurApp.Shared.Exceptions.NotFoundException($"Item '{itemId.Value}' was not found."));
 
         item.DecreaseStock(input.Amount);
 
-        await uow.SaveItemAsync(item);
-        await uow.SaveChangesAsync();
+        await uow.Save<IItemRepository>(item, cancellationToken);
+        await uow.Do(cancellationToken);
 
         logger.LogInformation($"Successfully decreased Item [{item.Id.Value}] stock [{item.StockQuantity.Amount}]");
     }

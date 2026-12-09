@@ -1,3 +1,5 @@
+using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Orders.Application.DTOs;
 using FrituurApp.Orders.Application.UseCases.GetOrderDetails;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
@@ -7,7 +9,7 @@ namespace FrituurApp.Orders.Infrastructure.WebApi.Controllers.Order;
 [ApiController]
 [Tags("Orders")]
 [Route("api/orders")]
-public sealed class GetOrderDetailsController(GetOrderDetailsUseCase useCase) : ControllerBase
+public sealed class GetOrderDetailsController(IUseCase<GetOrderDetailsQuery, OrderDetailsDto> useCase) : ControllerBase
 {
     [HttpGet("{orderId:guid}", Name = nameof(GetOrderDetails))]
     public async Task<IActionResult> GetOrderDetails(
@@ -16,12 +18,12 @@ public sealed class GetOrderDetailsController(GetOrderDetailsUseCase useCase) : 
     {
         try
         {
-            var result = await useCase.HandleAsync(
+            var result = await useCase.Execute(
                 new GetOrderDetailsQuery(orderId),
                 cancellationToken);
             return Ok(result);
         }
-        catch (InvalidOperationException exception)
+        catch (FrituurApp.Shared.Exceptions.NotFoundException exception)
         {
             return NotFound(new { message = exception.Message });
         }

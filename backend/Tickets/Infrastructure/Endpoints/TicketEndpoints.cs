@@ -1,3 +1,4 @@
+using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Tickets.Application.DTOs;
 using FrituurApp.Tickets.Application.Exceptions;
 using FrituurApp.Tickets.Application.UseCases.CloseTicket;
@@ -21,44 +22,44 @@ public static class TicketEndpoints
         var group = endpoints.MapGroup("/api/kitchen/tickets").WithTags("Kitchen");
 
         group.MapGet("/", async (
-            GetActiveTicketsUseCase useCase,
+            IUseCase<GetActiveTicketsQuery, IReadOnlyList<TicketDto>> useCase,
             CancellationToken cancellationToken) =>
         {
-            var tickets = await useCase.HandleAsync(new GetActiveTicketsQuery(), cancellationToken);
+            var tickets = await useCase.Execute(new GetActiveTicketsQuery(), cancellationToken);
             return Results.Ok(tickets);
         });
 
         group.MapGet("/{id:guid}", (
             Guid id,
-            GetTicketByIdUseCase useCase,
-            CancellationToken cancellationToken) => 
-            HandleAsync(() => useCase.HandleAsync(new GetTicketByIdQuery(id), cancellationToken))
+            IUseCase<GetTicketByIdQuery, TicketDto> useCase,
+            CancellationToken cancellationToken) =>
+            HandleAsync(() => useCase.Execute(new GetTicketByIdQuery(id), cancellationToken))
         );
 
 
         group.MapPost("/{id:guid}/open", (
             Guid id,
             ChangeTicketStatusRequest request,
-            OpenTicketUseCase useCase,
-            CancellationToken cancellationToken) => 
-            HandleAsync(() => useCase.HandleAsync(new OpenTicketCommand(id, request.ExpectedVersion), cancellationToken))
+            IUseCase<OpenTicketCommand, TicketDto> useCase,
+            CancellationToken cancellationToken) =>
+            HandleAsync(() => useCase.Execute(new OpenTicketCommand(id, request.ExpectedVersion), cancellationToken))
         );
 
         group.MapPost("/{id:guid}/close", (
             Guid id,
             ChangeTicketStatusRequest request,
-            CloseTicketUseCase useCase,
+            IUseCase<CloseTicketCommand, TicketDto> useCase,
             CancellationToken cancellationToken) =>
-            HandleAsync(() => useCase.HandleAsync(new CloseTicketCommand(id, request.ExpectedVersion), cancellationToken))
+            HandleAsync(() => useCase.Execute(new CloseTicketCommand(id, request.ExpectedVersion), cancellationToken))
         );
 
         var environment = endpoints.ServiceProvider.GetRequiredService<IHostEnvironment>();
         if (environment.IsDevelopment())
         {
             group.MapPost("/dev/simulate", (
-                CreateTicketFromPaymentUseCase useCase,
+                IUseCase<CreateTicketFromPaymentCommand, TicketDto> useCase,
                 CancellationToken cancellationToken) =>
-                HandleAsync(() => useCase.HandleAsync(CreateDemoCommand(), cancellationToken))
+                HandleAsync(() => useCase.Execute(CreateDemoCommand(), cancellationToken))
             );
         }
 

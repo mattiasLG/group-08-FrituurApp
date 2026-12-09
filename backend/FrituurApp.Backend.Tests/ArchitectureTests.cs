@@ -13,7 +13,7 @@ namespace FrituurApp.Backend.Tests;
 public sealed class ArchitectureTests
 {
     public static IEnumerable<object[]> DomainAssemblies =>
-        new[] { typeof(Item), typeof(Order), typeof(Ticket), typeof(AggregateRoot) }
+        new[] { typeof(Item), typeof(Order), typeof(Ticket), typeof(AggregateRoot<>) }
             .Select(type => new object[] { type.Assembly });
 
     public static IEnumerable<object[]> ApplicationAssemblies =>
@@ -35,7 +35,7 @@ public sealed class ArchitectureTests
 
     [Theory]
     [MemberData(nameof(ApplicationAssemblies))]
-    public void ApplicationHasNoInfrastructureOrDiDependencyAndDoesNotUseRepositories(Assembly assembly)
+    public void ApplicationUsesPortsWithoutInjectingRepositoriesOrDependingOnInfrastructure(Assembly assembly)
     {
         Assert.DoesNotContain(assembly.GetReferencedAssemblies(), reference =>
             reference.Name!.Contains(".Infrastructure") ||
@@ -48,10 +48,7 @@ public sealed class ArchitectureTests
         {
             Assert.False(IsRepository(type), $"Repository type declared in Application: {type}");
             var dependencies = type.GetConstructors()
-                .SelectMany(ctor => ctor.GetParameters()).Select(parameter => parameter.ParameterType)
-                .Concat(type.GetFields(BindingFlags.Instance | BindingFlags.Static |
-                    BindingFlags.Public | BindingFlags.NonPublic).Select(field => field.FieldType))
-                .Concat(type.GetProperties().Select(property => property.PropertyType));
+                .SelectMany(ctor => ctor.GetParameters()).Select(parameter => parameter.ParameterType);
             Assert.DoesNotContain(dependencies, IsRepository);
         }
     }

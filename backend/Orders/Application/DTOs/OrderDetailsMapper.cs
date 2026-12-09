@@ -21,7 +21,7 @@ public static class OrderDetailsMapper
             .ToList();
 
         return new OrderDetailsDto(
-            order.Id,
+            order.Id.Value,
             items,
             order.TotalCost.Amount,
             order.Customer.Name,

@@ -12,7 +12,9 @@ public sealed class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         builder.ToTable("tickets");
 
         builder.HasKey(ticket => ticket.Id);
-        builder.Property(ticket => ticket.Id).ValueGeneratedNever();
+        builder.Property(ticket => ticket.Id)
+            .HasConversion(id => id.Value, value => new TicketId(value))
+            .ValueGeneratedNever();
 
         builder.HasIndex(ticket => ticket.OrderId).IsUnique();
         builder.HasIndex(ticket => ticket.Status);
@@ -36,6 +38,10 @@ public sealed class TicketConfiguration : IEntityTypeConfiguration<Ticket>
             item.Property(i => i.NameEn).HasMaxLength(200).IsRequired();
             item.Property(i => i.Portion).HasMaxLength(20);
             item.Property(i => i.Note).HasMaxLength(500);
+            item.Ignore(i => i.Extras);
+            item.Ignore(i => i.Without);
+            item.Property<string[]>("_extras").HasColumnName("Extras");
+            item.Property<string[]>("_without").HasColumnName("Without");
         });
 
         builder.Navigation(ticket => ticket.Items)

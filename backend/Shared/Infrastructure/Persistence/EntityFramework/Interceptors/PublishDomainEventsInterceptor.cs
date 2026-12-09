@@ -1,62 +1,33 @@
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using Microsoft.Extensions.Logging;
 using FrituurApp.Shared.Domain;
 using FrituurApp.Shared.Domain.DomainEvents;
-using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
-using FrituurApp.Shared.Logging;
-
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 
-public sealed class PublishDomainEventsInterceptor(
-    // IDomainEventPublisher domainEventPublisher,
-    ILogger<PublishDomainEventsInterceptor> logger
-) 
-    : SaveChangesInterceptor
+// Events stay on the aggregate when saving fails. Dispatch is awaited after a successful save.
+// This is an in-process flow; durable delivery across process crashes needs an outbox.
+public sealed class PublishDomainEventsInterceptor(IDomainEventPublisher publisher) : SaveChangesInterceptor
 {
-    public override async ValueTask<InterceptionResult<int>> SavingChangesAsync(
-        DbContextEventData eventData, 
-        InterceptionResult<int> result, 
-        CancellationToken cancellationToken = default)
+    public override async ValueTask<int> SavedChangesAsync(SaveChangesCompletedEventData eventData,
+        int result, CancellationToken cancellationToken = default)
     {
-        logger.LogInterceptingSavingChanges();
-
-        var context = eventData.Context;
-        if (context is null) return await base.SavingChangesAsync(eventData, result, cancellationToken);
-
-        var events = context.ChangeTracker.Entries<IAggregateRoot>()
-            .Select(x => x.Entity)
-            .Where(x => x.DomainEvents.Count != 0)
-            .SelectMany(x => 
-            {
-                var domainEvents = x.DomainEvents.ToList();
-                x.ClearDomainEvents();
-                return domainEvents;
-            })
-            .ToList();
-
-        if (context is DomainDbContext domainContext && events.Count != 0)
-            domainContext.QueueDomainEvent(events);
-
-        return await base.SavingChangesAsync(eventData, result, cancellationToken);
+        if (eventData.Context is not null) await Publish(eventData.Context);
+        return result;
     }
-
-    public override async ValueTask<int> SavedChangesAsync(
-        SaveChangesCompletedEventData eventData, 
-        int result, 
-        CancellationToken cancellationToken = default)
+    public override int SavedChanges(SaveChangesCompletedEventData eventData, int result)
     {
-        logger.LogInterceptingSavedChanges();
-        
-        if (eventData.Context is DomainDbContext domainContext)
+        if (eventData.Context is not null) Publish(eventData.Context).GetAwaiter().GetResult();
+        return result;
+    }
+    private async Task Publish(DbContext context)
+    {
+        IAggregateRoot[] aggregates = context.ChangeTracker.Entries<IAggregateRoot>()
+            .Select(entry => entry.Entity).Where(aggregate => aggregate.DomainEvents.Count != 0).ToArray();
+        foreach (IAggregateRoot aggregate in aggregates)
         {
-            IReadOnlyCollection<IDomainEvent> eventsToPublish = domainContext.GetQueuedDomainEvents();
-            
-            // foreach (var domainEvent in eventsToPublish)
-            //     await domainEventPublisher.Publish(domainEvent);
-
-            domainContext.ClearQueuedDomainEvents();
+            foreach (IDomainEvent domainEvent in aggregate.DomainEvents.ToArray())
+                await publisher.Publish(domainEvent);
+            aggregate.ClearDomainEvents();
         }
-
-        return await base.SavedChangesAsync(eventData, result, cancellationToken);
     }
 }

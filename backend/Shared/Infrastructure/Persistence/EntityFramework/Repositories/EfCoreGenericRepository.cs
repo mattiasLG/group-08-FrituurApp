@@ -1,43 +1,31 @@
 using Aornis;
-using Microsoft.EntityFrameworkCore;
 using FrituurApp.Shared.Domain;
-using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
-
+using Microsoft.EntityFrameworkCore;
 namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Repositories;
 
-public abstract class EfCoreGenericRepository<TAggregateRoot, TId, TDomainDbContext>
-(
-    TDomainDbContext context
-)
-    : IRepository<TAggregateRoot, TId>
-    where TAggregateRoot : AggregateRoot<TId>
+public abstract class EfCoreGenericRepository<TAggregate, TId, TContext>(TContext context)
+    : IRepository<TAggregate, TId>
+    where TAggregate : AggregateRoot<TId>
     where TId : struct, IEntityId
-    where TDomainDbContext : DomainDbContext
+    where TContext : DbContext
 {
-    protected readonly DomainDbContext _context = context;
-    public virtual Task<bool> Exists(TId id)
+    protected readonly TContext Context = context;
+    public Task<bool> Exists(TId id, CancellationToken cancellationToken = default) =>
+        Context.Set<TAggregate>().AnyAsync(aggregate => aggregate.Id.Equals(id), cancellationToken);
+
+    public async Task<Optional<TAggregate>> ById(TId id, CancellationToken cancellationToken = default) =>
+        Optional.Of(await Context.Set<TAggregate>().FindAsync([id], cancellationToken));
+
+    public async Task Save(TAggregate aggregate, CancellationToken cancellationToken = default)
     {
-        return _context
-            .Set<TAggregateRoot>()
-            .AnyAsync(aggregateRoot => aggregateRoot.Id.Equals(id));
+        ArgumentNullException.ThrowIfNull(aggregate);
+        if (Context.Entry(aggregate).State == EntityState.Detached)
+            await Context.Set<TAggregate>().AddAsync(aggregate, cancellationToken);
     }
-
-    public virtual Task<Optional<TAggregateRoot>> ById(TId id)
+    public Task Remove(TAggregate aggregate, CancellationToken cancellationToken = default)
     {
-        return Task.FromResult(Optional.Of(_context.Set<TAggregateRoot>().Find(id)));
-    }
-
-    public virtual Task Save(TAggregateRoot aggregateRoot)
-    {
-        if (_context.Entry(aggregateRoot).State == EntityState.Detached)
-            return _context.Set<TAggregateRoot>().AddAsync(aggregateRoot).AsTask();
-
-        return Task.CompletedTask;
-    }
-
-    public virtual Task Remove(TAggregateRoot aggregateRoot)
-    {
-        _context.Set<TAggregateRoot>().Remove(aggregateRoot);
+        cancellationToken.ThrowIfCancellationRequested();
+        Context.Set<TAggregate>().Remove(aggregate);
         return Task.CompletedTask;
     }
 }

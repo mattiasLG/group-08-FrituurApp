@@ -1,3 +1,4 @@
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 
 using FrituurApp.Orders.Domain.Repositories;
 using FrituurApp.Orders.Application.Ports;
@@ -22,7 +23,7 @@ public static class DependencyInjection
         switch (databaseProvider)
         {
             case "PostgreSQL":
-                services.AddDbContext<OrdersDbContext>(options =>
+                services.AddDbContext<OrdersDbContext>((sp, options) =>
                 {
                     string connectionString =
                         configuration.GetValue<string>("Database:ConnectionString")!;
@@ -37,7 +38,8 @@ public static class DependencyInjection
                         .Replace("{username}", username)
                         .Replace("{password}", password);
 
-                    options.UseNpgsql(connectionString);
+                    options.UseNpgsql(connectionString)
+                        .AddInterceptors(sp.GetRequiredService<PublishDomainEventsInterceptor>());
                 });
                 break;
 
@@ -46,6 +48,10 @@ public static class DependencyInjection
                     $"Database provider '{databaseProvider}' is not supported.");
         }
 
+        services.AddScoped<OrderQueries>();
+        services.AddScoped<IOrdersQuery>(sp => sp.GetRequiredService<OrderQueries>());
+        services.AddScoped<IOrderDetailsQuery>(sp => sp.GetRequiredService<OrderQueries>());
+        services.AddScoped<IOrderStatusQuery>(sp => sp.GetRequiredService<OrderQueries>());
         services.AddScoped<IOrderRepository, EfCoreOrderRepository>();
         services.AddScoped<IOrdersUnitOfWork, OrdersUnitOfWork>();
 

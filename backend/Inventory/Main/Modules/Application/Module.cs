@@ -1,3 +1,4 @@
+using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using FrituurApp.Shared.Application.Contracts.Ports;
@@ -7,9 +8,10 @@ using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Queries;
 
 namespace FrituurApp.Inventory.Main.Modules.Application;
 
-public static class ApplicationModule{
+public static class ApplicationModule
+{
     public static IServiceCollection AddInventoryApplicationModule(
-        this IServiceCollection services, 
+        this IServiceCollection services,
         IConfiguration _configuration
     )
     {
@@ -20,7 +22,7 @@ public static class ApplicationModule{
         services.AddScoped<IUseCase<DecreaseItemStockInput>, DecreaseItemStock>();
         services.AddScoped<IUseCase<UpdateItemInput, Guid>, UpdateItem>();
         services.RegisterPolicies();
-        return services;
+        return services.AddDomainEventServices();
     }
 
     private static IServiceCollection RegisterPolicies(this IServiceCollection services)

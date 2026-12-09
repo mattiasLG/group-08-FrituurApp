@@ -10,7 +10,7 @@ public sealed class GetAllItems(
     IGetAllItems getAllItems
 ) : IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>
 {
-    public Task<IReadOnlyList<ItemData>> Execute(GetAllItemsInput input)
+    public Task<IReadOnlyList<ItemData>> Execute(GetAllItemsInput input, CancellationToken cancellationToken = default)
     {
         return getAllItems.Fetch();
     }

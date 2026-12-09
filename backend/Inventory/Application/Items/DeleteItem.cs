@@ -15,14 +15,15 @@ public sealed class DeleteItem(
 ) : IUseCase<DeleteItemInput>
 {
 
-    async Task IUseCase<DeleteItemInput>.Execute(DeleteItemInput input)
+    public async Task Execute(DeleteItemInput input, CancellationToken cancellationToken = default)
     {
         logger.LogInformation($"Removing Item with id: {input.Id}");
         ItemId itemId = new(input.Id);
 
-        Item item = await uow.GetItemAsync(itemId);
+        Item item = (await uow.Repo<IItemRepository>().ById(itemId, cancellationToken))
+            .OrElseThrow(() => new FrituurApp.Shared.Exceptions.NotFoundException($"Item '{itemId.Value}' was not found."));
 
-        await uow.RemoveItemAsync(item);
-        await uow.SaveChangesAsync();
+        await uow.Repo<IItemRepository>().Remove(item, cancellationToken);
+        await uow.Do(cancellationToken);
     }
 }

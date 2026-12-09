@@ -1,3 +1,4 @@
+using FrituurApp.Orders.Domain.Repositories;
 
 using FrituurApp.Orders.Domain.Entities;
 using FrituurApp.Orders.Domain.Enums;
@@ -106,8 +107,8 @@ public class OrdersDbContextTests
         {
             var repository = new EfCoreOrderRepository(writeContext);
             var unitOfWork = new OrdersUnitOfWork(writeContext, repository);
-            await unitOfWork.AddOrderAsync(order);
-            await unitOfWork.SaveChangesAsync();
+            await unitOfWork.Save<IOrderRepository>(order);
+            await unitOfWork.Do();
         }
 
         // Act: retrieve it using a fresh DbContext
@@ -115,7 +116,7 @@ public class OrdersDbContextTests
 
         var readRepository = new EfCoreOrderRepository(readContext);
 
-        var savedOrder = await readRepository.GetByIdAsync(orderId);
+        var savedOrder = (await readRepository.ById(orderId)).OrElseThrow(() => new InvalidOperationException("Order missing."));
 
         // Assert
         Assert.NotNull(savedOrder);

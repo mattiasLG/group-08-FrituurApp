@@ -1,3 +1,5 @@
+using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Orders.Application.DTOs;
 using FrituurApp.Orders.Application.UseCases.UpdateOrderStatus;
 using FrituurApp.Orders.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +13,7 @@ public sealed record UpdateOrderStatusRequest(OrderStatus NewStatus);
 [Tags("Orders")]
 [Route("api/orders")]
 public sealed class UpdateOrderStatusController(
-    UpdateOrderStatusUseCase useCase) : ControllerBase
+    IUseCase<UpdateOrderStatusCommand, OrderStatusDto> useCase) : ControllerBase
 {
     [HttpPatch("{orderId:guid}/status")]
     public async Task<IActionResult> UpdateOrderStatus(
@@ -21,12 +23,12 @@ public sealed class UpdateOrderStatusController(
     {
         try
         {
-            var result = await useCase.HandleAsync(
+            var result = await useCase.Execute(
                 new UpdateOrderStatusCommand(orderId, request.NewStatus),
                 cancellationToken);
             return Ok(result);
         }
-        catch (KeyNotFoundException exception)
+        catch (FrituurApp.Shared.Exceptions.NotFoundException exception)
         {
             return NotFound(new { message = exception.Message });
         }

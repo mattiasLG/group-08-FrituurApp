@@ -1,3 +1,6 @@
+using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
+using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Orders.Application.DTOs;
 using FrituurApp.Orders.Application.UseCases.GetAllOrders;
 using FrituurApp.Orders.Application.UseCases.GetCatalog;
 using FrituurApp.Orders.Application.UseCases.GetOrderDetails;
@@ -13,12 +16,13 @@ public static class Module
     public static IServiceCollection AddOrdersApplicationModule(
         this IServiceCollection services)
     {
-        services.AddScoped<GetCatalogUseCase>();
-        services.AddScoped<GetOrderStatusUseCase>();
-        services.AddScoped<GetOrderDetailsUseCase>();
-        services.AddScoped<GetAllOrdersUseCase>();
-        services.AddScoped<PlaceOrderUseCase>();
-        services.AddScoped<UpdateOrderStatusUseCase>();
+        services.AddDomainEventServices();
+        services.AddScoped<IUseCase<GetCatalogQuery, IReadOnlyList<CatalogItemDto>>, GetCatalogUseCase>();
+        services.AddScoped<IUseCase<GetOrderStatusQuery, OrderStatusDto>, GetOrderStatusUseCase>();
+        services.AddScoped<IUseCase<GetOrderDetailsQuery, OrderDetailsDto>, GetOrderDetailsUseCase>();
+        services.AddScoped<IUseCase<GetAllOrdersQuery, IReadOnlyList<OrderDetailsDto>>, GetAllOrdersUseCase>();
+        services.AddScoped<IUseCase<PlaceOrderCommand, OrderCreatedDto>, PlaceOrderUseCase>();
+        services.AddScoped<IUseCase<UpdateOrderStatusCommand, OrderStatusDto>, UpdateOrderStatusUseCase>();
         return services;
     }
 }

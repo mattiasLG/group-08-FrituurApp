@@ -1,28 +1,15 @@
-using FrituurApp.Tickets.Application.Common;
-using FrituurApp.Tickets.Application.DTOs;
-using FrituurApp.Tickets.Application.Exceptions;
-using FrituurApp.Tickets.Domain.Enums;
-using FrituurApp.Tickets.Application.Ports;
+using FrituurApp.Shared.Application.Contracts.Ports;
 
+using FrituurApp.Tickets.Application.DTOs;
+using FrituurApp.Tickets.Application.Ports;
+using FrituurApp.Tickets.Application.Exceptions;
 namespace FrituurApp.Tickets.Application.UseCases.GetActiveTickets;
 
-public sealed class GetActiveTicketsUseCase(ITicketsUnitOfWork unitOfWork)
+public sealed class GetActiveTicketsUseCase(IActiveTicketsQuery query) : IUseCase<GetActiveTicketsQuery, IReadOnlyList<TicketDto>>
 {
-    private static readonly TicketStatus[] ActiveStatuses =
-    [
-        TicketStatus.Waiting,
-        TicketStatus.Preparing,
-    ];
-
-    public async Task<IReadOnlyList<TicketDto>> HandleAsync(
-        GetActiveTicketsQuery query,
-        CancellationToken cancellationToken = default
-    )
+    public Task<IReadOnlyList<TicketDto>> Execute(GetActiveTicketsQuery input, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(query);
-
-        var tickets = await unitOfWork.GetTicketsAsync(ActiveStatuses, cancellationToken);
-
-        return tickets.Select(ticket => ticket.ToDto()).ToList();
+        ArgumentNullException.ThrowIfNull(input);
+        return query.Fetch(cancellationToken);
     }
 }

@@ -5,9 +5,8 @@ using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Orders.Domain.Entities;
 
-public sealed class Order : AggregateRoot
+public sealed class Order : AggregateRoot<OrderId>
 {
-    public Guid Id { get; private set; }
 
     private readonly List<OrderItem> _items = new();
     public IReadOnlyList<OrderItem> Items => _items.AsReadOnly();
@@ -29,12 +28,11 @@ public sealed class Order : AggregateRoot
     }
 
     private Order(
-        Guid id,
+        OrderId id,
         IEnumerable<OrderItem> items,
         CustomerInformation customer,
-        OrderDetails details)
+        OrderDetails details) : base(id)
     {
-        Id = id;
         Customer = customer;
         Details = details;
 
@@ -69,12 +67,12 @@ public sealed class Order : AggregateRoot
                 "All items must be available to place an order.");
 
         var order = new Order(
-            Guid.NewGuid(),
+            EntityId.New<OrderId>(),
             orderItems,
             customer,
             details);
 
-        order.Raise(new OrderCreatedEvent(order.Id));
+        order.RaiseDomainEvent(new OrderCreatedEvent(order.Id.Value));
 
         return order;
     }
@@ -109,6 +107,13 @@ public sealed class Order : AggregateRoot
         Status = newStatus;
     }
 
+    public override void ValidateState()
+    {
+        if (_items.Count == 0) throw new InvalidOperationException("An order needs at least one item.");
+        ArgumentNullException.ThrowIfNull(Customer);
+        ArgumentNullException.ThrowIfNull(Details);
+    }
+
     // Requests payment; the kitchen decides when preparation is complete.
     public void CompleteOrder()
     {
@@ -116,8 +121,8 @@ public sealed class Order : AggregateRoot
             throw new InvalidOperationException(
                 "Only pending orders can be completed.");
 
-        Raise(new PaymentRequestedEvent(
-            Id,
+        RaiseDomainEvent(new PaymentRequestedEvent(
+            Id.Value,
             TotalCost.Amount));
     }
 }

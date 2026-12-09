@@ -7,8 +7,9 @@ public sealed record TicketStatusChangedEvent(
     Guid TicketId,
     Guid OrderId,
     TicketStatus Status,
-    int version ) : IDomainEvent
+    int Version) : IDomainEvent
 {
-    public DateTime OccurredOnUtc {get;} = DateTime.UtcNow;
+    public Guid EventId { get; } = Guid.NewGuid();
+    public DateTime OccurredOnUtc { get; } = DateTime.UtcNow;
     public DateTime OccurredOn => OccurredOnUtc;
 }

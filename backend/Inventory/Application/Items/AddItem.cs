@@ -23,7 +23,7 @@ public sealed class AddItem(
     ILogger<AddItem> logger
 ) : IUseCase<AddItemInput, Guid>
 {
-    async public Task<Guid> Execute(AddItemInput input)
+    async public Task<Guid> Execute(AddItemInput input, CancellationToken cancellationToken = default)
     {
         logger.LogInformation("Adding new Item to Inventory");
 
@@ -41,7 +41,7 @@ public sealed class AddItem(
             input.LowStockThreshold
         );
 
-        List<Allergen> allergens = [.. input.Allergens.Select(a=> Allergen.Create(a))];
+        List<Allergen> allergens = [.. input.Allergens.Select(a => Allergen.Create(a))];
 
         var item = Item.Create(
             name,
@@ -54,8 +54,8 @@ public sealed class AddItem(
             input.IsAvailable
         );
 
-        await uow.SaveItemAsync(item);
-        await uow.SaveChangesAsync();
+        await uow.Save<IItemRepository>(item, cancellationToken);
+        await uow.Do(cancellationToken);
 
         logger.LogInformation("Item added to repo");
 

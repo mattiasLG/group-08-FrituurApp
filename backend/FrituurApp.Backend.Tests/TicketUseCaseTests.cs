@@ -1,3 +1,5 @@
+using Aornis;
+using FrituurApp.Shared.Domain;
 using FrituurApp.Tickets.Application.Exceptions;
 using FrituurApp.Tickets.Application.Ports;
 using FrituurApp.Tickets.Application.UseCases.CloseTicket;
@@ -5,60 +7,49 @@ using FrituurApp.Tickets.Application.UseCases.CreateTicketFromPayment;
 using FrituurApp.Tickets.Application.UseCases.OpenTicket;
 using FrituurApp.Tickets.Domain.Entities;
 using FrituurApp.Tickets.Domain.Enums;
-using FrituurApp.Tickets.Shared.IntegrationEvents;
+using FrituurApp.Tickets.Domain.Repositories;
 
 namespace FrituurApp.Backend.Tests;
 
 public sealed class TicketUseCaseTests
 {
     [Fact]
-    public async Task StartingAndFinishingCommitBeforePublishingAndRetriesDoNotPublishAgain()
+    public async Task StartingAndFinishingSaveThroughUnitOfWorkAndRetriesDoNotCommitAgain()
     {
         var uow = new FakeUnitOfWork { Ticket = DomainEventTests.CreateTicket(DateTime.UtcNow) };
-        var publisher = new RecordingPublisher(uow);
-        var open = new OpenTicketUseCase(uow, publisher, TimeProvider.System);
-        var close = new CloseTicketUseCase(uow, publisher, TimeProvider.System);
+        var open = new OpenTicketUseCase(uow, TimeProvider.System);
+        var close = new CloseTicketUseCase(uow, TimeProvider.System);
         var ticket = uow.Ticket;
-
-        await open.HandleAsync(new OpenTicketCommand(ticket.Id, 0));
-        await open.HandleAsync(new OpenTicketCommand(ticket.Id, 0));
-        await close.HandleAsync(new CloseTicketCommand(ticket.Id, 1));
-        await close.HandleAsync(new CloseTicketCommand(ticket.Id, 1));
-
+        await open.Execute(new OpenTicketCommand(ticket.Id.Value, 0));
+        await open.Execute(new OpenTicketCommand(ticket.Id.Value, 0));
+        await close.Execute(new CloseTicketCommand(ticket.Id.Value, 1));
+        await close.Execute(new CloseTicketCommand(ticket.Id.Value, 1));
         Assert.Equal(2, uow.Commits);
-        Assert.Equal(new[] { "Preparing", "Done" }, publisher.Events.Select(message => message.Status));
-        Assert.Equal(new[] { 1, 2 }, publisher.Events.Select(message => message.Version));
-        Assert.Empty(ticket.DomainEvents);
+        Assert.Equal(2, uow.Saves);
+        Assert.Equal(TicketStatus.Done, ticket.Status);
     }
 
     [Fact]
-    public async Task FailedCommitDoesNotPublishStatus()
+    public async Task FailedCommitKeepsEventsForThePersistenceAdapter()
     {
-        var uow = new FakeUnitOfWork
-        {
-            Ticket = DomainEventTests.CreateTicket(DateTime.UtcNow),
-            FailCommit = true
-        };
-        var publisher = new RecordingPublisher(uow);
-        var useCase = new OpenTicketUseCase(uow, publisher, TimeProvider.System);
-
+        var uow = new FakeUnitOfWork { Ticket = DomainEventTests.CreateTicket(DateTime.UtcNow), FailCommit = true };
+        var useCase = new OpenTicketUseCase(uow, TimeProvider.System);
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            useCase.HandleAsync(new OpenTicketCommand(uow.Ticket.Id, 0)));
-        Assert.Empty(publisher.Events);
+            useCase.Execute(new OpenTicketCommand(uow.Ticket.Id.Value, 0)));
+        Assert.Equal(0, uow.Commits);
+        Assert.NotEmpty(uow.Ticket.DomainEvents);
     }
 
     [Fact]
-    public async Task StaleVersionDoesNotCommitOrPublish()
+    public async Task StaleVersionDoesNotSaveOrCommit()
     {
         var uow = new FakeUnitOfWork { Ticket = DomainEventTests.CreateTicket(DateTime.UtcNow) };
-        var publisher = new RecordingPublisher(uow);
-        var useCase = new OpenTicketUseCase(uow, publisher, TimeProvider.System);
-
+        var useCase = new OpenTicketUseCase(uow, TimeProvider.System);
         await Assert.ThrowsAsync<TicketConflictException>(() =>
-            useCase.HandleAsync(new OpenTicketCommand(uow.Ticket.Id, 10)));
+            useCase.Execute(new OpenTicketCommand(uow.Ticket.Id.Value, 10)));
         Assert.Equal(TicketStatus.Waiting, uow.Ticket.Status);
         Assert.Equal(0, uow.Commits);
-        Assert.Empty(publisher.Events);
+        Assert.Equal(0, uow.Saves);
     }
 
     [Fact]
@@ -68,47 +59,40 @@ public sealed class TicketUseCaseTests
         var useCase = new CreateTicketFromPaymentUseCase(uow, TimeProvider.System);
         var command = new CreateTicketFromPaymentCommand(Guid.NewGuid(), Guid.NewGuid(), 123,
             [new CreateTicketItem(1, Guid.NewGuid(), "Frieten", "Fries", 1, "large", [], [], null)]);
-
-        var first = await useCase.HandleAsync(command);
-        var retry = await useCase.HandleAsync(command);
-
+        var first = await useCase.Execute(command);
+        var retry = await useCase.Execute(command);
         Assert.Equal(first.Id, retry.Id);
         Assert.Equal(1, uow.Commits);
+        Assert.Equal(1, uow.Saves);
     }
 
-    private sealed class FakeUnitOfWork : ITicketsUnitOfWork
+    private sealed class FakeUnitOfWork : ITicketsUnitOfWork, ITicketRepository
     {
         public Ticket? Ticket { get; set; }
         public int Commits { get; private set; }
+        public int Saves { get; private set; }
         public bool FailCommit { get; init; }
-        public Task<Ticket?> GetTicketAsync(Guid id, CancellationToken cancellationToken = default) =>
-            Task.FromResult(Ticket?.Id == id ? Ticket : null);
-        public Task<Ticket?> GetTicketByOrderAsync(Guid id, CancellationToken cancellationToken = default) =>
-            Task.FromResult(Ticket?.OrderId == id ? Ticket : null);
-        public Task<IReadOnlyList<Ticket>> GetTicketsAsync(
-            IReadOnlyCollection<TicketStatus> statuses, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<Ticket>>(Ticket is not null && statuses.Contains(Ticket.Status) ? [Ticket] : []);
-        public Task AddTicketAsync(Ticket ticket, CancellationToken cancellationToken = default)
-        {
-            Ticket = ticket;
-            return Task.CompletedTask;
-        }
-        public Task SaveChangesAsync(CancellationToken cancellationToken = default)
+        public TRepository Repo<TRepository>() where TRepository : class, IRepository => (this as TRepository)!;
+        public Task Save<TRepository>(IAggregateRoot aggregate, CancellationToken cancellationToken = default)
+            where TRepository : class, IRepository => ((IRepository)Repo<TRepository>()).Save(aggregate, cancellationToken);
+        public Task Do(CancellationToken cancellationToken = default)
         {
             if (FailCommit) throw new InvalidOperationException("Simulated database failure.");
             Commits++;
             return Task.CompletedTask;
         }
-    }
-
-    private sealed class RecordingPublisher(FakeUnitOfWork uow) : ITicketStatusPublisher
-    {
-        public List<TicketStatusChangedIntegrationEvent> Events { get; } = [];
-        public Task PublishAsync(TicketStatusChangedIntegrationEvent message, CancellationToken cancellationToken = default)
+        public Task<Optional<Ticket>> ById(TicketId id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Optional.Of(Ticket?.Id == id ? Ticket : null));
+        public Task<Ticket?> ByOrderId(Guid id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Ticket?.OrderId == id ? Ticket : null);
+        public Task<bool> Exists(TicketId id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Ticket?.Id == id);
+        public Task Save(Ticket ticket, CancellationToken cancellationToken = default)
         {
-            Assert.True(uow.Commits > Events.Count, "The ticket must be committed before publishing its status.");
-            Events.Add(message);
+            Ticket = ticket;
+            Saves++;
             return Task.CompletedTask;
         }
+        public Task Remove(Ticket ticket, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 }

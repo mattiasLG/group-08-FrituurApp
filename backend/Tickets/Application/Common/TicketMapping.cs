@@ -9,7 +9,7 @@ public static class TicketMappings
     public static TicketDto ToDto(this Ticket ticket)
     {
         return new TicketDto(
-            ticket.Id,
+            ticket.Id.Value,
             ticket.OrderId,
             ticket.OrderNumber,
             ticket.Status.ToString(),

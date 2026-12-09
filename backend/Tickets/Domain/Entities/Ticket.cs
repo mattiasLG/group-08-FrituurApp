@@ -7,11 +7,10 @@ using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Tickets.Domain.Entities;
 
-public sealed class Ticket : AggregateRoot
+public sealed class Ticket : AggregateRoot<TicketId>
 {
     private readonly List<TicketItem> _items = new();
 
-    public Guid Id { get; private set; }
     public Guid OrderId { get; private set; }
     public Guid PaymentId { get; private set; }
 
@@ -29,6 +28,8 @@ public sealed class Ticket : AggregateRoot
     private Ticket()
     {
     }
+
+    private Ticket(TicketId id) : base(id) { }
 
     public static Ticket Create(
         Guid orderId,
@@ -56,9 +57,8 @@ public sealed class Ticket : AggregateRoot
         if (itemList.Select(item => item.LineNumber).Distinct().Count() != itemList.Count)
             throw new TicketDomainException("Line numbers must be unique within a ticket.");
 
-        var ticket = new Ticket
+        var ticket = new Ticket(EntityId.New<TicketId>())
         {
-            Id = Guid.NewGuid(),
             OrderId = orderId,
             PaymentId = paymentId,
             OrderNumber = orderNumber,
@@ -68,7 +68,7 @@ public sealed class Ticket : AggregateRoot
         };
 
         ticket._items.AddRange(itemList.OrderBy(item => item.LineNumber));
-        ticket.Raise(new TicketCreatedEvent(ticket.Id, ticket.OrderId));
+        ticket.RaiseDomainEvent(new TicketCreatedEvent(ticket.Id.Value, ticket.OrderId));
 
         return ticket;
     }
@@ -85,7 +85,7 @@ public sealed class Ticket : AggregateRoot
         StartedAtUtc = EnsureUtc(nowUtc);
         Version++;
 
-        Raise(new TicketStatusChangedEvent(Id, OrderId, Status, Version));
+        RaiseDomainEvent(new TicketStatusChangedEvent(Id.Value, OrderId, Status, Version));
         return true;
     }
 
@@ -101,8 +101,14 @@ public sealed class Ticket : AggregateRoot
         CompletedAtUtc = EnsureUtc(nowUtc);
         Version++;
 
-        Raise(new TicketStatusChangedEvent(Id, OrderId, Status, Version));
+        RaiseDomainEvent(new TicketStatusChangedEvent(Id.Value, OrderId, Status, Version));
         return true;
+    }
+
+    public override void ValidateState()
+    {
+        if (OrderId == Guid.Empty || PaymentId == Guid.Empty || OrderNumber <= 0 || _items.Count == 0)
+            throw new TicketDomainException("Invalid ticket state.");
     }
 
     public static DateTime EnsureUtc(DateTime nowUtc)
