@@ -112,17 +112,21 @@ public class OrderTests
     }
 
     [Fact]
-    public void CompleteOrder_ShouldRaisePaymentRequestedEvent()
+    public void CompleteOrder_ShouldRequestPaymentAndAllowKitchenPreparation()
     {
         var order = CreateTestOrder();
 
         order.CompleteOrder();
 
-        Assert.Equal(OrderStatus.Done, order.Status);
+        Assert.Equal(OrderStatus.Pending, order.Status);
 
         Assert.Contains(
             order.DomainEvents,
             e => e is PaymentRequestedEvent);
+
+        order.SetOrderStatus(OrderStatus.Preparing);
+        order.SetOrderStatus(OrderStatus.Done);
+        Assert.Equal(OrderStatus.Done, order.Status);
     }
 
 

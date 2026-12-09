@@ -109,14 +109,12 @@ public sealed class Order : AggregateRoot
         Status = newStatus;
     }
 
-    // Completes the order and requests payment
+    // Requests payment; the kitchen decides when preparation is complete.
     public void CompleteOrder()
     {
         if (Status != OrderStatus.Pending)
             throw new InvalidOperationException(
                 "Only pending orders can be completed.");
-
-        Status = OrderStatus.Done;
 
         Raise(new PaymentRequestedEvent(
             Id,
