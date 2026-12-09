@@ -2,6 +2,7 @@
   Component,
   DestroyRef,
   ElementRef,
+  HostListener,
   NgZone,
   afterNextRender,
   computed,
@@ -281,7 +282,9 @@ export class MenuPage {
     this.quantity.set(1);
     this.removedIngredients.set([]);
     this.preloadBurgerPhotos(product, []);
-    this.host.nativeElement.querySelector<HTMLDialogElement>('.product-dialog')?.showModal();
+    const dialog = this.host.nativeElement.querySelector<HTMLDialogElement>('.product-dialog');
+    dialog?.show();
+    dialog?.querySelector<HTMLButtonElement>('.dialog-close')?.focus();
     this.lenis?.stop();
   }
 
@@ -289,11 +292,20 @@ export class MenuPage {
     this.host.nativeElement.querySelector<HTMLDialogElement>('.product-dialog')?.close();
     this.selectedProduct.set(null);
     this.lenis?.start();
-    this.opener?.focus();
+    const opener = this.opener;
+    requestAnimationFrame(() => opener?.focus());
   }
 
   protected closeOnBackdrop(event: MouseEvent): void {
     if (event.target === event.currentTarget) this.closeProduct();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected closeProductOnEscape(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && this.selectedProduct()) {
+      event.preventDefault();
+      this.closeProduct();
+    }
   }
 
   protected addProduct(product: Product): void {

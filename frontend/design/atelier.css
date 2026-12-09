@@ -769,29 +769,27 @@ select {
 }
 .product-dialog {
   position: fixed;
-  top: 0;
+  z-index: 55;
+  top: 96px;
   right: 0;
-  left: auto;
+  left: 0;
   bottom: 0;
-  width: min(1100px, 90vw);
+  width: 100%;
   max-width: 100%;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: calc(100dvh - 96px);
+  max-height: calc(100dvh - 96px);
   margin: 0;
   padding: 0;
   border: 0;
   color: var(--ink);
   background: var(--cream);
-  overscroll-behavior: contain;
+  overflow: hidden;
 }
 .product-dialog[open] {
   animation: dialog-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.product-dialog::backdrop {
-  background: #0009;
-}
 .dialog-close {
-  position: fixed;
+  position: absolute;
   z-index: 3;
   right: 24px;
   top: 24px;
@@ -803,26 +801,30 @@ select {
   background: var(--cream);
 }
 .product-dialog-content {
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 36px;
-  padding: 100px 40px 60px;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  height: 100%;
+  min-height: 0;
+  padding: 72px 7vw 24px;
   text-align: left;
 }
 .product-dialog-content h2 {
-  font-size: clamp(2rem, 3.7vw, 4rem);
-  margin: 24px auto;
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  margin: 4px 0 8px;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 .dialog-product-details {
   min-width: 0;
+  min-height: 0;
   overflow-wrap: anywhere;
 }
-.product-dialog-content p {
+.product-dialog-content .dialog-product-details > p {
   max-width: 550px;
-  margin: 0 auto 24px;
+  margin: 0 0 10px;
 }
 .product-dialog-content img {
   display: block;
@@ -1171,7 +1173,7 @@ select {
 }
 .product-dialog .portion-options {
   padding: 0;
-  margin: 28px 0 0;
+  margin: 12px 0 0;
   border: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1218,8 +1220,8 @@ select {
     sans-serif;
 }
 .product-food-info {
-  margin: 20px 0;
-  padding: 14px 0;
+  margin: 10px 0;
+  padding: 8px 0;
   border-block: 1px solid var(--line);
 }
 .product-food-info summary {
@@ -1263,9 +1265,16 @@ select {
   font-size: 0.875rem;
 }
 .dialog-add {
-  display: block;
-  width: 100%;
-  margin-top: 24px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
 }
 .product-dialog-content .cart-add-feedback {
   margin: 14px 0 0;
@@ -1323,7 +1332,8 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 24px;
+  flex: 0 0 auto;
+  margin: 0;
   font-size: 0.875rem;
 }
 .dialog-quantity .cart-quantity-controls {
@@ -1389,17 +1399,22 @@ select {
   }
 }
 .product-dialog .burger-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
   border: 0;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 12px 0 0;
   text-align: left;
 }
 .burger-options legend {
+  grid-column: 1 / -1;
   padding: 0 0 10px;
   font-size: 0.875rem;
   font-weight: 500;
 }
 .product-dialog-content .burger-options p {
+  grid-column: 1 / -1;
   margin: 0 0 12px;
   font-size: 0.8125rem;
   color: var(--muted);
@@ -1408,7 +1423,7 @@ select {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
   font-size: 0.875rem;
@@ -1421,8 +1436,10 @@ select {
   accent-color: var(--green);
 }
 .dialog-photo-wrapper {
-  position: sticky;
-  top: 24px;
+  justify-self: center;
+  width: min(calc(64dvh - 62px), 416px);
+  max-width: 100%;
+  height: min(calc(80dvh - 77px), 520px);
   margin: 0;
   aspect-ratio: 4/5;
   background: #111412;
@@ -1690,24 +1707,59 @@ select {
   }
   .product-dialog {
     width: 100%;
+    top: 84px;
+    height: calc(100dvh - 84px);
+    max-height: calc(100dvh - 84px);
   }
   .product-dialog-content {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 85px 7% 50px;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: start;
+    gap: 10px;
+    padding: 12px 7% 16px;
   }
   .dialog-photo-wrapper {
-    top: 0;
-    height: clamp(180px, 30svh, 280px);
+    justify-self: stretch;
+    width: 100%;
+    height: clamp(80px, 14svh, 116px);
     aspect-ratio: auto;
-    z-index: 2;
-    box-shadow: 0 12px 0 var(--cream);
+  }
+  .dialog-product-details {
+    overflow: hidden;
+  }
+  .product-dialog-content .dialog-product-details > p {
+    margin-bottom: 6px;
+  }
+  .product-dialog-content h2 {
+    font-size: 1.65rem;
+    margin: 2px 0 6px;
+  }
+  .product-food-info {
+    margin: 6px 0;
+    padding: 6px 0;
+  }
+  .product-dialog .portion-options {
+    margin-top: 8px;
+  }
+  .portion-options legend {
+    padding-bottom: 6px;
+  }
+  .portion-option {
+    padding: 7px 6px;
+  }
+  .dialog-quantity {
+    gap: 8px;
+  }
+  .dialog-actions {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .dialog-add {
+    padding-inline: 8px;
+    font-size: 0.8rem;
   }
   .product-dialog-content .dialog-product-photo {
     object-position: 50% 78%;
-  }
-  .product-dialog-content h2 {
-    font-size: 2rem;
   }
   .content {
     padding: 135px var(--page-gutter) 60px;
@@ -1721,6 +1773,78 @@ select {
   footer {
     padding: 55px var(--page-gutter) 28px;
     gap: 28px;
+  }
+}
+@media (max-height: 700px) {
+  .product-dialog-content {
+    gap: 24px;
+    padding: 24px 6vw 8px;
+  }
+  .dialog-photo-wrapper {
+    height: min(calc(80dvh - 77px), 520px);
+  }
+  .product-dialog-content h2 {
+    font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+    margin: 0 0 4px;
+  }
+  .product-dialog-content .dialog-product-details > p {
+    margin-bottom: 6px;
+  }
+  .product-food-info {
+    margin: 4px 0;
+    padding: 4px 0;
+  }
+  .product-dialog .portion-options {
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .portion-options legend {
+    padding-bottom: 6px;
+  }
+  .portion-option {
+    padding: 8px 6px;
+  }
+  .product-dialog .burger-options {
+    margin-top: 8px;
+  }
+  .burger-options legend {
+    padding-bottom: 4px;
+  }
+  .product-dialog-content .burger-options p {
+    margin-bottom: 6px;
+  }
+  .burger-option {
+    padding: 4px 0;
+  }
+  .dialog-actions {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .product-dialog-content {
+    gap: 8px;
+    padding: 8px 7% 10px;
+  }
+  .dialog-photo-wrapper {
+    height: clamp(72px, 12svh, 96px);
+  }
+  .product-dialog-content h2 {
+    font-size: 1.5rem;
+  }
+  .product-food-info {
+    margin: 4px 0;
+    padding: 4px 0;
+  }
+  .dialog-actions {
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .dialog-quantity {
+    gap: 4px;
+  }
+  .dialog-add {
+    padding-inline: 6px;
+    white-space: normal;
   }
 }
 @media (prefers-reduced-motion: reduce) {

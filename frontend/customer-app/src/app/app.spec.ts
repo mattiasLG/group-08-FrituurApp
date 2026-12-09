@@ -43,6 +43,46 @@ describe('App', () => {
     expect(page.querySelector('.hero h1')?.textContent).toContain('Frituur zoals');
   });
 
+  it('should expose product name and price to screen readers', async () => {
+    const page = await render('/');
+    const productButton = page.querySelector<HTMLButtonElement>('.product-open')!;
+    const productName = productButton.querySelector('h3')?.textContent?.trim();
+    const productPrice = productButton.querySelector('.product-price')?.textContent?.trim();
+
+    expect(productButton.getAttribute('aria-label')).toContain(productName);
+    expect(productButton.getAttribute('aria-label')).toContain(productPrice);
+    expect(page.querySelector('.choices')?.getAttribute('role')).toBe('group');
+  });
+
+  it('should keep the header interactive while product details are open', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const dialog = page.querySelector<HTMLDialogElement>('.product-dialog')!;
+    dialog.show = () => dialog.setAttribute('open', '');
+    dialog.close = () => dialog.removeAttribute('open');
+
+    page.querySelector<HTMLButtonElement>('.product-open')!.click();
+    fixture.detectChanges();
+    expect(page.querySelector('.dialog-add')?.textContent).toContain('In winkelwagen');
+    expect(page.querySelector('.hero')?.hasAttribute('inert')).toBe(true);
+    expect(page.querySelector('.menu-sections')?.hasAttribute('inert')).toBe(true);
+    expect(page.querySelector('header')?.hasAttribute('inert')).toBe(false);
+
+    page
+      .querySelector<HTMLButtonElement>(
+        'header app-language-switcher button[aria-label="Engels"]',
+      )!
+      .click();
+    fixture.detectChanges();
+
+    expect(TestBed.inject(LanguageService).language()).toBe('en');
+    expect(page.querySelector('.dialog-add')?.textContent).toContain('Add to cart');
+    expect(dialog.hasAttribute('open')).toBe(true);
+  });
+
   it('should show menu sections in the same order as the category choices', async () => {
     const page = await render('/');
     const choices = Array.from(page.querySelectorAll('.choice')).map((choice) =>
@@ -208,10 +248,10 @@ describe('App', () => {
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
     const dialog = page.querySelector<HTMLDialogElement>('dialog')!;
-    dialog.showModal = () => dialog.setAttribute('open', '');
+    dialog.show = () => dialog.setAttribute('open', '');
     dialog.close = () => dialog.removeAttribute('open');
-    page
-      .querySelector<HTMLButtonElement>('.product-open[aria-label="Dorvé cheeseburger"]')!
+    Array.from(page.querySelectorAll<HTMLButtonElement>('.product-open'))
+      .find((button) => button.querySelector('h3')?.textContent?.trim() === 'Dorvé cheeseburger')!
       .click();
     fixture.detectChanges();
     expect(page.querySelector('.cart-toast')).toBeNull();
@@ -278,10 +318,10 @@ describe('App', () => {
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
     const dialog = page.querySelector<HTMLDialogElement>('dialog')!;
-    dialog.showModal = () => dialog.setAttribute('open', '');
+    dialog.show = () => dialog.setAttribute('open', '');
     dialog.close = () => dialog.removeAttribute('open');
-    page
-      .querySelector<HTMLButtonElement>('.product-open[aria-label="Dorvé cheeseburger"]')!
+    Array.from(page.querySelectorAll<HTMLButtonElement>('.product-open'))
+      .find((button) => button.querySelector('h3')?.textContent?.trim() === 'Dorvé cheeseburger')!
       .click();
     fixture.detectChanges();
     const lettuce = Array.from(
