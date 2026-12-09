@@ -13,6 +13,22 @@ jobs:
   backend:
     name: Backend (.NET)
     runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: OrdersTest
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d OrdersTest"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - uses: actions/checkout@v4
 

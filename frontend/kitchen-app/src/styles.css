@@ -1545,4 +1545,11 @@ a.ghost {
   text-decoration: none;
 }
 
+
+}
+
+/* Buiten de layers, zodat het voorgaat op .dorve-footer uit atelier.css. */
+/* Keukenscherm: één scherm zonder scrollen, dus geen grote site-footer eronder. */
+body:has(app-kitchen-page) .dorve-footer {
+  display: none;
 }

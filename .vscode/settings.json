@@ -1,6 +1,15 @@
 {
     "dotnet.defaultSolution": "FrituurApp.slnx",
 
+    // C# IntelliSense: suggest types from namespaces that aren't imported yet and add the `using` automatically.
+    "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+    "dotnet.completion.provideRegexCompletions": true,
+    "dotnet.server.useOmnisharp": false,
+    "[csharp]": {
+        "editor.quickSuggestions": { "other": "on", "comments": "off", "strings": "off" },
+        "editor.suggestOnTriggerCharacters": true
+    },
+
     // TypeScript IntelliSense for the Angular apps (overrides user settings that turn it off).
     "typescript.validate.enable": true,
     "typescript.suggest.enabled": true,

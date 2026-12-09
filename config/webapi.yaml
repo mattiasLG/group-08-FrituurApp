@@ -1,0 +1,12 @@
+openapi: '3.1.1'
+info:
+  title: FrituurApp API
+  description: API documentation for FrituurApp application.
+  contact:
+    name: Student name
+    email: student@mail.be
+  version: v1
+servers:
+  - url: http://localhost:8000/
+    description: Local development server
+paths:
