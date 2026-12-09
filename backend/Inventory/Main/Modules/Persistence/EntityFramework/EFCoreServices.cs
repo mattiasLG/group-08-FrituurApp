@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Builder;
-using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
 using Microsoft.Extensions.Logging;

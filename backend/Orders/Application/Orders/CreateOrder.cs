@@ -1,4 +1,3 @@
-using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Orders.Domain.Orders;
 using FrituurApp.Orders.Domain.Orders.ValueObjects;
 using FrituurApp.Shared.Application.Contracts.Ports;

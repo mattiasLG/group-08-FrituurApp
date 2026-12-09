@@ -7,5 +7,6 @@
     <ItemGroup>
         <ProjectReference Include="../Application/FrituurApp.Orders.Application.csproj" />
         <ProjectReference Include="../Infrastructure/FrituurApp.Orders.Infrastructure.csproj" />
+        <ProjectReference Include="..\..\Shared\FrituurApp.Shared.csproj" />
     </ItemGroup>
 </Project>

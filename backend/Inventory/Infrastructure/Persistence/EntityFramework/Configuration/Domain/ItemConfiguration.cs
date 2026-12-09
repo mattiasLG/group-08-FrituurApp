@@ -2,6 +2,7 @@ using System.Text.Json;
 using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
+using FrituurApp.Shared.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
