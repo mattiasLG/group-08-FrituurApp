@@ -2,13 +2,13 @@ using FrituurApp.Tickets.Application.Common;
 using FrituurApp.Tickets.Application.DTOs;
 using FrituurApp.Tickets.Application.Exceptions;
 using FrituurApp.Tickets.Domain.Entities;
-using FrituurApp.Tickets.Domain.Repositories;
+using FrituurApp.Tickets.Application.Ports;
 using FrituurApp.Tickets.Domain.ValueObjects;
 
 namespace FrituurApp.Tickets.Application.UseCases.CreateTicketFromPayment;
 
 public sealed class CreateTicketFromPaymentUseCase(
-    ITicketRepository ticketRepository,
+    ITicketsUnitOfWork unitOfWork,
     TimeProvider timeProvider
 )
 {
@@ -19,7 +19,7 @@ public sealed class CreateTicketFromPaymentUseCase(
     {
         ArgumentNullException.ThrowIfNull(command);
 
-        var existing = await ticketRepository.GetByOrderIdAsync(command.OrderId, cancellationToken);
+        var existing = await unitOfWork.GetTicketByOrderAsync(command.OrderId, cancellationToken);
 
         if (existing is not null)
         {
@@ -54,7 +54,8 @@ public sealed class CreateTicketFromPaymentUseCase(
             timeProvider.GetUtcNow().UtcDateTime
         );
 
-        await ticketRepository.AddAsync(ticket, cancellationToken);
+        await unitOfWork.AddTicketAsync(ticket, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         ticket.ClearDomainEvents();
 
         return ticket.ToDto();

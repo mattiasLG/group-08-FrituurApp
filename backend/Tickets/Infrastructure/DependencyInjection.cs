@@ -27,6 +27,7 @@ public static class DependencyInjection
         );
 
         services.AddScoped<ITicketRepository, TicketRepository>();
+        services.AddScoped<ITicketsUnitOfWork, TicketsUnitOfWork>();
         services.AddScoped<ITicketStatusPublisher, LoggingTicketStatusPublisher>();
 
         return services;

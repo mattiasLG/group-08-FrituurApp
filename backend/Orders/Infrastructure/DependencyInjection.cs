@@ -1,5 +1,7 @@
 
 using FrituurApp.Orders.Domain.Repositories;
+using FrituurApp.Orders.Application.Ports;
+using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -45,6 +47,7 @@ public static class DependencyInjection
         }
 
         services.AddScoped<IOrderRepository, EfCoreOrderRepository>();
+        services.AddScoped<IOrdersUnitOfWork, OrdersUnitOfWork>();
 
         return services;
     }

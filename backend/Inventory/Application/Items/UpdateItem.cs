@@ -3,7 +3,6 @@ using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Shared.Application.Contracts.Ports;
-using FrituurApp.Shared.Exceptions;
 using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Application.Items;
@@ -22,7 +21,7 @@ public sealed record UpdateItemInput(
 );
 
 public sealed class UpdateItem(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<UpdateItem> logger
 ) : IUseCase<UpdateItemInput, Guid>
 {
@@ -30,14 +29,9 @@ public sealed class UpdateItem(
     {
         logger.LogInformation("Updating Item from Inventory");
 
-        IItemRepository repo = uow.Repo<IItemRepository>();
-
         ItemId itemId = new(input.Id);
 
-        Item item = (await repo.ById(itemId))
-            .OrElseThrow(() => new NotFoundException(
-                $"Item with ID {input.Id} not found."
-            ));
+        Item item = await uow.GetItemAsync(itemId);
 
         // Update localized text.
         LocalizedText? name = input.Name is not null
@@ -85,8 +79,8 @@ public sealed class UpdateItem(
             input.IsAvailable
         );
 
-        await uow.Save<IItemRepository>(item);
-        await uow.Do();
+        await uow.SaveItemAsync(item);
+        await uow.SaveChangesAsync();
 
         logger.LogInformation(
             "Successfully updated Item {ItemId}",

@@ -2,6 +2,7 @@ using FrituurApp.Tickets.Domain.Enums;
 using FrituurApp.Tickets.Domain.Events;
 using FrituurApp.Tickets.Domain.Exceptions;
 using FrituurApp.Tickets.Domain.ValueObjects;
+using FrituurApp.Shared.Domain;
 
 
 namespace FrituurApp.Tickets.Domain.Entities;

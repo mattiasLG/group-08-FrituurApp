@@ -3,7 +3,7 @@ namespace FrituurApp.Shared.Domain.DomainEvents;
 public class BaseDomainEvent(
     string eventName,
     string aggregateName,
-    string boundedContext = nameof(Inventory),
+    string boundedContext = "Inventory",
     string companyName = nameof(FrituurApp)
 ) : IDomainEvent
 {

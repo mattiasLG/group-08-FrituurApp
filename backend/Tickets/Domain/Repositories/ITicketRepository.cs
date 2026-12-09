@@ -16,5 +16,4 @@ public interface ITicketRepository
 
     Task AddAsync(Ticket ticket, CancellationToken cancellationToken = default);
 
-    Task UpdateAsync(Ticket ticket, CancellationToken cancellationToken = default);
 }

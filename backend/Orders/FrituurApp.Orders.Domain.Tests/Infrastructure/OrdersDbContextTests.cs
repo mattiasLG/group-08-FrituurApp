@@ -4,6 +4,7 @@ using FrituurApp.Orders.Domain.Enums;
 using FrituurApp.Orders.Domain.ValueObjects;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Repositories;
+using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework;
 using Microsoft.EntityFrameworkCore;
 
 namespace FrituurApp.Orders.Domain.Tests.Infrastructure;
@@ -104,8 +105,9 @@ public class OrdersDbContextTests
         await using (var writeContext = new OrdersDbContext(options))
         {
             var repository = new EfCoreOrderRepository(writeContext);
-
-            await repository.AddAsync(order);
+            var unitOfWork = new OrdersUnitOfWork(writeContext, repository);
+            await unitOfWork.AddOrderAsync(order);
+            await unitOfWork.SaveChangesAsync();
         }
 
         // Act: retrieve it using a fresh DbContext

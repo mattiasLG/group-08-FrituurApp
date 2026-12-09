@@ -2,13 +2,12 @@ using FrituurApp.Orders.Application.DTOs;
 using FrituurApp.Orders.Application.Ports;
 using FrituurApp.Orders.Domain.Entities;
 using FrituurApp.Orders.Domain.Enums;
-using FrituurApp.Orders.Domain.Repositories;
 using FrituurApp.Orders.Domain.ValueObjects;
 
 namespace FrituurApp.Orders.Application.UseCases.PlaceOrder;
 
 public sealed class PlaceOrderUseCase(
-    IOrderRepository orderRepository,
+    IOrdersUnitOfWork unitOfWork,
     ICatalogReader catalogReader)
 {
     public async Task<OrderCreatedDto> HandleAsync(
@@ -82,7 +81,8 @@ public sealed class PlaceOrderUseCase(
 
         var order = Order.Create(orderItems, customer, details);
 
-        await orderRepository.AddAsync(order, cancellationToken);
+        await unitOfWork.AddOrderAsync(order, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return new OrderCreatedDto(
             order.Id,

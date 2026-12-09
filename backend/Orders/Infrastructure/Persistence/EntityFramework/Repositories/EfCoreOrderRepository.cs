@@ -19,7 +19,6 @@ public sealed class EfCoreOrderRepository : IOrderRepository
         CancellationToken cancellationToken = default)
     {
         await _context.Orders.AddAsync(order, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
     }
 
     public async Task<Order?> GetByIdAsync(
@@ -40,21 +39,4 @@ public sealed class EfCoreOrderRepository : IOrderRepository
             .ToListAsync(cancellationToken);
     }
 
-    public async Task UpdateAsync(
-        Order order,
-        CancellationToken cancellationToken = default)
-    {
-        var existingOrder = await _context.Orders
-            .FirstOrDefaultAsync(
-                existing => existing.Id == order.Id,
-                cancellationToken);
-
-        if (existingOrder is null)
-        {
-            throw new InvalidOperationException(
-                $"Order with ID {order.Id} was not found.");
-        }
-
-        await _context.SaveChangesAsync(cancellationToken);
-    }
 }

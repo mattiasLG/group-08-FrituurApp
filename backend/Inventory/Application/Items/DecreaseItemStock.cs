@@ -1,7 +1,6 @@
 using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Application.Contracts.Ports;
-using FrituurApp.Shared.Exceptions;
 using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Application.Items;
@@ -12,7 +11,7 @@ public sealed record DecreaseItemStockInput(
 );
 
 public sealed class DecreaseItemStock(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<DecreaseItemStock> logger
 ) : IUseCase<DecreaseItemStockInput>
 {
@@ -20,19 +19,14 @@ public sealed class DecreaseItemStock(
     {
         logger.LogInformation("Updating Item from Inventory");
 
-        IItemRepository repo = uow.Repo<IItemRepository>();
-
         ItemId itemId = new(input.Id);
 
-        Item item = (await repo.ById(itemId))
-            .OrElseThrow(() => new NotFoundException(
-                $"Item with ID {input.Id} not found."
-            ));
+        Item item = await uow.GetItemAsync(itemId);
 
         item.DecreaseStock(input.Amount);
 
-        await uow.Save<IItemRepository>(item);
-        await uow.Do();
+        await uow.SaveItemAsync(item);
+        await uow.SaveChangesAsync();
 
         logger.LogInformation($"Successfully decreased Item [{item.Id.Value}] stock [{item.StockQuantity.Amount}]");
     }

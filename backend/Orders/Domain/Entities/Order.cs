@@ -1,6 +1,7 @@
 using FrituurApp.Orders.Domain.Enums;
 using FrituurApp.Orders.Domain.Events;
 using FrituurApp.Orders.Domain.ValueObjects;
+using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Orders.Domain.Entities;
 

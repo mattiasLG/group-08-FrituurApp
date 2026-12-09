@@ -15,7 +15,4 @@ public interface IOrderRepository
     Task<IReadOnlyList<Order>> GetAllAsync(
         CancellationToken cancellationToken = default);
 
-    Task UpdateAsync(
-        Order order,
-        CancellationToken cancellationToken = default);
 }

@@ -1,5 +1,5 @@
 using FrituurApp.Inventory.Main.Modules.Application;
-using FrituurApp.Orders.Application;
+using FrituurApp.Orders.Main.Modules.Application;
 using FrituurApp.Orders.Application.Ports;
 using FrituurApp.Main.Modules.Orders;
 using Microsoft.Extensions.Configuration;
@@ -15,7 +15,7 @@ public static class ApplicationModule
     {
         services.AddInventoryApplicationModule(configuration);
 
-        services.AddOrdersApplication();
+        services.AddOrdersApplicationModule();
 
         services.AddScoped<ICatalogReader, InventoryCatalogReader>();
 

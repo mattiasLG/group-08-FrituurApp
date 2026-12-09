@@ -1,11 +1,11 @@
 using FrituurApp.Tickets.Application.Common;
 using FrituurApp.Tickets.Application.DTOs;
 using FrituurApp.Tickets.Application.Exceptions;
-using FrituurApp.Tickets.Domain.Repositories;
+using FrituurApp.Tickets.Application.Ports;
 
 namespace FrituurApp.Tickets.Application.UseCases.GetTicketById;
 
-public sealed class GetTicketByIdUseCase(ITicketRepository ticketRepository)
+public sealed class GetTicketByIdUseCase(ITicketsUnitOfWork unitOfWork)
 {
     public async Task<TicketDto> HandleAsync(
         GetTicketByIdQuery query,
@@ -13,7 +13,7 @@ public sealed class GetTicketByIdUseCase(ITicketRepository ticketRepository)
     {
         ArgumentNullException.ThrowIfNull(query);
 
-        var ticket = await ticketRepository.GetByIdAsync(query.TicketId, cancellationToken)
+        var ticket = await unitOfWork.GetTicketAsync(query.TicketId, cancellationToken)
             ?? throw new TicketNotFoundException(query.TicketId);
 
         return ticket.ToDto();

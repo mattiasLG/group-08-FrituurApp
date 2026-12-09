@@ -6,6 +6,12 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Remove="Domain/**/*.cs;Application/**/*.cs;Exceptions/**/*.cs" />
+        <ProjectReference Include="Domain/FrituurApp.Shared.Domain.csproj" />
+        <ProjectReference Include="Application/FrituurApp.Shared.Application.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
         <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
         <PackageReference Include="Optional.net" Version="4.0.0" />
         <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.7" />

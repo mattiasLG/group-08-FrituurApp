@@ -2,7 +2,6 @@ using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
-using FrituurApp.Shared.Logging;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using Microsoft.Extensions.Logging;
 
@@ -20,7 +19,7 @@ public sealed record AddItemInput(
 );
 
 public sealed class AddItem(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<AddItem> logger
 ) : IUseCase<AddItemInput, Guid>
 {
@@ -55,8 +54,8 @@ public sealed class AddItem(
             input.IsAvailable
         );
 
-        await uow.Save<IItemRepository>(item);
-        await uow.Do();
+        await uow.SaveItemAsync(item);
+        await uow.SaveChangesAsync();
 
         logger.LogInformation("Item added to repo");
 

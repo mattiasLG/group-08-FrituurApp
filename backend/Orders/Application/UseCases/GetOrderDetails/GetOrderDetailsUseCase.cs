@@ -1,10 +1,10 @@
 using FrituurApp.Orders.Application.DTOs;
-using FrituurApp.Orders.Domain.Repositories;
+using FrituurApp.Orders.Application.Ports;
 
 namespace FrituurApp.Orders.Application.UseCases.GetOrderDetails;
 
 public sealed class GetOrderDetailsUseCase(
-    IOrderRepository orderRepository)
+    IOrdersUnitOfWork unitOfWork)
 {
     public async Task<OrderDetailsDto> HandleAsync(
         GetOrderDetailsQuery query,
@@ -12,7 +12,7 @@ public sealed class GetOrderDetailsUseCase(
     {
         ArgumentNullException.ThrowIfNull(query);
 
-        var order = await orderRepository.GetByIdAsync(
+        var order = await unitOfWork.GetOrderAsync(
             query.OrderId,
             cancellationToken);
 

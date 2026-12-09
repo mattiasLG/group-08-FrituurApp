@@ -1,10 +1,10 @@
 using FrituurApp.Orders.Application.DTOs;
-using FrituurApp.Orders.Domain.Repositories;
+using FrituurApp.Orders.Application.Ports;
 
 namespace FrituurApp.Orders.Application.UseCases.UpdateOrderStatus;
 
 public sealed class UpdateOrderStatusUseCase(
-    IOrderRepository orderRepository)
+    IOrdersUnitOfWork unitOfWork)
 {
     public async Task<OrderStatusDto> HandleAsync(
         UpdateOrderStatusCommand command,
@@ -12,7 +12,7 @@ public sealed class UpdateOrderStatusUseCase(
     {
         ArgumentNullException.ThrowIfNull(command);
 
-        var order = await orderRepository.GetByIdAsync(
+        var order = await unitOfWork.GetOrderAsync(
             command.OrderId,
             cancellationToken);
 
@@ -24,7 +24,7 @@ public sealed class UpdateOrderStatusUseCase(
 
         order.SetOrderStatus(command.NewStatus);
 
-        await orderRepository.UpdateAsync(order, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return new OrderStatusDto(order.Id, order.Status);
     }

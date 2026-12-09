@@ -6,7 +6,7 @@ using FrituurApp.Tickets.Application.UseCases.OpenTicket;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace FrituurApp.Tickets.Application;
+namespace FrituurApp.Tickets.Main;
 
 public static class DependencyInjection
 {

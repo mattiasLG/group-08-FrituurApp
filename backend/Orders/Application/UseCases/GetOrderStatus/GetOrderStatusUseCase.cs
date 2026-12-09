@@ -1,15 +1,15 @@
 using FrituurApp.Orders.Application.DTOs;
-using FrituurApp.Orders.Domain.Repositories;
+using FrituurApp.Orders.Application.Ports;
 
 namespace FrituurApp.Orders.Application.UseCases.GetOrderStatus;
 
-public sealed class GetOrderStatusUseCase(IOrderRepository orderRepository)
+public sealed class GetOrderStatusUseCase(IOrdersUnitOfWork unitOfWork)
 {
     public async Task<OrderStatusDto> HandleAsync(
         GetOrderStatusQuery query,
         CancellationToken cancellationToken = default)
     {
-        var order = await orderRepository.GetByIdAsync(
+        var order = await unitOfWork.GetOrderAsync(
             query.OrderId,
             cancellationToken);
 

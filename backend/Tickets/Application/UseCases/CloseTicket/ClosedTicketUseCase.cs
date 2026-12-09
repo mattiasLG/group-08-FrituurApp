@@ -4,12 +4,11 @@ using FrituurApp.Tickets.Application.Exceptions;
 using FrituurApp.Tickets.Application.Ports;
 using FrituurApp.Tickets.Domain.Enums;
 using FrituurApp.Tickets.Domain.Exceptions;
-using FrituurApp.Tickets.Domain.Repositories;
 
 namespace FrituurApp.Tickets.Application.UseCases.CloseTicket;
 
 public sealed class CloseTicketUseCase(
-    ITicketRepository ticketRepository,
+    ITicketsUnitOfWork unitOfWork,
     ITicketStatusPublisher statusPublisher,
     TimeProvider timeProvider
 )
@@ -22,7 +21,7 @@ public sealed class CloseTicketUseCase(
         ArgumentNullException.ThrowIfNull(command);
 
         var ticket =
-            await ticketRepository.GetByIdAsync(command.TicketId, cancellationToken)
+            await unitOfWork.GetTicketAsync(command.TicketId, cancellationToken)
             ?? throw new TicketNotFoundException(command.TicketId);
 
         if (ticket.Status == TicketStatus.Done)
@@ -44,7 +43,7 @@ public sealed class CloseTicketUseCase(
             throw new TicketConflictException(exception.Message);
         }
 
-        await ticketRepository.UpdateAsync(ticket, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         await statusPublisher.PublishStatusChangesAsync(ticket, cancellationToken);
 
         return ticket.ToDto();

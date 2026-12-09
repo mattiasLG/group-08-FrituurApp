@@ -2,11 +2,11 @@ using FrituurApp.Tickets.Application.Common;
 using FrituurApp.Tickets.Application.DTOs;
 using FrituurApp.Tickets.Application.Exceptions;
 using FrituurApp.Tickets.Domain.Enums;
-using FrituurApp.Tickets.Domain.Repositories;
+using FrituurApp.Tickets.Application.Ports;
 
 namespace FrituurApp.Tickets.Application.UseCases.GetActiveTickets;
 
-public sealed class GetActiveTicketsUseCase(ITicketRepository ticketRepository)
+public sealed class GetActiveTicketsUseCase(ITicketsUnitOfWork unitOfWork)
 {
     private static readonly TicketStatus[] ActiveStatuses =
     [
@@ -21,7 +21,7 @@ public sealed class GetActiveTicketsUseCase(ITicketRepository ticketRepository)
     {
         ArgumentNullException.ThrowIfNull(query);
 
-        var tickets = await ticketRepository.GetByStatusesAsync(ActiveStatuses, cancellationToken);
+        var tickets = await unitOfWork.GetTicketsAsync(ActiveStatuses, cancellationToken);
 
         return tickets.Select(ticket => ticket.ToDto()).ToList();
     }

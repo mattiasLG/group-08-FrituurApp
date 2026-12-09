@@ -1,4 +1,3 @@
-using FrituurApp.Tickets.Application;
 using FrituurApp.Tickets.Infrastructure;
 using FrituurApp.Tickets.Infrastructure.Endpoints;
 using FrituurApp.Tickets.Infrastructure.Persistence;

@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Builder;
 using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
-using Microsoft.Extensions.Logging;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Seeders;
 using Microsoft.EntityFrameworkCore;
 using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
@@ -40,25 +39,7 @@ public static class EFCoreServices
     )
     {
         return services
-            .AddScoped<IUnitOfWork, EntityFrameworkUoW>(sp =>
-            {
-                ILogger<EntityFrameworkUoW> logger =
-                    sp.GetRequiredService<ILogger<EntityFrameworkUoW>>();
-
-                InventoryDomainDbContext context =
-                    sp.GetRequiredService<InventoryDomainDbContext>();
-
-                EntityFrameworkUoW uow = new (
-                    context,
-                    logger
-                );
-
-                uow.RegisterRepository(
-                    sp.GetRequiredService<IItemRepository>()
-                );
-
-                return uow;
-            });
+            .AddScoped<IInventoryUnitOfWork, EntityFrameworkUoW>();
     }
 
     private static IServiceCollection AddSeeders(

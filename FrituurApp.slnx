@@ -3,6 +3,9 @@
         <Project Path="backend/Communication/FrituurApp.Communication.csproj" />
         <Project Path="backend/Main/FrituurApp.Main.csproj" />
         <Project Path="backend/Shared/FrituurApp.Shared.csproj" />
+        <Project Path="backend/Shared/Domain/FrituurApp.Shared.Domain.csproj" />
+        <Project Path="backend/Shared/Application/FrituurApp.Shared.Application.csproj" />
+        <Project Path="backend/FrituurApp.Backend.Tests/FrituurApp.Backend.Tests.csproj" />
     </Folder>
 
     <Folder Name="/Backend/Inventory/">

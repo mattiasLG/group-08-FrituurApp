@@ -2,6 +2,6 @@ namespace FrituurApp.Shared.Domain.DomainEvents;
 
 public interface IDomainEvent
 {
-    string FQDN { get; }
+    string FQDN => GetType().FullName ?? GetType().Name;
     DateTime OccurredOn { get; }
 }
