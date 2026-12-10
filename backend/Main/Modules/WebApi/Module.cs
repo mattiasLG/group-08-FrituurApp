@@ -16,7 +16,6 @@ public static class WebApiModule
     )
     {
         services.AddControllers()
-            .AddApplicationPart(typeof(PlaceOrderController).Assembly)
             .AddApplicationPart(typeof(PaymentController).Assembly);
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
