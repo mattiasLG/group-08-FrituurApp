@@ -4,6 +4,7 @@
     <ItemGroup>
         <ProjectReference Include="../Inventory/Main/FrituurApp.Inventory.Main.csproj" />
         <ProjectReference Include="../Orders/Main/FrituurApp.Orders.Main.csproj" />
+        <ProjectReference Include="../Payments/Main/FrituurApp.Payments.Main.csproj" />
         <ProjectReference Include="../Tickets/Main/FrituurApp.Tickets.Main.csproj" />
     </ItemGroup>
 
