@@ -1,10 +1,12 @@
 using FrituurApp.Orders.Application.Contracts.Data;
+using FrituurApp.Orders.Application.Contracts.Ports;
 using FrituurApp.Orders.Application.Orders;
 using FrituurApp.Orders.Domain.Orders;
 using FrituurApp.Orders.Infrastructure;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration.Vendors;
+using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Queries;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Repositories;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
@@ -77,8 +79,8 @@ public static class EFCoreServices
         this IServiceCollection services
     )
     {
-        services.AddScoped<IUseCase<GetAllOrdersInput,IReadOnlyList<OrderData>>, GetAllOrders>();
-        services.AddScoped<IUseCase<GetOrderByIdInput, OrderData>, GetOrderById>();
+        services.AddScoped<IGetAllOrders, GetAllOrdersQuery>();
+        services.AddScoped<IGetOrderById, GetOrderByIdQuery>();
         return services;
     }
     

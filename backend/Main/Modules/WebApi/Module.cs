@@ -72,7 +72,7 @@ public static class WebApiModule
         app.MapHealthChecks("/health");
         app.AddInventoryRoutes();
         app.AddOrderRoutes();
-        app.MapTicketsModule();
+        // app.MapTicketsModule();
 
         return app;
         }

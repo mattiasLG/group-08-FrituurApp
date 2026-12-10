@@ -1,5 +1,4 @@
 using FrituurApp.Inventory.Main.Modules.Application;
-using FrituurApp.Orders.Application;
 using FrituurApp.Orders.Main.Modules.Application;
 
 namespace FrituurApp.Main.Modules.Application;
@@ -14,5 +13,19 @@ public static class ApplicationModule
         services.AddOrdersApplicationModule();
 
         return services;
+    }
+
+    public static void PrintAllDependecies(
+        this WebApplicationBuilder  builder
+    )
+    {
+        foreach (var service in builder.Services)
+        {
+            Console.WriteLine(
+                $"Service: {service.ServiceType.FullName} | " +
+                $"Implementation: {service.ImplementationType?.FullName} | " +
+                $"Lifetime: {service.Lifetime}"
+            );
+        }
     }
 }

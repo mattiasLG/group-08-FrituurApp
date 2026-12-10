@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Queries;
 
-public sealed class GetOrderById(
+public sealed class GetOrderByIdQuery(
     OrderQueryDbContext context
 ) : IGetOrderById
 {

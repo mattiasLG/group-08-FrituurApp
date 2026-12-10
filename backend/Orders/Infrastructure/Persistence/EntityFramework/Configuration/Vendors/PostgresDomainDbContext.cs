@@ -22,9 +22,9 @@ public sealed class PostgresDomainDbContext(
 
     private string BuildConnectionString()
     {
-        string connectionString = configuration.GetValue<string>("Database:ConnectionString")!;
-        string username = configuration.GetValue<string>("Database:Username")!;
-        string password = configuration.GetValue<string>("Database:Password")!;
+        string connectionString = configuration.GetValue<string>("Orders:Database:ConnectionString")!;
+        string username = configuration.GetValue<string>("Orders:Database:Username")!;
+        string password = configuration.GetValue<string>("Orders:Database:Password")!;
 
         return connectionString.Replace("{username}", username).Replace("{password}", password);
     }

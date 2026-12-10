@@ -17,17 +17,17 @@ public static class ModuleExtensions
                 .AddApplicationModule(configuration)
                 .AddDomainEventModule(configuration)
                 .AddEFCoreModule(configuration)
-                .AddWebApiModule(configuration)
-                .AddTicketsModule(configuration);
+                .AddWebApiModule(configuration);
+                // .AddTicketsModule(configuration);
     }
 
     public static async Task<WebApplication> UseModules(this WebApplication app)
     {
         await app.UseEFCoreModule();
-        if (app.Environment.IsDevelopment())
-        {
-            await app.Services.MigrateTicketsDatabaseAsync();
-        }
+        // if (app.Environment.IsDevelopment())
+        // {
+        //     await app.Services.MigrateTicketsDatabaseAsync();
+        // }
         
         app.UseWebApiModule();
         
