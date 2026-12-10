@@ -15,8 +15,8 @@ public static class WebApiModule
         IConfiguration configuration
     )
     {
-        services.AddControllers()
-            .AddApplicationPart(typeof(PaymentController).Assembly);
+        services.AddControllers();
+            // .AddApplicationPart(typeof(PaymentController).Assembly);
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();

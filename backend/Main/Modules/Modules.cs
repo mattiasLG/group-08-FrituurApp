@@ -19,8 +19,9 @@ public static class ModuleExtensions
                 .AddDomainEventModule(configuration)
                 .AddEFCoreModule(configuration)
                 .AddWebApiModule(configuration)
-                .AddPaymentsModule(configuration)
-                .AddTicketsModule(configuration);
+                // .AddPaymentsModule(configuration)
+                // .AddTicketsModule(configuration)
+                ;
     }
 
     public static async Task<WebApplication> UseModules(this WebApplication app)
@@ -28,8 +29,8 @@ public static class ModuleExtensions
         await app.UseEFCoreModule();
         if (app.Environment.IsDevelopment())
         {
-            await app.Services.MigratePaymentsDatabaseAsync();
-            await app.Services.MigrateTicketsDatabaseAsync();
+            // await app.Services.MigratePaymentsDatabaseAsync();
+            // await app.Services.MigrateTicketsDatabaseAsync();
         }
         
         app.UseWebApiModule();
