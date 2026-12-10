@@ -2,6 +2,7 @@ using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using Microsoft.Extensions.Logging;
 using FrituurApp.Shared.Exceptions;
+using FrituurApp.Inventory.Application.Contracts.Ports;
 
 namespace FrituurApp.Inventory.Application.Items;
 
@@ -10,7 +11,7 @@ public sealed record DeleteItemInput(
 );
 
 public sealed class DeleteItem(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<DeleteItem> logger
 ) : IUseCase<DeleteItemInput>
 {

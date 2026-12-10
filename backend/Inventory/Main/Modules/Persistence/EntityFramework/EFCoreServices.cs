@@ -14,6 +14,7 @@ using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Repositori
 using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Inventory.Application.Items;
 using FrituurApp.Inventory.Application.Contracts.Data;
+using FrituurApp.Inventory.Application.Contracts.Ports;
 
 
 namespace FrituurApp.Inventory.Main.Modules.Persistence.EntityFramework;
@@ -39,7 +40,7 @@ public static class EFCoreServices
     )
     {
         return services
-            .AddScoped<IUnitOfWork, EntityFrameworkUoW>(sp =>
+            .AddScoped<IInventoryUnitOfWork, EntityFrameworkUoW>(sp =>
             {
                 ILogger<EntityFrameworkUoW> logger =
                     sp.GetRequiredService<ILogger<EntityFrameworkUoW>>();

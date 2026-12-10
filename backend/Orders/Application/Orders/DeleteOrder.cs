@@ -1,3 +1,4 @@
+using FrituurApp.Orders.Application.Contracts.Data;
 using FrituurApp.Orders.Domain.Orders;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Shared.Exceptions;
@@ -10,7 +11,7 @@ public sealed record DeleteOrderInput(
 );
 
 public sealed class DeleteOrder(
-    IUnitOfWork uow,
+    IOrdersUnitOfWork uow,
     ILogger<DeleteOrder> logger
 ) : IUseCase<DeleteOrderInput>
 {

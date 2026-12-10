@@ -1,3 +1,4 @@
+using FrituurApp.Orders.Application.Contracts.Data;
 using FrituurApp.Orders.Domain.Orders;
 using FrituurApp.Orders.Domain.Orders.ValueObjects;
 using FrituurApp.Shared.Application.Contracts.Ports;
@@ -24,7 +25,7 @@ public sealed record UpdateOrderItemInput(
 );
 
 public sealed class UpdateOrder(
-    IUnitOfWork uow,
+    IOrdersUnitOfWork uow,
     ILogger<UpdateOrder> logger
 ) : IUseCase<UpdateOrderInput, Guid>
 {

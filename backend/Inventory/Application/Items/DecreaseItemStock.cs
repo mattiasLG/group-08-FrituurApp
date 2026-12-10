@@ -1,3 +1,4 @@
+using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Shared.Exceptions;
@@ -11,7 +12,7 @@ public sealed record DecreaseItemStockInput(
 );
 
 public sealed class DecreaseItemStock(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<DecreaseItemStock> logger
 ) : IUseCase<DecreaseItemStockInput>
 {

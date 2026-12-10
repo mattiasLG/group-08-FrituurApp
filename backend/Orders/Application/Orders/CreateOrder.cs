@@ -1,3 +1,4 @@
+using FrituurApp.Orders.Application.Contracts.Data;
 using FrituurApp.Orders.Domain.Orders;
 using FrituurApp.Orders.Domain.Orders.ValueObjects;
 using FrituurApp.Shared.Application.Contracts.Ports;
@@ -22,7 +23,7 @@ public sealed record CreateOrderItemInput(
 );
 
 public sealed class CreateOrder(
-    IUnitOfWork uow,
+    IOrdersUnitOfWork uow,
     ILogger<CreateOrder> logger
 ) : IUseCase<CreateOrderInput, Guid>
 {

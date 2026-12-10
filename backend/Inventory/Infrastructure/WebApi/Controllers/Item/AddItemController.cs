@@ -20,9 +20,16 @@ public static class AddItemController
     )
     {
         AddItemInput input = new(
-            request.Body.Name,
-            request.Body.Description,
-            request.Body.Ingredients,
+            new AddItemEnglish(
+                request.Body.English.Name,
+                request.Body.English.Description,
+                request.Body.English.Ingredients
+            ),
+            new AddItemDutch(
+                request.Body.Dutch.Name,
+                request.Body.Dutch.Description,
+                request.Body.Dutch.Ingredients
+            ),
             request.Body.Price,
             request.Body.StockQuantity,
             request.Body.LowStockThreshold,
@@ -38,12 +45,23 @@ public static class AddItemController
 
 public record AddItemBody
 (
-    [Required] IReadOnlyDictionary<string, string> Name,
-    [Required] IReadOnlyDictionary<string, string> Description,
-    [Required] IReadOnlyDictionary<string, string> Ingredients,
+    [Required] AddItemEnglishBody English,
+    [Required] AddItemDutchBody Dutch,
     [Required] decimal Price,
     [Required] int StockQuantity,
     [Required] int LowStockThreshold,
     [Required] bool IsAvailable,
     [Required] IReadOnlyList<string> Allergens
+);
+
+public record AddItemEnglishBody(
+    [Required] string Name,
+    [Required] string Description,
+    [Required] string Ingredients
+);
+
+public record AddItemDutchBody(
+    [Required] string Name,
+    [Required] string Description,
+    [Required] string Ingredients
 );

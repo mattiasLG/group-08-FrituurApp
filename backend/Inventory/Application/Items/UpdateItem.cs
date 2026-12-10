@@ -10,11 +10,11 @@ using Microsoft.Extensions.Logging;
 namespace FrituurApp.Inventory.Application.Items;
 
 
+
 public sealed record UpdateItemInput(
     Guid Id,
-    IReadOnlyDictionary<string, string>? Name = null,
-    IReadOnlyDictionary<string, string>? Description = null,
-    IReadOnlyDictionary<string, string>? Ingredients = null,
+    UpdateItemEnglish? English = null,
+    UpdateItemDutch? Dutch = null,
     decimal? Price = null,
     int? StockQuantity = null,
     int? LowStockThreshold = null,
@@ -22,8 +22,20 @@ public sealed record UpdateItemInput(
     IReadOnlyList<string>? Allergens = null
 );
 
+public record UpdateItemEnglish(
+    string Name,
+    string Description,
+    string Ingredients
+);
+
+public record UpdateItemDutch(
+    string Name,
+    string Description,
+    string Ingredients
+);
+
 public sealed class UpdateItem(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<UpdateItem> logger
 ) : IUseCase<UpdateItemInput, Guid>
 {
@@ -40,18 +52,50 @@ public sealed class UpdateItem(
                 $"Item with ID {input.Id} not found."
             ));
 
-        // Update localized text.
-        LocalizedText? name = input.Name is not null
-            ? LocalizedText.Create(input.Name)
-            : null;
+        // Update localized name.
+        LocalizedText? name = null;
+        if (input.English is not null || input.Dutch is not null)
+        {
+            Dictionary<Language, string> translations = new();
 
-        LocalizedText? description = input.Description is not null
-            ? LocalizedText.Create(input.Description)
-            : null;
+            if (input.English is not null)
+                translations.Add(Language.En, input.English.Name);
 
-        LocalizedText? ingredients = input.Ingredients is not null
-            ? LocalizedText.Create(input.Ingredients)
-            : null;
+            if (input.Dutch is not null)
+                translations.Add(Language.Nl, input.Dutch.Name);
+
+            name = LocalizedText.Create(translations);
+        }
+
+        // Update localized description.
+        LocalizedText? description = null;
+        if (input.English is not null || input.Dutch is not null)
+        {
+            Dictionary<Language, string> translations = new();
+
+            if (input.English is not null)
+                translations.Add(Language.En, input.English.Description);
+
+            if (input.Dutch is not null)
+                translations.Add(Language.Nl, input.Dutch.Description);
+
+            description = LocalizedText.Create(translations);
+        }
+
+        // Update localized ingredients.
+        LocalizedText? ingredients = null;
+        if (input.English is not null || input.Dutch is not null)
+        {
+            Dictionary<Language, string> translations = new();
+
+            if (input.English is not null)
+                translations.Add(Language.En, input.English.Ingredients);
+
+            if (input.Dutch is not null)
+                translations.Add(Language.Nl, input.Dutch.Ingredients);
+
+            ingredients = LocalizedText.Create(translations);
+        }
 
         // Update price.
         Price? price = input.Price.HasValue
@@ -94,6 +138,6 @@ public sealed class UpdateItem(
             item.Id
         );
 
-        return input.Id;
+        return item.Id.Value;
     }
 }
