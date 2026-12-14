@@ -1,9 +1,7 @@
 using FrituurApp.Main.Modules.Application;
-using FrituurApp.Main.Modules.Messaging.DomainEvents;
+using FrituurApp.Main.Modules.Messaging;
 using FrituurApp.Main.Modules.Persistence.EntityFramework;
 using FrituurApp.Main.Modules.WebApi;
-using FrituurApp.Payments.Main;
-using FrituurApp.Tickets.Main;
 
 namespace FrituurApp.Main.Modules;
 
@@ -16,12 +14,8 @@ public static class ModuleExtensions
     {
         return services
                 .AddApplicationModule(configuration)
-                .AddDomainEventModule(configuration)
                 .AddEFCoreModule(configuration)
-                .AddWebApiModule(configuration)
-                // .AddPaymentsModule(configuration)
-                // .AddTicketsModule(configuration)
-                ;
+                .AddWebApiModule(configuration);
     }
 
     public static async Task<WebApplication> UseModules(this WebApplication app)
@@ -35,6 +29,17 @@ public static class ModuleExtensions
         
         app.UseWebApiModule();
         
+        
         return app;
+    }
+
+    public static WebApplicationBuilder AddModules(
+        this WebApplicationBuilder builder,
+        IConfiguration configuration)
+    {
+        builder.Services.AddModules(configuration);
+        builder.Host.AddWolverineModule();
+
+        return builder;
     }
 }

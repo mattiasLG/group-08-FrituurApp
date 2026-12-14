@@ -1,13 +1,13 @@
-using FrituurApp.Shared.Application.Contracts.Ports;
-using FrituurApp.Shared.Domain.DomainEvents;
-using FrituurApp.Shared.Logging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using FrituurApp.Shared.Domain.DomainEvents;
+using FrituurApp.Shared.Logging;
+using FrituurApp.Shared.Application.Contracts.Ports;
 
-namespace Simplifyme.Taskly.Infrastructure.Messaging.DomainEvents;
-public sealed class PolicyDomainEventListenerWithDI(
+namespace FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
+public abstract class GenericPolicyDomainEventListenerWithDI(
     IServiceProvider serviceProvider,
-    ILogger<PolicyDomainEventListenerWithDI> logger
+    ILogger<GenericPolicyDomainEventListenerWithDI> logger
 ) : IDomainEventListener
 {
     private readonly IReadOnlyDictionary<Type, List<Type>> _policiesByDomainEventType

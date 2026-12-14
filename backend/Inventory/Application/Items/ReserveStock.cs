@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Application.Items;
 
-public sealed record CheckIfEnoughStockInput(
+public sealed record ReserveStockInput(
     Guid OrderId,
     IReadOnlyList<ItemInput> Items
 );
@@ -20,9 +20,9 @@ public sealed record ItemInput(
 public sealed class ReserveStock(
     IInventoryUnitOfWork uow,
     ILogger<UpdateItem> logger
-) : IUseCase<CheckIfEnoughStockInput>
+) : IUseCase<ReserveStockInput>
 {
-    public async Task Execute(CheckIfEnoughStockInput input)
+    public async Task Execute(ReserveStockInput input)
     {
 
         logger.LogInformation("Checking if there is enough stock for an order");

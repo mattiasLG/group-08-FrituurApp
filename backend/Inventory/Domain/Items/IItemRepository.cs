@@ -4,5 +4,5 @@ namespace FrituurApp.Inventory.Domain.Items;
 
 public interface IItemRepository : IRepository<Item, ItemId>
 {
-    public IReadOnlyList<Item> GetAllItems(IReadOnlyList<ItemId> ids);
+    public Task<IReadOnlyList<Item>> GetAllItemsAsync(IReadOnlyList<ItemId> ids);
 }

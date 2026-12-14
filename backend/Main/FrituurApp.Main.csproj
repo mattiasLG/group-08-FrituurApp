@@ -6,6 +6,7 @@
         <ProjectReference Include="../Orders/Main/FrituurApp.Orders.Main.csproj" />
         <ProjectReference Include="../Payments/Main/FrituurApp.Payments.Main.csproj" />
         <ProjectReference Include="../Tickets/Main/FrituurApp.Tickets.Main.csproj" />
+        <ProjectReference Include="..\Communication\FrituurApp.Communication.csproj" />
     </ItemGroup>
 
     <PropertyGroup>
@@ -25,6 +26,7 @@
         <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.7" />
         <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.1" />
+        <PackageReference Include="WolverineFx.RuntimeCompilation" Version="7.1.1" />
     </ItemGroup>
 
 </Project>

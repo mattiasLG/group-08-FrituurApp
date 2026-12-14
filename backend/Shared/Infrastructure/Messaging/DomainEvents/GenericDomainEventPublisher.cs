@@ -1,12 +1,12 @@
+using Microsoft.Extensions.Logging;
 using FrituurApp.Shared.Domain.DomainEvents;
 using FrituurApp.Shared.Logging;
-using Microsoft.Extensions.Logging;
 
-namespace FrituurApp.Inventory.Infrastructure.Messeging.DomainEventPublisher;
+namespace FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
 
-public sealed class DomainEventPublisher(
+public abstract class GenericDomainEventPublisher(
     IList<IDomainEventListener> listeners,
-    ILogger<DomainEventPublisher> logger
+    ILogger<GenericDomainEventPublisher> logger
 ) : IDomainEventPublisher
 {
     public async Task Publish(IDomainEvent domainEvent)
