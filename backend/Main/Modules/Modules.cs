@@ -1,6 +1,7 @@
 using FrituurApp.Main.Modules.Application;
 using FrituurApp.Main.Modules.ExternalServices;
 using FrituurApp.Main.Modules.Messaging.DomainEvents;
+using FrituurApp.Main.Modules.Messaging.IntegrationEvents;
 using FrituurApp.Main.Modules.Persistence.EntityFramework;
 using FrituurApp.Main.Modules.WebApi;
 
@@ -16,6 +17,7 @@ public static class ModuleExtensions
         return services
             .AddApplicationModule(configuration)
             .AddDomainEventModule(configuration)
+            .AddIntegrationEventModule(configuration)
             .AddEFCoreModule(configuration)
             .AddExternalServicesModule(configuration)
             .AddWebApiModule(configuration);

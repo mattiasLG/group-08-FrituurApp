@@ -1,6 +1,4 @@
 using FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
-using FrituurApp.Tickets.Application.Contracts.Ports;
-using FrituurApp.Tickets.Infrastructure.Messaging;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,8 +11,6 @@ public static class DomainEventModule
         IConfiguration _configuration
     )
     {
-        return services
-            .AddDomainEventServices()
-            .AddScoped<ITicketStatusPublisher, LoggingTicketStatusPublisher>();
+        return services.AddDomainEventServices();
     }
 }

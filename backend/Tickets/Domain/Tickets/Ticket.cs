@@ -1,31 +1,27 @@
-using FrituurApp.Tickets.Domain.Tickets.Events;
-using FrituurApp.Tickets.Domain.Tickets.ValueObjects;
 using FrituurApp.Shared.Domain;
-
+using FrituurApp.Tickets.Domain.Tickets.Events;
 
 namespace FrituurApp.Tickets.Domain.Tickets;
 
+/// <summary>A paid order as the kitchen sees it: Waiting → Preparing → Done.</summary>
 public sealed class Ticket : AggregateRoot<TicketId>
 {
-    private readonly List<TicketItem> _items = new();
+    private readonly List<TicketItem> _items = [];
+    public IReadOnlyList<TicketItem> Items => _items.AsReadOnly();
 
     public Guid OrderId { get; private set; }
     public Guid PaymentId { get; private set; }
-
     public int OrderNumber { get; private set; }
-
-    public IReadOnlyList<TicketItem> Items => _items.AsReadOnly();
-
     public TicketStatus Status { get; private set; }
     public DateTime CreatedAtUtc { get; private set; }
     public DateTime? StartedAtUtc { get; private set; }
     public DateTime? CompletedAtUtc { get; private set; }
 
+    /// <summary>Raised on every status change; clients send it back to detect stale screens.</summary>
     public int Version { get; private set; }
 
-    private Ticket()
-    {
-    }
+    // Required by EF Core
+    private Ticket() { }
 
     private Ticket(TicketId id) : base(id) { }
 
@@ -38,65 +34,54 @@ public sealed class Ticket : AggregateRoot<TicketId>
     {
         ArgumentNullException.ThrowIfNull(items);
 
-        if (orderId == Guid.Empty)
-            throw new TicketDomainException("A ticket needs an order id.");
+        List<TicketItem> ticketItems = items.ToList();
 
-        if (paymentId == Guid.Empty)
-            throw new TicketDomainException("A ticket needs a payment id.");
+        TicketAsserts.EnsureValidOrder(orderId, paymentId, orderNumber);
+        TicketAsserts.EnsureHasItems(ticketItems);
+        TicketAsserts.EnsureUniqueLineNumbers(ticketItems);
 
-        if (orderNumber <= 0)
-            throw new TicketDomainException("The order number must be positive.");
-
-        var itemList = items.ToList();
-
-        if (itemList.Count == 0)
-            throw new TicketDomainException("A ticket must contain at least one item.");
-
-        if (itemList.Select(item => item.LineNumber).Distinct().Count() != itemList.Count)
-            throw new TicketDomainException("Line numbers must be unique within a ticket.");
-
-        var ticket = new Ticket(EntityId.New<TicketId>())
+        Ticket ticket = new(EntityId.New<TicketId>())
         {
             OrderId = orderId,
             PaymentId = paymentId,
             OrderNumber = orderNumber,
             Status = TicketStatus.Waiting,
-            CreatedAtUtc = EnsureUtc(createdAtUtc),
+            CreatedAtUtc = TicketAsserts.EnsureUtc(createdAtUtc),
             Version = 0
         };
 
-        ticket._items.AddRange(itemList.OrderBy(item => item.LineNumber));
+        ticket._items.AddRange(ticketItems.OrderBy(item => item.LineNumber));
         ticket.RaiseDomainEvent(new TicketCreated(ticket.Id, ticket.OrderId));
 
         return ticket;
     }
 
+    /// <summary>Starts preparing. Returns false when the ticket was already being prepared.</summary>
     public bool Open(DateTime nowUtc)
     {
         if (Status == TicketStatus.Preparing)
             return false;
 
-        if (Status == TicketStatus.Done)
-            throw new TicketDomainException("A finished ticket cannot be opened again.");
+        TicketAsserts.EnsureCanBeOpened(Status);
 
         Status = TicketStatus.Preparing;
-        StartedAtUtc = EnsureUtc(nowUtc);
+        StartedAtUtc = TicketAsserts.EnsureUtc(nowUtc);
         Version++;
 
         RaiseDomainEvent(new TicketStatusChanged(Id, OrderId, Status, Version));
         return true;
     }
 
+    /// <summary>Finishes the ticket. Returns false when the ticket was already done.</summary>
     public bool Close(DateTime nowUtc)
     {
         if (Status == TicketStatus.Done)
             return false;
 
-        if (Status == TicketStatus.Waiting)
-            throw new TicketDomainException("A waiting ticket must be opened before it can be closed.");
+        TicketAsserts.EnsureCanBeClosed(Status);
 
         Status = TicketStatus.Done;
-        CompletedAtUtc = EnsureUtc(nowUtc);
+        CompletedAtUtc = TicketAsserts.EnsureUtc(nowUtc);
         Version++;
 
         RaiseDomainEvent(new TicketStatusChanged(Id, OrderId, Status, Version));
@@ -105,14 +90,8 @@ public sealed class Ticket : AggregateRoot<TicketId>
 
     public override void ValidateState()
     {
-        if (OrderId == Guid.Empty || PaymentId == Guid.Empty || OrderNumber <= 0 || _items.Count == 0)
-            throw new TicketDomainException("Invalid ticket state.");
-    }
-
-    public static DateTime EnsureUtc(DateTime nowUtc)
-    {
-        if (nowUtc.Kind != DateTimeKind.Utc)
-            throw new TicketDomainException("Times must be in UTC.");
-        return nowUtc;
+        TicketAsserts.EnsureValidOrder(OrderId, PaymentId, OrderNumber);
+        TicketAsserts.EnsureHasItems(_items);
+        TicketAsserts.EnsureUniqueLineNumbers(_items);
     }
 }

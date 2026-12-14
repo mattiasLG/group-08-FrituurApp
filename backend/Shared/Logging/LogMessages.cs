@@ -65,4 +65,8 @@ public static partial class LogMessages
     [LoggerMessage(EventId = 1301, Level = LogLevel.Information,
         Message = "Ticket {TicketId} for order {OrderId} is now {Status} (version {Version}).")]
     public static partial void LogTicketStatusChanged(this ILogger logger, Guid ticketId, Guid orderId, string status, int version);
+
+    [LoggerMessage(EventId = 1302, Level = LogLevel.Information,
+        Message = "{Handler} is handling integration event {EventId}.")]
+    public static partial void LogHandlingIntegrationEvent(this ILogger logger, string handler, Guid eventId);
 }

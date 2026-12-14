@@ -4,7 +4,6 @@ using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Domain;
 using FrituurApp.Tickets.Application.Tickets;
 using FrituurApp.Tickets.Domain.Tickets;
-using FrituurApp.Tickets.Domain.Tickets.ValueObjects;
 using InventoryText = FrituurApp.Inventory.Domain.Items.ValueObjects.LocalizedText;
 
 namespace FrituurApp.Backend.Tests;

@@ -30,8 +30,8 @@ internal sealed class FakeTicketsUnitOfWork : ITicketsUnitOfWork, ITicketReposit
     public Task<Optional<Ticket>> ById(TicketId id, CancellationToken cancellationToken = default) =>
         Task.FromResult(Optional.Of(Ticket?.Id == id ? Ticket : null));
 
-    public Task<Ticket?> ByOrderId(Guid id, CancellationToken cancellationToken = default) =>
-        Task.FromResult(Ticket?.OrderId == id ? Ticket : null);
+    public Task<Optional<Ticket>> ByOrderId(Guid id, CancellationToken cancellationToken = default) =>
+        Task.FromResult(Optional.Of(Ticket?.OrderId == id ? Ticket : null));
 
     public Task<bool> Exists(TicketId id, CancellationToken cancellationToken = default) =>
         Task.FromResult(Ticket?.Id == id);

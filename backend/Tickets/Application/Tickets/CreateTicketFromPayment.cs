@@ -1,10 +1,10 @@
+using Aornis;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Shared.Exceptions;
 using FrituurApp.Shared.Logging;
 using FrituurApp.Tickets.Application.Contracts.Data;
 using FrituurApp.Tickets.Application.Contracts.Ports;
 using FrituurApp.Tickets.Domain.Tickets;
-using FrituurApp.Tickets.Domain.Tickets.ValueObjects;
 using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Tickets.Application.Tickets;
@@ -18,35 +18,23 @@ public sealed class CreateTicketFromPayment(
 {
     public async Task<TicketData> Execute(CreateTicketFromPaymentInput input, CancellationToken cancellationToken = default)
     {
-        Ticket? existing = await uow.Repo<ITicketRepository>().ByOrderId(input.OrderId, cancellationToken);
+        Optional<Ticket> existing = await uow.Repo<ITicketRepository>().ByOrderId(input.OrderId, cancellationToken);
 
-        if (existing is not null)
+        // A redelivered message for the same payment must not create a second ticket.
+        if (existing.HasValue)
         {
-            if (existing.PaymentId != input.PaymentId)
+            if (existing.Value.PaymentId != input.PaymentId)
                 throw new ConflictException($"Order '{input.OrderId}' already has a ticket for another payment.");
 
-            return existing.ToData();
+            return existing.Value.ToData();
         }
-
-        IEnumerable<TicketItem> items = input.Items.Select(item => TicketItem.Create(
-            item.LineNumber,
-            item.ProductId,
-            item.NameNl,
-            item.NameEn,
-            item.Quantity,
-            item.Portion,
-            item.Extras,
-            item.Without,
-            item.Note
-        ));
 
         Ticket ticket = Ticket.Create(
             input.OrderId,
             input.PaymentId,
             input.OrderNumber,
-            items,
-            timeProvider.GetUtcNow().UtcDateTime
-        );
+            input.Items.Select(ToTicketItem),
+            timeProvider.GetUtcNow().UtcDateTime);
 
         await uow.Save<ITicketRepository>(ticket, cancellationToken);
         await uow.Do(cancellationToken);
@@ -55,4 +43,15 @@ public sealed class CreateTicketFromPayment(
 
         return ticket.ToData();
     }
+
+    private static TicketItem ToTicketItem(CreateTicketItemInput item) => TicketItem.Create(
+        item.LineNumber,
+        item.ProductId,
+        item.NameNl,
+        item.NameEn,
+        item.Quantity,
+        item.Portion,
+        item.Extras,
+        item.Without,
+        item.Note);
 }

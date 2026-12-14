@@ -26,6 +26,9 @@ using FrituurApp.Tickets.Application.Tickets;
 using FrituurApp.Tickets.Domain.Tickets.Events;
 using FrituurApp.Tickets.Main.Modules.Application;
 using FrituurApp.Tickets.Main.Modules.Messaging.DomainEvents;
+using FrituurApp.Tickets.Main.Modules.Messaging.IntegrationEvents;
+using FrituurApp.Tickets.Infrastructure.Messaging.IntegrationEvents.Publishers;
+using Wolverine;
 using FrituurApp.Tickets.Main.Modules.Persistence.EntityFramework;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -35,7 +38,7 @@ namespace FrituurApp.Backend.Tests;
 public sealed class CompositionTests
 {
     [Fact]
-    public void MainModulesResolveUseCasesPoliciesAndScopedUnitsOfWorkWithoutConnectingToDatabase()
+    public async Task MainModulesResolveUseCasesPoliciesAndScopedUnitsOfWorkWithoutConnectingToDatabase()
     {
         IConfiguration configuration = TestConfiguration.Create();
         ServiceCollection services = new();
@@ -55,18 +58,22 @@ public sealed class CompositionTests
             .AddPaymentsExternalServicesModule(configuration)
             .AddTicketsApplicationModule(configuration)
             .AddTicketsDomainEventModule(configuration)
-            .AddTicketsEFCoreModule(configuration);
+            .AddTicketsEFCoreModule(configuration)
+            .AddTicketsIntegrationEventModule(configuration);
+
+        // Normally added once by the root Main for the whole host.
+        services.AddWolverine(options => options.ApplicationAssembly = typeof(CompositionTests).Assembly);
 
         // Normally provided by the root Main (anti-corruption layer to Inventory).
         services.AddScoped<ICatalogReader, EmptyCatalogReader>();
 
-        using ServiceProvider provider = services.BuildServiceProvider(new ServiceProviderOptions
+        await using ServiceProvider provider = services.BuildServiceProvider(new ServiceProviderOptions
         {
             ValidateScopes = true,
             ValidateOnBuild = true
         });
-        using IServiceScope first = provider.CreateScope();
-        using IServiceScope second = provider.CreateScope();
+        await using AsyncServiceScope first = provider.CreateAsyncScope();
+        await using AsyncServiceScope second = provider.CreateAsyncScope();
 
         Assert.NotNull(first.ServiceProvider.GetRequiredService<IUseCase<AddItemInput, Guid>>());
         Assert.NotNull(first.ServiceProvider.GetRequiredService<IUseCase<GetAllOrdersInput, IReadOnlyList<OrderData>>>());
@@ -76,6 +83,7 @@ public sealed class CompositionTests
 
         Assert.Single(first.ServiceProvider.GetServices<IPolicy<PaymentSucceeded>>());
         Assert.Single(first.ServiceProvider.GetServices<IPolicy<TicketStatusChanged>>());
+        Assert.IsType<WolverineTicketStatusPublisher>(first.ServiceProvider.GetRequiredService<ITicketStatusPublisher>());
 
         AssertScoped<IInventoryUnitOfWork>();
         AssertScoped<IOrdersUnitOfWork>();

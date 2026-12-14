@@ -1,5 +1,4 @@
 using FrituurApp.Tickets.Domain.Tickets;
-using FrituurApp.Tickets.Domain.Tickets.ValueObjects;
 
 namespace FrituurApp.Backend.Tests.TestDoubles;
 

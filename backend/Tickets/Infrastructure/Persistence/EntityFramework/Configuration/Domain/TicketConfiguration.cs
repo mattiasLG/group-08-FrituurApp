@@ -1,5 +1,4 @@
 using FrituurApp.Tickets.Domain.Tickets;
-using FrituurApp.Tickets.Domain.Tickets.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

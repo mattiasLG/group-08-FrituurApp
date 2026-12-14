@@ -6,6 +6,7 @@ using FrituurApp.Tickets.Domain.Tickets;
 
 namespace FrituurApp.Tickets.Application.Tickets;
 
+/// <summary>The kitchen finishes a ticket (Preparing → Done).</summary>
 public sealed class CloseTicket(
     ITicketsUnitOfWork uow,
     TimeProvider timeProvider
@@ -20,18 +21,8 @@ public sealed class CloseTicket(
         if (ticket.Status == TicketStatus.Done)
             return ticket.ToData();
 
-        if (ticket.Version != input.ExpectedVersion)
-            throw new ConflictException(
-                $"Ticket {ticket.Id.Value} has version {ticket.Version}, not {input.ExpectedVersion}.");
-
-        try
-        {
-            ticket.Close(timeProvider.GetUtcNow().UtcDateTime);
-        }
-        catch (TicketDomainException exception)
-        {
-            throw new ConflictException(exception.Message);
-        }
+        TicketGuard.EnsureExpectedVersion(ticket, input.ExpectedVersion);
+        TicketGuard.ChangeStatus(() => ticket.Close(timeProvider.GetUtcNow().UtcDateTime));
 
         await uow.Save<ITicketRepository>(ticket, cancellationToken);
         await uow.Do(cancellationToken);

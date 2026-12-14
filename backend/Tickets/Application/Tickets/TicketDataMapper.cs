@@ -1,6 +1,5 @@
 using FrituurApp.Tickets.Application.Contracts.Data;
 using FrituurApp.Tickets.Domain.Tickets;
-using FrituurApp.Tickets.Domain.Tickets.ValueObjects;
 
 namespace FrituurApp.Tickets.Application.Tickets;
 
