@@ -23,6 +23,8 @@ public sealed record StockQuantity(int Amount) : ValueObject
     {
         BaseDomainAsserts.EnsureNotNegative<InvalidItemChangedAmountException>(amount);
 
+        ItemAsserts.EnsureStockDoesNotGoNegetive(Amount, amount);
+        
         return Create(checked(Amount - amount));
     }
 }

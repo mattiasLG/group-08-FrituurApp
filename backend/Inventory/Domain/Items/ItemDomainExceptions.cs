@@ -3,9 +3,19 @@ using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Inventory.Domain.Items.DomainExceptions;
 
-public sealed class InsufficientStockException(Guid itemId, int requested, int available) : ItemDomainException($"Item {itemId}: requested {requested} but only {available} in stock.")
+public static class ItemAsserts
 {
+    public static void EnsureStockDoesNotGoNegetive(int amount, int toChange)
+    {
+        BaseDomainAsserts.EnsureNotNegative<InsufficientStockException>(amount-toChange);
+    }
+
+    public static void EnsureReservingStockDoesNotGoNegetive(StockQuantity stock, StockQuantity reserved, int toReserve)
+    {
+        BaseDomainAsserts.EnsureNotNegative<InsufficientStockToReserve>(stock.Amount-reserved.Amount-toReserve);
+    }
 }
+
 
 public class ItemDomainException(string message) : DomainException(message)
 {
@@ -49,4 +59,22 @@ public sealed class InvalidItemAllergensChoiceException: ItemDomainException
 public sealed class EmptyItemAllergensList: ItemDomainException
 {
     public EmptyItemAllergensList() : base("Empty allergens list has been passed"){}
+}
+
+public sealed class InsufficientStockException : ItemDomainException
+{
+    public InsufficientStockException(ItemId itemId, int requested, int available)
+    :base($"Item {itemId}: requested {requested} but only {available} in stock.")
+    {
+    }
+
+    public InsufficientStockException()
+    :base($"Insufficient stock")
+    {
+    }
+}
+
+public sealed class InsufficientStockToReserve: ItemDomainException
+{
+    public InsufficientStockToReserve() : base("Empty Item name Has been passed"){}
 }

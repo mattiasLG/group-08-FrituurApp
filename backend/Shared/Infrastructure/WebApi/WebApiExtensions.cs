@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace FrituurApp.Movies.Infrastructure.WebApi.Shared;
+namespace FrituurApp.Shared.Infrastructure.WebApi;
 
 public static class WebApiExtensions
 {

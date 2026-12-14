@@ -1,5 +1,4 @@
 using FrituurApp.Inventory.Application.Contracts.Ports;
-using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Shared.Application.Contracts.Ports;

@@ -1,7 +1,7 @@
 using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Shared.Domain;
 
-namespace FrituurApp.Inventory.Domain.Enums;
+namespace FrituurApp.Inventory.Domain.Items.ValueObjects;
 
 /// <summary>
 /// The 14 allergens that must be declared in the EU (Regulation 1169/2011).

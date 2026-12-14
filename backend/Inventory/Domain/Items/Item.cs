@@ -1,4 +1,3 @@
-using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Shared.Domain;
@@ -15,6 +14,7 @@ public sealed class Item : AggregateRoot<ItemId>
     public LocalizedText Ingredients { get; private set; }
     public Price Price { get; private set; }
     public StockQuantity StockQuantity { get; private set; }
+    public StockQuantity ReservedStockQuantity { get; private set; }
     public MinimumStockQuantity MinimumStockQuantity { get; private set; }
     public List<Allergen> Allergens { get; private set; }
     public bool IsAvailable { get; private set; }
@@ -38,6 +38,7 @@ public sealed class Item : AggregateRoot<ItemId>
             Ingredients,
             price,
             stockQuantity,
+            StockQuantity.Create(0),
             minimumStockQuantity,
             allergens,
             isAvailable
@@ -55,6 +56,7 @@ public sealed class Item : AggregateRoot<ItemId>
         LocalizedText ingredients,
         Price price,
         StockQuantity stockQuantity,
+        StockQuantity reservedStockQuantity,
         MinimumStockQuantity minimumStockQuantity,
         List<Allergen> allergens,
         bool isAvailable
@@ -65,6 +67,7 @@ public sealed class Item : AggregateRoot<ItemId>
         Ingredients = ingredients;
         Price = price;
         StockQuantity = stockQuantity;
+        ReservedStockQuantity = reservedStockQuantity;
         MinimumStockQuantity = minimumStockQuantity;
         Allergens = allergens;
         IsAvailable = isAvailable;
@@ -78,7 +81,7 @@ public sealed class Item : AggregateRoot<ItemId>
     public void Update(
         LocalizedText? name = null,
         LocalizedText? description = null,
-        LocalizedText? Ingredients = null,
+        LocalizedText? ingredients = null,
         Price? price = null,
         StockQuantity? stockQuantity = null,
         MinimumStockQuantity? minimumStockQuantity = null,
@@ -88,7 +91,7 @@ public sealed class Item : AggregateRoot<ItemId>
     {
         Name = name ?? Name;
         Description = description ?? Description;
-        Ingredients = Ingredients ?? Ingredients;
+        Ingredients = ingredients ?? Ingredients;
         Price = price ?? Price;
         StockQuantity = stockQuantity ?? StockQuantity;
         MinimumStockQuantity = minimumStockQuantity ?? MinimumStockQuantity;
@@ -112,6 +115,17 @@ public sealed class Item : AggregateRoot<ItemId>
         ValidateState();
     }
 
+    public void ReserveStock(int amount)
+    {
+        ItemAsserts.EnsureReservingStockDoesNotGoNegetive(StockQuantity, ReservedStockQuantity, amount);
+        ReservedStockQuantity.Increase(amount);
+    }
+
+    public bool CheckIfEnoughStock(int amount)
+    {
+        return StockQuantity.Amount-ReservedStockQuantity.Amount-amount>=0;
+    }
+
     public override void ValidateState()
     {
         BaseDomainAsserts.EnsureListNotEmpty<EmptyItemAllergensList, Allergen>(Allergens);
@@ -121,6 +135,6 @@ public sealed class Item : AggregateRoot<ItemId>
         Asserts.EnsureNotEmpty(Price);
         Asserts.EnsureNotEmpty(StockQuantity);
         Asserts.EnsureNotEmpty(MinimumStockQuantity);
-        
+
     }
 }
