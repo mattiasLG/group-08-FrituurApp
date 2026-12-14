@@ -24,6 +24,17 @@ export class MockTicketApi implements TicketApi {
     return this.changeStatus(ticket, 'Preparing', 'Done');
   }
 
+  simulateTicket(): Observable<Ticket> {
+    const index = this.tickets.length + 1;
+    const created = ticket(index, 100 + index, 0, [
+      item(1, 'Verse frietjes', 'Belgian fries', 2, { portion: 'large' }),
+      item(2, 'Dorvé cheeseburger', 'Dorvé cheeseburger', 1, { without: ['Sla'] }),
+    ]);
+
+    this.tickets = [...this.tickets, created];
+    return of(copy(created));
+  }
+
   private changeStatus(ticket: Ticket, from: TicketStatus, to: TicketStatus): Observable<Ticket> {
     const current = this.tickets.find((t) => t.id === ticket.id);
 
