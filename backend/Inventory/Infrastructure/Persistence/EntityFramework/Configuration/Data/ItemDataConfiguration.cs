@@ -49,6 +49,9 @@ public sealed class ItemDataConfiguration
 
         builder.Property(x => x.StockQuantity)
             .IsRequired();
+        
+        builder.Property(x => x.ReservedStockQuantity)
+            .IsRequired();
 
         builder.Property(x => x.MinimumStockQuantity)
             .IsRequired();

@@ -1,5 +1,6 @@
 using FrituurApp.Communication.Wolverine;
-using Microsoft.Extensions.Hosting;
+using FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents;
+using FrituurApp.Orders.Infrastructure.Messaging.IntegrationEvents;
 using Wolverine;
 
 namespace FrituurApp.Main.Modules.Messaging;
@@ -12,6 +13,8 @@ public static class MessagingModule
         return hostBuilder.UseWolverine(options =>
         {
             CommunicationConfiguration.Configure(options);
+            InventoryConfiguration.Configure(options);
+            OrdersConfiguration.Configure(options);
         });
     }
 }

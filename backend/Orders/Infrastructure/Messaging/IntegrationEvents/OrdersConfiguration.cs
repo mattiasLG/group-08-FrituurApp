@@ -1,0 +1,12 @@
+using Wolverine;
+
+namespace FrituurApp.Orders.Infrastructure.Messaging.IntegrationEvents;
+public static class OrdersConfiguration
+{
+    public static void Configure(WolverineOptions options)
+    {
+        options.Discovery.IncludeAssembly(
+            typeof(OrdersConfiguration).Assembly
+        );
+    }
+}

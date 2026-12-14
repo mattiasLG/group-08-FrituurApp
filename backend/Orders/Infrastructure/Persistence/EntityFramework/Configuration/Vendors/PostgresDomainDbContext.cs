@@ -6,17 +6,13 @@ using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration.Vendors;
 
 public sealed class PostgresDomainDbContext(
-    IServiceProvider serviceProvider,
+    PublishDomainEventsInterceptor publishDomainEventsInterceptor,
     IConfiguration configuration
 ) : OrderDomainDbContext
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        PublishDomainEventsInterceptor publishDomainEventsInterceptor = serviceProvider.GetService<PublishDomainEventsInterceptor>()!;
-        
-        if (publishDomainEventsInterceptor is not null)
-            optionsBuilder.AddInterceptors(publishDomainEventsInterceptor);
-
+        optionsBuilder.AddInterceptors(publishDomainEventsInterceptor);
         optionsBuilder.UseNpgsql(BuildConnectionString());
     }
 
@@ -26,6 +22,8 @@ public sealed class PostgresDomainDbContext(
         string username = configuration.GetValue<string>("Orders:Database:Username")!;
         string password = configuration.GetValue<string>("Orders:Database:Password")!;
 
-        return connectionString.Replace("{username}", username).Replace("{password}", password);
+        return connectionString
+            .Replace("{username}", username)
+            .Replace("{password}", password);
     }
 }

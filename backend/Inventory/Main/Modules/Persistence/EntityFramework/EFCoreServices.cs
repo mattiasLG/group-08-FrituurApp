@@ -35,30 +35,14 @@ public static class EFCoreServices
             .AddUnitOfWork();
     }
 
-        private static IServiceCollection AddUnitOfWork(
+    private static IServiceCollection AddUnitOfWork(
         this IServiceCollection services
     )
     {
-        return services
-            .AddScoped<IInventoryUnitOfWork, EntityFrameworkUoW>(sp =>
-            {
-                ILogger<EntityFrameworkUoW> logger =
-                    sp.GetRequiredService<ILogger<EntityFrameworkUoW>>();
-
-                InventoryDomainDbContext context =
-                    sp.GetRequiredService<InventoryDomainDbContext>();
-
-                EntityFrameworkUoW uow = new (
-                    context,
-                    logger
-                );
-
-                uow.RegisterRepository(
-                    sp.GetRequiredService<IItemRepository>()
-                );
-
-                return uow;
-            });
+        return services.AddScoped<
+            IInventoryUnitOfWork,
+            EntityFrameworkUoW
+        >();
     }
 
     private static IServiceCollection AddSeeders(

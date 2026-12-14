@@ -8,6 +8,7 @@ public sealed record ItemData
     public Dictionary<string, string> Ingredients { get; init; } = [];
     public decimal Price { get; init; }
     public int StockQuantity { get; init; }
+    public int ReservedStockQuantity { get; init; }
     public int MinimumStockQuantity { get; init; }
     public List<string> Allergens { get; init; } = [];
     public bool IsAvailable { get; init; }

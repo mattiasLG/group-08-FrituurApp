@@ -52,6 +52,9 @@ namespace FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Migrat
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
 
+                    b.Property<int>("ReservedStockQuantity")
+                        .HasColumnType("integer");
+
                     b.Property<int>("StockQuantity")
                         .HasColumnType("integer");
 

@@ -39,6 +39,12 @@ public sealed class ItemConfiguration : IEntityTypeConfiguration<Item>
                 x => new StockQuantity(x)
             );
 
+        builder.Property(x => x.ReservedStockQuantity)
+            .HasConversion(
+                x => x.Amount,
+                x => new StockQuantity(x)
+            );
+
         // Minimum stock quantity
         builder.Property(x => x.MinimumStockQuantity)
             .HasConversion(

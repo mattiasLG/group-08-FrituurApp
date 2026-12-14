@@ -19,6 +19,7 @@ public static class ApplicationModule{
         services.AddScoped<IUseCase<IncreaseItemStockInput>, IncreaseItemStock>();
         services.AddScoped<IUseCase<DecreaseItemStockInput>, DecreaseItemStock>();
         services.AddScoped<IUseCase<UpdateItemInput, Guid>, UpdateItem>();
+        services.AddScoped<IUseCase<ReserveStockInput>, ReserveStock>();
         services.RegisterPolicies();
         return services;
     }
