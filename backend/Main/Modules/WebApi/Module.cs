@@ -16,9 +16,8 @@ public static class WebApiModule
         IConfiguration configuration
     )
     {
-        services.AddControllers()
-            .AddApplicationPart(typeof(PlaceOrderController).Assembly)
-            .AddApplicationPart(typeof(PaymentController).Assembly);
+        services.AddControllers();
+            // .AddApplicationPart(typeof(PaymentController).Assembly);
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
@@ -77,9 +76,10 @@ public static class WebApiModule
         app.UseHttpsRedirection();
         app.MapHealthChecks("/health");
         app.AddInventoryRoutes();
-        app.MapOrdersModule();
         app.MapTicketsModule();
         app.MapAccountsModule();
+        app.AddOrderRoutes();
+        // app.MapTicketsModule();
 
         return app;
         }

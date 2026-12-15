@@ -2,6 +2,7 @@ using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Domain.ValueObjects;
 
 namespace FrituurApp.Inventory.Domain.Items;
 

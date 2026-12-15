@@ -1,5 +1,5 @@
-using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Domain.ValueObjects;
 
 namespace FrituurApp.Inventory.Domain.Items.ValueObjects;
 

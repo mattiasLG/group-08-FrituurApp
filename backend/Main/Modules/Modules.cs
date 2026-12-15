@@ -5,6 +5,7 @@ using FrituurApp.Main.Modules.Persistence.EntityFramework;
 using FrituurApp.Main.Modules.WebApi;
 using FrituurApp.Payments.Main;
 using FrituurApp.Tickets.Main;
+using Wolverine;
 
 namespace FrituurApp.Main.Modules;
 
@@ -15,14 +16,17 @@ public static class ModuleExtensions
         IConfiguration configuration
     )
     {
+        // One Wolverine message bus for the whole host; the Tickets module adds its own handlers.
+        services.AddWolverine(options => options.ServiceName = "FrituurApp");
+
         return services
                 .AddApplicationModule(configuration)
                 .AddDomainEventModule(configuration)
                 .AddEFCoreModule(configuration)
                 .AddWebApiModule(configuration)
-                .AddPaymentsModule(configuration)
-                .AddTicketsModule(configuration)
-                .AddAccountsModule(configuration);
+                // .AddPaymentsModule(configuration)
+                // .AddTicketsModule(configuration)
+                ;
     }
 
     public static async Task<WebApplication> UseModules(this WebApplication app)
@@ -30,10 +34,8 @@ public static class ModuleExtensions
         await app.UseEFCoreModule();
         if (app.Environment.IsDevelopment())
         {
-            await app.Services.MigratePaymentsDatabaseAsync();
-            await app.Services.MigrateTicketsDatabaseAsync();
-            await app.Services.MigrateAccountsDatabaseAsync();
-            await app.Services.SeedStaffAccountsAsync();
+            // await app.Services.MigratePaymentsDatabaseAsync();
+            // await app.Services.MigrateTicketsDatabaseAsync();
         }
         
         app.UseWebApiModule();

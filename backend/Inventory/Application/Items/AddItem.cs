@@ -1,17 +1,16 @@
-using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
-using FrituurApp.Shared.Logging;
 using FrituurApp.Shared.Application.Contracts.Ports;
 using Microsoft.Extensions.Logging;
+using FrituurApp.Shared.Domain.ValueObjects;
+using FrituurApp.Inventory.Application.Contracts.Ports;
 
 namespace FrituurApp.Inventory.Application.Items;
 
 public sealed record AddItemInput(
-    IReadOnlyDictionary<string, string> Name,
-    IReadOnlyDictionary<string, string> Description,
-    IReadOnlyDictionary<string, string> Ingredients,
+    AddItemEnglish English,
+    AddItemDutch Dutch,
     decimal Price,
     int StockQuantity,
     int LowStockThreshold,
@@ -19,8 +18,20 @@ public sealed record AddItemInput(
     IReadOnlyList<string> Allergens
 );
 
+public record AddItemEnglish(
+    string Name,
+    string Description,
+    string Ingredients
+);
+
+public record AddItemDutch(
+    string Name,
+    string Description,
+    string Ingredients
+);
+
 public sealed class AddItem(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<AddItem> logger
 ) : IUseCase<AddItemInput, Guid>
 {
@@ -28,9 +39,21 @@ public sealed class AddItem(
     {
         logger.LogInformation("Adding new Item to Inventory");
 
-        LocalizedText name = LocalizedText.Create(input.Name);
-        LocalizedText description = LocalizedText.Create(input.Description);
-        LocalizedText Ingredients = LocalizedText.Create(input.Ingredients);
+        LocalizedText name = LocalizedText.Create(new Dictionary<Language, string>
+        {
+            {Language.En, input.English.Name},
+            {Language.Nl, input.Dutch.Name},
+        });
+        LocalizedText description = LocalizedText.Create(new Dictionary<Language, string>
+        {
+            {Language.En, input.English.Description},
+            {Language.Nl, input.Dutch.Description},
+        });
+        LocalizedText Ingredients = LocalizedText.Create(new Dictionary<Language, string>
+        {
+            {Language.En, input.English.Ingredients},
+            {Language.Nl, input.Dutch.Ingredients},
+        });
 
         Price price = Price.Create(input.Price);
 
@@ -42,7 +65,7 @@ public sealed class AddItem(
             input.LowStockThreshold
         );
 
-        List<Allergen> allergens = [.. input.Allergens.Select(a=> Allergen.Create(a))];
+        List<Allergen> allergens = [.. input.Allergens.Select(a => Allergen.Create(a))];
 
         var item = Item.Create(
             name,

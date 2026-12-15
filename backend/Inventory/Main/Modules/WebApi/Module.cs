@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Builder;
 
 namespace FrituurApp.Inventory.Main.Modules.WebApi;
 
-public static class ApplicationModule{
+public static class WebApiModule{
     public static WebApplication AddInventoryRoutes(
         this WebApplication webApplication
     )

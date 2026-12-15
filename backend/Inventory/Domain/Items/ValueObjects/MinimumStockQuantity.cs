@@ -7,7 +7,7 @@ public sealed record MinimumStockQuantity(int Amount) : ValueObject
 {
     public static MinimumStockQuantity Create(int value=5)
     {
-        BaseDomainAsserts.EnsureNotNegative<InvalidItemPriceException>(value);
+        BaseDomainAsserts.EnsureNotNegative<InvalidPriceException>(value);
 
         return new MinimumStockQuantity(value);
     }
