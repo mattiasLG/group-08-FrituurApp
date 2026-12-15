@@ -1,4 +1,4 @@
-using FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Items.Controllers;
+using FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Items.Listeners;
 using Wolverine;
 
 namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents;
@@ -9,6 +9,6 @@ public static class InventoryConfiguration
     {
         options.Discovery
             .DisableConventionalDiscovery()
-            .IncludeType<WhenOrderCreatedReserveStock>();
+            .IncludeType<WhenOrderCreatedReserveStockConsumer>();
     }
 }

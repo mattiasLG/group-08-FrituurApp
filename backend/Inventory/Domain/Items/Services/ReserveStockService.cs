@@ -1,3 +1,5 @@
+using FrituurApp.Inventory.Domain.Items.DomainExceptions;
+
 namespace FrituurApp.Inventory.Domain.Items.Services;
 
 public static class ReserveStockService
@@ -9,9 +11,8 @@ public static class ReserveStockService
         {
             if (!item.CheckIfEnoughStock(amount))
             {
-                
+                throw new InsufficientStockToReserve();
             }
-            
         }
 
         IList<Item> result = [];

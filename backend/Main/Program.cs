@@ -1,4 +1,4 @@
-using FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Messages;
+using FrituurApp.Communication.Wolverine.Events.Orders;
 using FrituurApp.Main.Modules;
 using Wolverine;
 
@@ -12,22 +12,20 @@ WebApplication app = await builder.Build().UseModules();
 await app.StartAsync();
 
 // Temporary Wolverine test
-using (var scope = app.Services.CreateScope())
-{
-    var messageBus = scope.ServiceProvider
-        .GetRequiredService<IMessageBus>();
+// using (var scope = app.Services.CreateScope())
+// {
+//     var messageBus = scope.ServiceProvider
+//         .GetRequiredService<IMessageBus>();
 
-    await messageBus.PublishAsync(
-    new OrderCreated(
-        Guid.NewGuid(),
-        Guid.NewGuid(),
-        new List<OrderItemDto>
-        {
-            new(Guid.Parse("01a2609f-1ac3-7a56-9eff-e7e5dd9072ec"), 2)
-        }
-    )
-);
-}
+//     await messageBus.PublishAsync(
+//     new OrderCreated(
+//         Guid.NewGuid(),
+//         [
+//             new(Guid.Parse("01a2609f-1ac3-7a56-9eff-e7e5dd9072ec"), 2)
+//         ]
+//     )
+// );
+// }
 
 // Keep application running
 await app.WaitForShutdownAsync();

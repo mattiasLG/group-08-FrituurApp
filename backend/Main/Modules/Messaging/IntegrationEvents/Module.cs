@@ -3,7 +3,7 @@ using FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents;
 using FrituurApp.Orders.Infrastructure.Messaging.IntegrationEvents;
 using Wolverine;
 
-namespace FrituurApp.Main.Modules.Messaging;
+namespace FrituurApp.Main.Modules.Messaging.IntegrationEvents;
 
 public static class MessagingModule
 {

@@ -8,7 +8,7 @@ using FrituurApp.Shared.Logging;
 namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 
 public sealed class PublishDomainEventsInterceptor(
-    // IDomainEventPublisher domainEventPublisher,
+    IDomainEventPublisher domainEventPublisher,
     ILogger<PublishDomainEventsInterceptor> logger
 ) 
     : SaveChangesInterceptor
@@ -51,8 +51,8 @@ public sealed class PublishDomainEventsInterceptor(
         {
             IReadOnlyCollection<IDomainEvent> eventsToPublish = domainContext.GetQueuedDomainEvents();
             
-            // foreach (var domainEvent in eventsToPublish)
-            //     await domainEventPublisher.Publish(domainEvent);
+            foreach (var domainEvent in eventsToPublish)
+                await domainEventPublisher.Publish(domainEvent);
 
             domainContext.ClearQueuedDomainEvents();
         }

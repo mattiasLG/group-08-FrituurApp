@@ -8,10 +8,12 @@ public static class CommunicationConfiguration
 {
     public static void Configure(WolverineOptions options)
     {
+        options.Discovery.DisableConventionalDiscovery();
+
+        options.UseEntityFrameworkCoreTransactions();
+
         options.PublishDomainEventsFromEntityFrameworkCore<IAggregateRoot>(
             x => x.DomainEvents
         );
-
-        // Global Wolverine configuration will live here.
     }
 }

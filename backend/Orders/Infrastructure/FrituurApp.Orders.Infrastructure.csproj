@@ -4,6 +4,7 @@
     <ItemGroup>
         <ProjectReference Include="../Domain/FrituurApp.Orders.Domain.csproj" />
         <ProjectReference Include="../Application/FrituurApp.Orders.Application.csproj" />
+        <ProjectReference Include="..\..\Communication\FrituurApp.Communication.csproj" />
     </ItemGroup>
 
     <PropertyGroup>

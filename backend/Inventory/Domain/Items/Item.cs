@@ -118,7 +118,16 @@ public sealed class Item : AggregateRoot<ItemId>
     public void ReserveStock(int amount)
     {
         ItemAsserts.EnsureReservingStockDoesNotGoNegetive(StockQuantity, ReservedStockQuantity, amount);
-        ReservedStockQuantity.Increase(amount);
+        ReservedStockQuantity = ReservedStockQuantity.Increase(amount);
+
+        ValidateState();
+    }
+
+    public void RemoveStock(int amount)
+    {
+        ReservedStockQuantity = ReservedStockQuantity.Decrease(amount);
+
+        ValidateState();
     }
 
     public bool CheckIfEnoughStock(int amount)
@@ -134,6 +143,7 @@ public sealed class Item : AggregateRoot<ItemId>
         Asserts.EnsureNotEmpty(Ingredients);
         Asserts.EnsureNotEmpty(Price);
         Asserts.EnsureNotEmpty(StockQuantity);
+        Asserts.EnsureNotEmpty(ReservedStockQuantity);
         Asserts.EnsureNotEmpty(MinimumStockQuantity);
 
     }

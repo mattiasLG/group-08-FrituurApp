@@ -1,8 +1,7 @@
-namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Messages;
+namespace FrituurApp.Communication.Wolverine.Events.Orders;
 
 public sealed record OrderCreated(
     Guid OrderId,
-    Guid CustomerId,
     IReadOnlyCollection<OrderItemDto> Items
 );
 

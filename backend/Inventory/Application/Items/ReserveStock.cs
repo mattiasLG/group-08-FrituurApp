@@ -46,9 +46,9 @@ public sealed class ReserveStock(
         foreach (Item item in items)
         {
             await uow.Save<IItemRepository>(item);
+            await uow.Do();
         }
 
-        await uow.Do();
 
         logger.LogInformation("Stock Reserved");
     }

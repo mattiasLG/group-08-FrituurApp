@@ -1,15 +1,13 @@
+using FrituurApp.Communication.Wolverine.Events.Orders;
 using FrituurApp.Inventory.Application.Items;
-using FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Messages;
 using FrituurApp.Shared.Application.Contracts.Ports;
-using FrituurApp.Shared.Infrastructure.Messaging.IntegrationEvents.Contracts;
-using FrituurApp.Shared.Logging;
 using Microsoft.Extensions.Logging;
 
-namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Items.Controllers;
+namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Items.Listeners;
 
-public sealed class WhenOrderCreatedReserveStock(
+public sealed class WhenOrderCreatedReserveStockConsumer(
     IUseCase<ReserveStockInput> reserveStock,
-    ILogger<WhenOrderCreatedReserveStock> logger
+    ILogger<WhenOrderCreatedReserveStockConsumer> logger
 )
 {
     public async Task HandleAsync(OrderCreated message)

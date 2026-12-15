@@ -39,27 +39,18 @@ public sealed class Order : AggregateRoot<OrderId>
     public static Order Create(
         List<OrderItem> items,
         CustomerInformation customer,
-        OrderDetails details)
+        OrderDetails details,
+        OrderId? id = null
+    )
     {
-        ArgumentNullException.ThrowIfNull(items);
-        ArgumentNullException.ThrowIfNull(customer);
-        ArgumentNullException.ThrowIfNull(details);
-
-        List<OrderItem> orderItems = [.. items];
-
-        if (orderItems.Count == 0)
-            throw new ArgumentException(
-                "An order must contain at least one item.");
-
-        if (orderItems.Any(item => item is null))
-            throw new ArgumentException(
-                "Order items cannot contain null.");
 
         Order order = new Order(
-            EntityId.New<OrderId>(),
-            orderItems,
+            id ?? EntityId.New<OrderId>(),
+            items,
             customer,
             details);
+
+        order.ValidateState();
 
         order.RaiseDomainEvent(new OrderCreatedEvent(
             order.Id,
