@@ -1599,6 +1599,12 @@ a.ghost {
   padding: 4px 0;
   text-decoration: underline;
 }
+/* In the staff apps "Log in" is a link to the login page: look like the button. */
+.header a.login {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 .header-account {
   max-width: 14ch;
   overflow: hidden;
