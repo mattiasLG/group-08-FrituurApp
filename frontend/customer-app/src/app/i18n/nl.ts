@@ -196,11 +196,19 @@ export const nl = {
   // Account
   'auth.welcome': 'FIJN DAT JE ER BENT',
   'auth.register': 'Account maken',
-  'auth.username': 'Gebruikersnaam',
+  'auth.email': 'E-mailadres',
+  'auth.displayName': 'Naam',
+  'auth.login': 'Inloggen',
+  'auth.loginTitle': 'Log in op je account',
+  'auth.registerTitle': 'Maak een account',
+  'auth.noAccount': 'Nog geen account? Maak er een',
+  'auth.busy': 'Even geduld…',
+  'auth.passwordHint': 'Minstens 8 tekens.',
+  'auth.staffTitle': 'Inloggen voor personeel',
+  'auth.noAccessTitle': 'Geen toegang',
+  'auth.noAccess': 'Dit account heeft geen toegang tot deze app. Meld je af en log in met een personeelsaccount.',
   'auth.password': 'Wachtwoord',
   'auth.existingAccount': 'Ik heb al een account',
-  'auth.credentialsHint':
-    'Gebruikersnaam: 3–40 letters, cijfers, punten of streepjes. Wachtwoord: minstens 10 tekens.',
 
   // Accounttypes
   'account.administrator': 'Beheerder',
@@ -208,10 +216,10 @@ export const nl = {
 
   // Foutmeldingen
   'error.network': 'Dit lukte niet. Controleer je verbinding en probeer opnieuw.',
-  'error.loginFailed': 'Gebruikersnaam of wachtwoord klopt niet.',
-  'error.invalidCredentials':
-    'Gebruik een geldige gebruikersnaam en minstens 10 tekens voor je wachtwoord.',
-  'error.usernameTaken': 'Deze gebruikersnaam is al in gebruik.',
+  'error.loginFailed': 'E-mailadres of wachtwoord klopt niet.',
+  'error.passwordTooShort': 'Je wachtwoord moet minstens 8 tekens hebben.',
+  'error.invalidEmail': 'Vul een geldig e-mailadres in.',
+  'error.emailTaken': 'Er bestaat al een account met dit e-mailadres.',
   'error.outOfStock': 'Er is onvoldoende voorraad voor deze keuze.',
   'error.unavailable': 'Dit product of deze optie is niet meer beschikbaar.',
   'error.menuChanged': 'Het menu is gewijzigd. Kies je producten opnieuw.',

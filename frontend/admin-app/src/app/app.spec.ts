@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
+import { signInForTests } from './auth/auth.testing';
 import { routes } from './app.routes';
 import { LanguageService } from './i18n/language.service';
 import { PRODUCTS } from './menu/products';
@@ -8,6 +9,9 @@ import { PRODUCTS } from './menu/products';
 describe('App', () => {
   beforeEach(async () => {
     sessionStorage.clear();
+    localStorage.clear();
+    // The staff pages need a login; see staffGuard.
+    signInForTests('Admin');
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes)],

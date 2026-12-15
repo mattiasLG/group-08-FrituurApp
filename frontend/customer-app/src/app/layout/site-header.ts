@@ -21,6 +21,8 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { CURRENT_APP, NAV_ITEMS, appUrl } from './app-links';
 import { BrandLogo } from './brand-logo';
 import { CartService } from '../cart/cart.service';
+import { AuthService } from '../auth/auth.service';
+import { LoginDialogService } from '../auth/login-dialog/login-dialog.service';
 
 @Component({
   selector: 'app-site-header',
@@ -33,6 +35,8 @@ export class SiteHeader {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly menuOpen = signal(false);
   protected readonly cart = inject(CartService);
+  protected readonly auth = inject(AuthService);
+  protected readonly loginDialog = inject(LoginDialogService);
   /** Short pulse on the cart icon when its count goes up. */
   protected readonly cartBumped = signal(false);
   private bumpTimer?: ReturnType<typeof setTimeout>;

@@ -1553,3 +1553,68 @@ a.ghost {
 body:has(app-kitchen-page) .dorve-footer {
   display: none;
 }
+
+/*
+ * Login and registration. Outside the layers on purpose: the atelier layer makes `.auth-card`
+ * transparent, which is unreadable on top of the dark overlay.
+ */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #121212b3;
+  backdrop-filter: blur(4px);
+}
+.auth-overlay .auth-card,
+.auth-page .auth-card {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 32px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.auth-page {
+  display: grid;
+  place-items: start center;
+}
+.auth-card h2 {
+  margin: 8px 0 24px;
+}
+.auth-form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.auth-form input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 16px;
+}
+.auth-hint {
+  margin: -8px 0 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.auth-switch {
+  margin-top: 16px;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+.header-account {
+  max-width: 14ch;
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .header-account {
+    display: none;
+  }
+}
