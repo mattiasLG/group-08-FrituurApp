@@ -1,11 +1,14 @@
 using FrituurApp.Tickets.Application;
 using FrituurApp.Tickets.Infrastructure;
+using FrituurApp.Tickets.Application.UseCases.CreateTicketFromPayment;
 using FrituurApp.Tickets.Infrastructure.Endpoints;
+using FrituurApp.Tickets.Infrastructure.Messaging;
 using FrituurApp.Tickets.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Wolverine;
 
 namespace FrituurApp.Tickets.Main;
 
@@ -16,6 +19,15 @@ public static class TicketsModule
         IConfiguration configuration
     )
     {
+        services.ConfigureWolverine(options =>
+        {
+            // Wolverine only scans the host assembly by default: let it find the kitchen message handlers too.
+            options.Discovery.IncludeAssembly(typeof(WhenOrderPaidCreateTicket).Assembly);
+
+            // The use case needs the EF Core DbContext (registered with a factory), so resolve it from the container.
+            options.CodeGeneration.AlwaysUseServiceLocationFor<CreateTicketFromPaymentUseCase>();
+        });
+
         return services
             .AddTicketsApplication()
             .AddTicketsInfrastructure(configuration);

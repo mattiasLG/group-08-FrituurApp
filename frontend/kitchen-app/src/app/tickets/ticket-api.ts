@@ -16,4 +16,6 @@ export abstract class TicketApi {
   abstract openTicket(ticket: Ticket): Observable<Ticket>;
   /** Preparing → Done. */
   abstract closeTicket(ticket: Ticket): Observable<Ticket>;
+  /** Alleen in Development: maakt een testticket aan alsof een bestelling betaald is. */
+  abstract simulateTicket(): Observable<Ticket>;
 }
