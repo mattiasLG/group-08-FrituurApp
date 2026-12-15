@@ -14,6 +14,9 @@ public static class ModuleExtensions
         IConfiguration configuration
     )
     {
+        // One Wolverine message bus for the whole host; the Tickets module adds its own handlers.
+        services.AddWolverine(options => options.ServiceName = "FrituurApp");
+
         return services
                 .AddApplicationModule(configuration)
                 .AddEFCoreModule(configuration)

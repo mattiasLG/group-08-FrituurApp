@@ -3,13 +3,15 @@ import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { LanguageService } from './i18n/language.service';
+import { MockTicketApi } from './tickets/mock-ticket-api';
+import { TicketApi } from './tickets/ticket-api';
 
 describe('App', () => {
   beforeEach(async () => {
     sessionStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), { provide: TicketApi, useClass: MockTicketApi }],
     }).compileComponents();
   });
 

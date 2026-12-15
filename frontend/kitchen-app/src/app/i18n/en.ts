@@ -215,6 +215,7 @@ export const en: Record<TranslationKey, string> = {
   'demo.hint': 'Fill the kitchen with test orders or fast-forward time.',
   'demo.events': 'Recent activity',
   'demo.noEvents': 'No activity yet.',
+  'demo.simulateError': 'The backend cannot be reached.',
 
   // Footer
   'footer.photoCredits': 'About our images',
