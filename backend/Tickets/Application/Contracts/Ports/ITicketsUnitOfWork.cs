@@ -1,4 +1,4 @@
-using FrituurApp.Inventory.Application.Contracts.Ports;
+using FrituurApp.Shared.Application.Contracts.Ports;
 
 namespace FrituurApp.Tickets.Application.Contracts.Ports;
 
