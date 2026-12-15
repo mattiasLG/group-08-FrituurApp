@@ -2,6 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
     <ItemGroup>
+        <ProjectReference Include="../Accounts/Main/FrituurApp.Accounts.Main.csproj" />
         <ProjectReference Include="../Inventory/Main/FrituurApp.Inventory.Main.csproj" />
         <ProjectReference Include="../Orders/Application/FrituurApp.Orders.Application.csproj" />
         <ProjectReference Include="../Orders/Infrastructure/FrituurApp.Orders.Infrastructure.csproj" />

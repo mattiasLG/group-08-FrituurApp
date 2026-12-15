@@ -1,3 +1,4 @@
+using FrituurApp.Accounts.Main;
 using FrituurApp.Main.Modules.Application;
 using FrituurApp.Main.Modules.Messaging.DomainEvents;
 using FrituurApp.Main.Modules.Persistence.EntityFramework;
@@ -20,7 +21,8 @@ public static class ModuleExtensions
                 .AddEFCoreModule(configuration)
                 .AddWebApiModule(configuration)
                 .AddPaymentsModule(configuration)
-                .AddTicketsModule(configuration);
+                .AddTicketsModule(configuration)
+                .AddAccountsModule(configuration);
     }
 
     public static async Task<WebApplication> UseModules(this WebApplication app)
@@ -30,6 +32,8 @@ public static class ModuleExtensions
         {
             await app.Services.MigratePaymentsDatabaseAsync();
             await app.Services.MigrateTicketsDatabaseAsync();
+            await app.Services.MigrateAccountsDatabaseAsync();
+            await app.Services.SeedStaffAccountsAsync();
         }
         
         app.UseWebApiModule();

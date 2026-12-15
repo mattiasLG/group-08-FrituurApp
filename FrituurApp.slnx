@@ -5,6 +5,13 @@
         <Project Path="backend/Shared/FrituurApp.Shared.csproj" />
     </Folder>
 
+    <Folder Name="/Backend/Accounts/">
+        <Project Path="backend/Accounts/Application/FrituurApp.Accounts.Application.csproj" />
+        <Project Path="backend/Accounts/Domain/FrituurApp.Accounts.Domain.csproj" />
+        <Project Path="backend/Accounts/Infrastructure/FrituurApp.Accounts.Infrastructure.csproj" />
+        <Project Path="backend/Accounts/Main/FrituurApp.Accounts.Main.csproj" />
+    </Folder>
+
     <Folder Name="/Backend/Inventory/">
         <Project Path="backend/Inventory/Application/FrituurApp.Inventory.Application.csproj" />
         <Project Path="backend/Inventory/Domain/FrituurApp.Inventory.Domain.csproj" />

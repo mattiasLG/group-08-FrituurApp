@@ -1,3 +1,4 @@
+using FrituurApp.Accounts.Main;
 using FrituurApp.Inventory.Main.Modules.WebApi;
 using FrituurApp.Orders.Main.Modules.WebApi;
 using FrituurApp.Orders.Infrastructure.WebApi.Controllers.Order;
@@ -56,6 +57,8 @@ public static class WebApiModule
     {
         app.UseExceptionHandler();
         app.UseCors();
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         string specificationName = (app.Configuration["WebApi:Version"] ?? "v1")
             + (app.Configuration["WebApi:Format"] ?? ".yaml");
@@ -76,6 +79,7 @@ public static class WebApiModule
         app.AddInventoryRoutes();
         app.MapOrdersModule();
         app.MapTicketsModule();
+        app.MapAccountsModule();
 
         return app;
         }
