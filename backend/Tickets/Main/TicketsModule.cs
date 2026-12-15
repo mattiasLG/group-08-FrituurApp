@@ -1,17 +1,15 @@
-using FrituurApp.Tickets.Application;
-using FrituurApp.Tickets.Infrastructure;
-using FrituurApp.Tickets.Application.UseCases.CreateTicketFromPayment;
-using FrituurApp.Tickets.Infrastructure.Endpoints;
-using FrituurApp.Tickets.Infrastructure.Messaging;
-using FrituurApp.Tickets.Infrastructure.Persistence;
+using FrituurApp.Tickets.Main.Modules.Application;
+using FrituurApp.Tickets.Main.Modules.Messaging.DomainEvents;
+using FrituurApp.Tickets.Main.Modules.Messaging.IntegrationEvents;
+using FrituurApp.Tickets.Main.Modules.Persistence.EntityFramework;
+using FrituurApp.Tickets.Main.Modules.WebApi;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Wolverine;
 
 namespace FrituurApp.Tickets.Main;
 
+/// <summary>Entry point of the kitchen for the host: wires the Tickets modules together.</summary>
 public static class TicketsModule
 {
     public static IServiceCollection AddTicketsModule(
@@ -19,29 +17,20 @@ public static class TicketsModule
         IConfiguration configuration
     )
     {
-        services.ConfigureWolverine(options =>
-        {
-            // Wolverine only scans the host assembly by default: let it find the kitchen message handlers too.
-            options.Discovery.IncludeAssembly(typeof(WhenOrderPaidCreateTicket).Assembly);
-
-            // The use case needs the EF Core DbContext (registered with a factory), so resolve it from the container.
-            options.CodeGeneration.AlwaysUseServiceLocationFor<CreateTicketFromPaymentUseCase>();
-        });
-
         return services
-            .AddTicketsApplication()
-            .AddTicketsInfrastructure(configuration);
+            .AddTicketsApplicationModule()
+            .AddTicketsDomainEventModule()
+            .AddTicketsIntegrationEventModule()
+            .AddTicketsEFCoreServices(configuration);
     }
 
     public static IEndpointRouteBuilder MapTicketsModule(this IEndpointRouteBuilder endpoints)
     {
-        return endpoints.MapTicketEndpoints();
+        return endpoints.AddTicketsRoutes();
     }
 
-    public static async Task MigrateTicketsDatabaseAsync(this IServiceProvider services)
+    public static Task MigrateTicketsDatabaseAsync(this IServiceProvider services)
     {
-        await using var scope = services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<TicketsDbContext>();
-        await dbContext.Database.MigrateAsync();
+        return TicketsEFCoreServices.MigrateTicketsDatabaseAsync(services);
     }
 }
