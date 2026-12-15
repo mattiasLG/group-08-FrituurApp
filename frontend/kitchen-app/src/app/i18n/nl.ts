@@ -214,6 +214,7 @@ export const nl = {
   'demo.hint': 'Vul de keuken met testbestellingen of versnel de tijd.',
   'demo.events': 'Recente activiteit',
   'demo.noEvents': 'Nog geen activiteit.',
+  'demo.simulateError': 'De backend is niet bereikbaar.',
 
   // Footer
   'footer.photoCredits': 'Over onze beelden',
