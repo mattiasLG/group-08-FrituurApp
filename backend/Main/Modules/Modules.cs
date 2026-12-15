@@ -1,3 +1,4 @@
+using FrituurApp.Accounts.Main;
 using FrituurApp.Main.Modules.Application;
 using FrituurApp.Main.Modules.Messaging.DomainEvents;
 using FrituurApp.Main.Modules.Persistence.EntityFramework;

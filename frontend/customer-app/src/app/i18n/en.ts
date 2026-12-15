@@ -197,11 +197,19 @@ export const en: Record<TranslationKey, string> = {
   // Account
   'auth.welcome': 'GOOD TO SEE YOU',
   'auth.register': 'Create account',
-  'auth.username': 'Username',
+  'auth.email': 'Email address',
+  'auth.displayName': 'Name',
+  'auth.login': 'Log in',
+  'auth.loginTitle': 'Log in to your account',
+  'auth.registerTitle': 'Create an account',
+  'auth.noAccount': 'No account yet? Create one',
+  'auth.busy': 'One moment…',
+  'auth.passwordHint': 'At least 8 characters.',
+  'auth.staffTitle': 'Staff login',
+  'auth.noAccessTitle': 'No access',
+  'auth.noAccess': 'This account has no access to this app. Sign out and log in with a staff account.',
   'auth.password': 'Password',
   'auth.existingAccount': 'I already have an account',
-  'auth.credentialsHint':
-    'Username: 3–40 letters, numbers, dots or dashes. Password: at least 10 characters.',
 
   // Account types
   'account.administrator': 'Administrator',
@@ -209,9 +217,10 @@ export const en: Record<TranslationKey, string> = {
 
   // Error messages
   'error.network': 'That did not work. Check your connection and try again.',
-  'error.loginFailed': 'Incorrect username or password.',
-  'error.invalidCredentials': 'Use a valid username and a password of at least 10 characters.',
-  'error.usernameTaken': 'This username is already taken.',
+  'error.loginFailed': 'Incorrect email address or password.',
+  'error.passwordTooShort': 'Your password needs at least 8 characters.',
+  'error.invalidEmail': 'Enter a valid email address.',
+  'error.emailTaken': 'An account with this email address already exists.',
   'error.outOfStock': 'There is not enough stock for this selection.',
   'error.unavailable': 'This product or option is no longer available.',
   'error.menuChanged': 'The menu changed. Please select your items again.',
