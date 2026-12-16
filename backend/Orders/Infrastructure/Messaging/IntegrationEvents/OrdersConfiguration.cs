@@ -8,7 +8,6 @@ public static class OrdersConfiguration
     public static void Configure(WolverineOptions options)
     {
         options.Discovery
-            .DisableConventionalDiscovery()
             .IncludeType<PublishOrderCreatedHandler>();
     }
 }

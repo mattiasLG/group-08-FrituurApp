@@ -4,17 +4,19 @@ using Wolverine.EntityFrameworkCore;
 
 namespace FrituurApp.Communication.Wolverine;
 
-public static class CommunicationConfiguration
+public static class CommunicationModuleExtensions
 {
-    public static void Configure(WolverineOptions options)
+    public static WolverineOptions AddCommunicationModule(
+        this WolverineOptions options)
     {
         options.ServiceName = "FrituurApp";
-        options.Discovery.DisableConventionalDiscovery();
 
         options.UseEntityFrameworkCoreTransactions();
 
         options.PublishDomainEventsFromEntityFrameworkCore<IAggregateRoot>(
             x => x.DomainEvents
         );
+
+        return options;
     }
 }
