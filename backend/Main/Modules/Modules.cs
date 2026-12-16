@@ -1,3 +1,4 @@
+using FrituurApp.Communication.Wolverine;
 using FrituurApp.Communication.Wolverine.ExtensionMethodes;
 using FrituurApp.Main.Modules.Application;
 using FrituurApp.Main.Modules.Messaging.DomainEvents;
@@ -11,14 +12,22 @@ public static class ModuleExtensions
 {
     public static IServiceCollection AddModules(
         this IServiceCollection services,
-        IConfiguration configuration
+        IConfiguration configuration,
+        IHostEnvironment environment
     )
     {
-        return services
+        services
                 .AddApplicationModule(configuration)
                 .AddEFCoreModule(configuration)
                 .AddWebApiModule(configuration)
                 .AddDomainEventModule(configuration);
+        
+        if (environment.IsDevelopment())
+        {
+            services.AddWolverineDashboardModule(configuration);
+        }
+
+        return services;
     }
 
     public static async Task<WebApplication> UseModules(this WebApplication app)
@@ -27,6 +36,8 @@ public static class ModuleExtensions
         if (app.Environment.IsDevelopment())
         {
             app.Services.ListWolverineHandlers();
+
+            app.UseWolverineDashboardModule();
         }
 
         app.UseWebApiModule();
@@ -39,8 +50,8 @@ public static class ModuleExtensions
         this WebApplicationBuilder builder,
         IConfiguration configuration)
     {
-        builder.Services.AddModules(configuration);
-        builder.Host.AddWolverineModule();
+        builder.Services.AddModules(configuration, builder.Environment);
+        builder.Host.AddWolverineModule(configuration);
 
         return builder;
     }

@@ -8,11 +8,14 @@ namespace FrituurApp.Main.Modules.Messaging.IntegrationEvents;
 public static class MessagingModule
 {
     public static IHostBuilder AddWolverineModule(
-        this IHostBuilder hostBuilder)
+        this IHostBuilder hostBuilder,
+        IConfiguration configuration)
     {
+        
         return hostBuilder.UseWolverine(options =>
         {
-            options.AddCommunicationModule()
+            options.AddCommunicationModule(configuration)
+                   .AddPersistenceMessaging(configuration)
                    .AddInventoryModule()
                    .AddOrdersModule();
         });

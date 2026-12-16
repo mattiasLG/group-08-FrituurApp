@@ -1,6 +1,4 @@
-using FrituurApp.Communication.Wolverine.Events.Orders;
 using FrituurApp.Main.Modules;
-using Wolverine;
 
 var builder = WebApplication.CreateBuilder(args);
 
