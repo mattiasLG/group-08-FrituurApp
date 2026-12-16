@@ -24,7 +24,7 @@ public sealed class DomainEventPublisher(
     {
         string listenerName = listener.GetType().FullName ?? "UnknownDomainEventListener";
         logger.LogRegisteringDomainEventListener(listenerName);
-            
+
         listeners.Add(listener);
     }
 }

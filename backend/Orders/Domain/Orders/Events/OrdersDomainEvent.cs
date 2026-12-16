@@ -7,6 +7,6 @@ public abstract class OrderDomainEvent : BaseDomainEvent
     protected OrderDomainEvent(string eventName)
      : base(eventName, aggregateName: nameof(Order), boundedContext: nameof(Movies), companyName: nameof(FrituurApp))
     {
-        
+
     }
 }

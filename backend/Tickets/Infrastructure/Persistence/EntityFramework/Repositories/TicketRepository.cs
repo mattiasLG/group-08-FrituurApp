@@ -6,16 +6,26 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FrituurApp.Tickets.Infrastructure.Persistence.EntityFramework.Repositories;
 
-public sealed class TicketRepository(TicketsDomainDbContext context)
-    : EfCoreGenericRepository<Ticket, TicketId, TicketsDomainDbContext>(context), ITicketRepository
+public sealed class TicketRepository
+    : EfCoreGenericRepository<Ticket, TicketId, TicketsDomainDbContext>, ITicketRepository
 {
+    private readonly TicketsDomainDbContext _ticketsContext;
+
+    public TicketRepository(TicketsDomainDbContext context)
+        : base(context)
+    {
+        _ticketsContext = context;
+    }
+
     public override async Task<Optional<Ticket>> ById(TicketId id)
     {
-        return Optional.Of(await context.Tickets.FirstOrDefaultAsync(ticket => ticket.Id == id));
+        return Optional.Of(await _ticketsContext.Tickets
+            .FirstOrDefaultAsync(ticket => ticket.Id == id));
     }
 
     public async Task<Optional<Ticket>> ByOrderId(Guid orderId)
     {
-        return Optional.Of(await context.Tickets.FirstOrDefaultAsync(ticket => ticket.OrderId == orderId));
+        return Optional.Of(await _ticketsContext.Tickets
+            .FirstOrDefaultAsync(ticket => ticket.OrderId == orderId));
     }
 }

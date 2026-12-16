@@ -14,7 +14,7 @@ public static class AppliactionModule
         services.AddScoped<IUseCase<DeleteOrderInput>, DeleteOrder>();
         services.AddScoped<IUseCase<UpdateOrderInput, Guid>, UpdateOrder>();
         services.AddScoped<IUseCase<UpdateOrderStatusInput>, UpdateOrderStatus>();
-        services.AddScoped<IUseCase<GetAllOrdersInput,IReadOnlyList<OrderData>>, GetAllOrders>();
+        services.AddScoped<IUseCase<GetAllOrdersInput, IReadOnlyList<OrderData>>, GetAllOrders>();
         services.AddScoped<IUseCase<GetOrderByIdInput, OrderData>, GetOrderById>();
 
         services.RegisterPolicies();

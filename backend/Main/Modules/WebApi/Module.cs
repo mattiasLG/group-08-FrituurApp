@@ -17,7 +17,7 @@ public static class WebApiModule
     )
     {
         services.AddControllers();
-            // .AddApplicationPart(typeof(PaymentController).Assembly);
+        // .AddApplicationPart(typeof(PaymentController).Assembly);
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
@@ -82,5 +82,5 @@ public static class WebApiModule
         // app.MapTicketsModule();
 
         return app;
-        }
+    }
 }

@@ -6,7 +6,7 @@ namespace FrituurApp.Orders.Domain.Orders;
 
 public readonly record struct OrderItemId(Guid Value) : IEntityId;
 
-public sealed class OrderItem:Entity<OrderItemId>
+public sealed class OrderItem : Entity<OrderItemId>
 {
     public Guid InventoryItemId { get; private set; }
 
@@ -17,10 +17,11 @@ public sealed class OrderItem:Entity<OrderItemId>
     public Price LineTotal => Price.Create(Price.Amount * Quantity);
 
     private OrderItem(
+        OrderItemId id,
         Guid inventoryItemId,
         Price price,
         int quantity
-        )
+        ) : base(id)
     {
         InventoryItemId = inventoryItemId;
         Price = price;
@@ -34,11 +35,12 @@ public sealed class OrderItem:Entity<OrderItemId>
         )
     {
         OrderItem item = new(
+            EntityId.New<OrderItemId>(),
             inventoryItemId,
             price,
             quantity
             );
-        
+
         item.ValidateState();
 
         return item;

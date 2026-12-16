@@ -53,13 +53,13 @@ public class OrderDomainException(string message) : DomainException(message)
 
 public sealed class CustomerInformationNameIsEmpty : OrderDomainException
 {
-    public CustomerInformationNameIsEmpty() : base("CustomerInformation name is empty"){}
+    public CustomerInformationNameIsEmpty() : base("CustomerInformation name is empty") { }
 }
 
 public sealed class InvalidOrderStatusException : OrderDomainException
 {
-    public InvalidOrderStatusException(string message) : base($"Invalid Orders status has been passed. {message} is not valid"){}
-    public InvalidOrderStatusException() : base($"An Empty Order Status has been passed"){}
+    public InvalidOrderStatusException(string message) : base($"Invalid Orders status has been passed. {message} is not valid") { }
+    public InvalidOrderStatusException() : base($"An Empty Order Status has been passed") { }
 }
 
 public sealed class InvalidOrderStatusTransitionException(string currentStatus, string newStatus) : OrderDomainException($"{currentStatus} to {newStatus} is a invalid transiotion")

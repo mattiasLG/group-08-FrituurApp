@@ -1,8 +1,10 @@
-using FrituurApp.Inventory.Application.Contracts.Ports;
+using FrituurApp.Shared.Application.Contracts.Ports;
 
 namespace FrituurApp.Accounts.Application.Contracts.Ports;
 
-/// <summary>Own port so it does not clash with the IUnitOfWork of the Inventory module.</summary>
+/// <summary>
+/// Unit of work contract for the Accounts module.
+/// </summary>
 public interface IAccountsUnitOfWork : IUnitOfWork
 {
 }

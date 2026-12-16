@@ -32,9 +32,9 @@ public static class EFCoreServices
             .AddUnitOfWork();
     }
 
-        private static IServiceCollection AddUnitOfWork(
-        this IServiceCollection services
-    )
+    private static IServiceCollection AddUnitOfWork(
+    this IServiceCollection services
+)
     {
         return services
             .AddScoped<IOrdersUnitOfWork, EntityFrameworkUoW>(sp =>
@@ -45,7 +45,7 @@ public static class EFCoreServices
                 OrderDomainDbContext context =
                     sp.GetRequiredService<OrderDomainDbContext>();
 
-                EntityFrameworkUoW uow = new (
+                EntityFrameworkUoW uow = new(
                     context,
                     logger
                 );
@@ -80,7 +80,7 @@ public static class EFCoreServices
         services.AddScoped<IGetOrderById, GetOrderByIdQuery>();
         return services;
     }
-    
+
     public static WebApplication ApplyMigrations(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();
