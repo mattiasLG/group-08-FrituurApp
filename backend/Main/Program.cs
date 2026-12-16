@@ -8,24 +8,7 @@ builder.AddModules(builder.Configuration);
 
 WebApplication app = await builder.Build().UseModules();
 
-// Start ASP.NET Core and Wolverine
 await app.StartAsync();
-
-// Temporary Wolverine test
-// using (var scope = app.Services.CreateScope())
-// {
-//     var messageBus = scope.ServiceProvider
-//         .GetRequiredService<IMessageBus>();
-
-//     await messageBus.PublishAsync(
-//     new OrderCreated(
-//         Guid.NewGuid(),
-//         [
-//             new(Guid.Parse("01a2609f-1ac3-7a56-9eff-e7e5dd9072ec"), 2)
-//         ]
-//     )
-// );
-// }
 
 // Keep application running
 await app.WaitForShutdownAsync();

@@ -8,6 +8,7 @@ public static class CommunicationConfiguration
 {
     public static void Configure(WolverineOptions options)
     {
+        options.ServiceName = "FrituurApp";
         options.Discovery.DisableConventionalDiscovery();
 
         options.UseEntityFrameworkCoreTransactions();
