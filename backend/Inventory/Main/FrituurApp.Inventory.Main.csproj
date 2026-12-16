@@ -3,8 +3,7 @@
     <ItemGroup>
         <ProjectReference Include="../Application/FrituurApp.Inventory.Application.csproj" />
         <ProjectReference Include="../Infrastructure/FrituurApp.Inventory.Infrastructure.csproj" />
-        <ProjectReference Include="../Shared/FrituurApp.Inventory.Shared.csproj" />
-    </ItemGroup>
+        </ItemGroup>
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>

@@ -8,7 +8,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Domain\FrituurApp.Tickets.Domain.csproj" />
-		<ProjectReference Include="..\Shared\FrituurApp.Tickets.Shared.csproj" />
-	</ItemGroup>
+		<ProjectReference Include="..\..\Communication\FrituurApp.Communication.csproj" />
+		</ItemGroup>
 
 </Project>
