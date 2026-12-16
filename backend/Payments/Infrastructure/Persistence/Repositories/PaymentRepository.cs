@@ -1,10 +1,11 @@
 using FrituurApp.Payments.Domain.Entities;
 using FrituurApp.Payments.Domain.Repositories;
+using FrituurApp.Payments.Infrastructure.Persistence.Configuration;
 using Microsoft.EntityFrameworkCore;
 
-namespace FrituurApp.Payments.Infrastructure.Persistence;
+namespace FrituurApp.Payments.Infrastructure.Persistence.Repositories;
 
-public sealed class EfCorePaymentRepository(PaymentsDbContext dbContext) : IPaymentRepository
+public sealed class PaymentRepository(PaymentsDomainDbContext dbContext) : IPaymentRepository
 {
     public Task<Payment?> GetByIdAsync(
         Guid id,
@@ -20,14 +21,14 @@ public sealed class EfCorePaymentRepository(PaymentsDbContext dbContext) : IPaym
         CancellationToken cancellationToken = default)
     {
         await dbContext.Payments.AddAsync(payment, cancellationToken);
-        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task UpdateAsync(
+    public Task UpdateAsync(
         Payment payment,
         CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         dbContext.Payments.Update(payment);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
     }
 }

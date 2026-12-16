@@ -35,6 +35,7 @@
 }
 html {
   scroll-padding-top: 100px;
+  overflow-x: clip;
 }
 html.lenis,
 html.lenis body {
@@ -191,7 +192,12 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   gap: 18px;
 }
 .header .login {
-  min-height: 48px;
+  box-sizing: border-box;
+  flex: 0 0 8rem;
+  width: 8rem;
+  height: 48px;
+  text-align: center;
+  white-space: nowrap;
   padding: 12px 24px;
   border: 1px solid currentColor;
   border-radius: 100px;
@@ -418,7 +424,14 @@ html[data-nav-theme="light"] body:has(.hero) .header {
 }
 .hero-discover {
   position: absolute;
+  left: 50%;
   bottom: 4.4rem;
+  box-sizing: border-box;
+  width: 17rem;
+  max-width: calc(100% - 2 * var(--page-gutter));
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
   color: inherit;
   font-size: 0.875rem;
   text-decoration: none;
@@ -441,23 +454,51 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   transform-origin: center top;
 }
 .catalog-toolbar {
+  position: sticky;
+  top: 6.25rem;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 26px var(--page-gutter);
   gap: 24px;
+  background: var(--cream);
   border-bottom: 1px solid var(--line);
 }
 .choices {
-  gap: 6px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 6px 12px;
 }
 .choice {
+  box-sizing: border-box;
+  flex: 0 0 5rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
   border: 0;
   border-bottom: 1px solid transparent;
   border-radius: 0;
-  padding: 10px 0;
   font-size: 0.875rem;
   text-transform: uppercase;
+}
+.choice[data-category='burgers'] {
+  flex-basis: 5.5rem;
+}
+.choice[data-category='alcohol'] {
+  flex-basis: 8rem;
+}
+.choice[data-category='drinks'] {
+  flex-basis: 9rem;
 }
 .choice.selected {
   background: transparent;
@@ -469,18 +510,20 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   align-items: center;
   position: relative;
   min-width: 200px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--line);
 }
 .atelier-search .search {
   padding: 12px 35px 12px 0;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--line);
   border-radius: 0;
   font-size: 0.875rem;
 }
 .atelier-search svg {
   position: absolute;
-  right: 0;
+  right: 12px;
   width: 20px;
   fill: none;
   stroke: currentColor;
@@ -491,17 +534,28 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   padding: 64px var(--page-gutter) 80px;
   border-bottom: 1px solid var(--line);
 }
+.food-section:not(:last-child) {
+  padding-bottom: 10px;
+}
+.food-section + .food-section {
+  padding-top: 54.4px;
+}
 .food-section-heading {
   text-align: center;
   max-width: 40%;
   min-width: 420px;
-  margin: 0 auto 64px;
+  margin: 0 auto 40px;
 }
 .food-section-heading h2 {
   font-size: clamp(2.8rem, 4.45vw, 6rem);
-  margin-bottom: 24px;
+  margin-bottom: 12px;
+}
+.food-section-heading h2[id='heading-drinks'],
+.food-section-heading h2[id='heading-alcohol'] {
+  min-height: 2.08em;
 }
 .food-section-heading p {
+  min-height: 4.2em;
   margin: 0;
   font-size: 1rem;
 }
@@ -584,15 +638,15 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   transform: scale(1);
 }
 .product-meta {
-  display: grid;
-  grid-template-rows: minmax(2.8em, auto) auto;
-  gap: 8px;
+  display: block;
+  min-height: 4.2em;
   padding-top: 16px;
   text-align: left;
   font-size: clamp(0.875rem, 0.98vw, 1.125rem);
   line-height: 1.4;
 }
 .product-meta h3 {
+  display: inline;
   margin: 0;
   font-family: var(--font-body);
   font-size: inherit;
@@ -604,7 +658,7 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   overflow-wrap: anywhere;
 }
 .product-price {
-  display: block;
+  display: inline;
   margin: 0;
   white-space: nowrap;
   font-family: Arial, Helvetica, sans-serif;
@@ -613,6 +667,9 @@ html[data-nav-theme="light"] body:has(.hero) .header {
   letter-spacing: 0;
   word-spacing: normal;
   color: var(--muted);
+}
+.product-price::before {
+  content: " - ";
 }
 .sharing-section {
   padding: 110px var(--page-gutter);
@@ -713,29 +770,27 @@ select {
 }
 .product-dialog {
   position: fixed;
-  top: 0;
+  z-index: 55;
+  top: 96px;
   right: 0;
-  left: auto;
+  left: 0;
   bottom: 0;
-  width: min(1100px, 90vw);
+  width: 100%;
   max-width: 100%;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: calc(100dvh - 96px);
+  max-height: calc(100dvh - 96px);
   margin: 0;
   padding: 0;
   border: 0;
   color: var(--ink);
   background: var(--cream);
-  overscroll-behavior: contain;
+  overflow: hidden;
 }
 .product-dialog[open] {
   animation: dialog-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.product-dialog::backdrop {
-  background: #0009;
-}
 .dialog-close {
-  position: fixed;
+  position: absolute;
   z-index: 3;
   right: 24px;
   top: 24px;
@@ -747,26 +802,30 @@ select {
   background: var(--cream);
 }
 .product-dialog-content {
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 36px;
-  padding: 100px 40px 60px;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  height: 100%;
+  min-height: 0;
+  padding: 72px 7vw 24px;
   text-align: left;
 }
 .product-dialog-content h2 {
-  font-size: clamp(2rem, 3.7vw, 4rem);
-  margin: 24px auto;
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  margin: 4px 0 8px;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 .dialog-product-details {
   min-width: 0;
+  min-height: 0;
   overflow-wrap: anywhere;
 }
-.product-dialog-content p {
+.product-dialog-content .dialog-product-details > p {
   max-width: 550px;
-  margin: 0 auto 24px;
+  margin: 0 0 10px;
 }
 .product-dialog-content img {
   display: block;
@@ -887,12 +946,20 @@ select {
 }
 .footer-menu-link {
   flex: 0 0 auto;
-  padding: 16px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 12rem;
+  height: 3.5rem;
+  padding: 16px 20px;
   border: 1px solid #faf3e477;
   border-radius: 100px;
   color: inherit;
   text-decoration: none;
   font-size: 0.875rem;
+  text-align: center;
+  white-space: nowrap;
 }
 .footer-menu-link:hover {
   background: var(--cream);
@@ -1107,7 +1174,7 @@ select {
 }
 .product-dialog .portion-options {
   padding: 0;
-  margin: 28px 0 0;
+  margin: 12px 0 0;
   border: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1154,8 +1221,8 @@ select {
     sans-serif;
 }
 .product-food-info {
-  margin: 20px 0;
-  padding: 14px 0;
+  margin: 10px 0;
+  padding: 8px 0;
   border-block: 1px solid var(--line);
 }
 .product-food-info summary {
@@ -1199,9 +1266,16 @@ select {
   font-size: 0.875rem;
 }
 .dialog-add {
-  display: block;
-  width: 100%;
-  margin-top: 24px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
 }
 .product-dialog-content .cart-add-feedback {
   margin: 14px 0 0;
@@ -1259,7 +1333,8 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 24px;
+  flex: 0 0 auto;
+  margin: 0;
   font-size: 0.875rem;
 }
 .dialog-quantity .cart-quantity-controls {
@@ -1325,17 +1400,22 @@ select {
   }
 }
 .product-dialog .burger-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
   border: 0;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 12px 0 0;
   text-align: left;
 }
 .burger-options legend {
+  grid-column: 1 / -1;
   padding: 0 0 10px;
   font-size: 0.875rem;
   font-weight: 500;
 }
 .product-dialog-content .burger-options p {
+  grid-column: 1 / -1;
   margin: 0 0 12px;
   font-size: 0.8125rem;
   color: var(--muted);
@@ -1344,7 +1424,7 @@ select {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
   font-size: 0.875rem;
@@ -1357,8 +1437,10 @@ select {
   accent-color: var(--green);
 }
 .dialog-photo-wrapper {
-  position: sticky;
-  top: 24px;
+  justify-self: center;
+  width: min(calc(67.2dvh - 65px), 437px);
+  max-width: 100%;
+  height: min(calc(84dvh - 81px), 546px);
   margin: 0;
   aspect-ratio: 4/5;
   background: #111412;
@@ -1500,6 +1582,10 @@ select {
     flex-direction: column;
     gap: 16px;
   }
+  .choices {
+    flex: none;
+    width: 100%;
+  }
   .atelier-search {
     width: 100%;
   }
@@ -1516,6 +1602,14 @@ select {
 @media (max-width: 760px) {
   .header {
     padding: 18px var(--page-gutter);
+  }
+  .catalog-toolbar {
+    top: 5.5rem;
+    gap: 6px;
+    padding: 6px var(--page-gutter);
+  }
+  .atelier-search .search {
+    padding-block: 8px;
   }
   .brand .brand-monogram {
     width: 32px;
@@ -1573,13 +1667,23 @@ select {
     padding-top: 54px;
     padding-bottom: 60px;
   }
+  .food-section:not(:last-child) {
+    padding-bottom: 30px;
+  }
+  .food-section + .food-section {
+    padding-top: 45.9px;
+  }
   .food-section-heading {
     max-width: 100%;
     min-width: 0;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
   .food-section-heading h2 {
-    font-size: 2.75rem;
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    overflow-wrap: anywhere;
+  }
+  .food-section-heading p {
+    min-height: 5.6em;
   }
   .product-grid {
     --catalog-columns: 2;
@@ -1590,14 +1694,26 @@ select {
     height: auto;
   }
   .product-meta {
+    min-height: 4.2em;
     padding: 14px 0 0;
   }
   .choices {
-    gap: 4px 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 8px;
   }
   .choice {
-    padding: 10px 0;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 3px 2px;
+    line-height: 1.1;
     font-size: 0.75rem;
+    text-wrap: balance;
+  }
+  .choice[data-category='drinks'],
+  .choice[data-category='alcohol'] {
+    font-size: 0.6875rem;
   }
   .sharing-section {
     padding: 70px 6%;
@@ -1609,24 +1725,68 @@ select {
   }
   .product-dialog {
     width: 100%;
+    top: 5.5rem;
+    height: calc(100dvh - 5.5rem);
+    max-height: calc(100dvh - 5.5rem);
   }
   .product-dialog-content {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 85px 7% 50px;
+    grid-template-rows: clamp(80px, 14svh, 118px) minmax(0, 1fr);
+    align-content: start;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 7% 16px;
   }
   .dialog-photo-wrapper {
-    top: 0;
-    height: clamp(180px, 30svh, 280px);
+    justify-self: stretch;
+    width: 100%;
+    height: 100%;
     aspect-ratio: auto;
-    z-index: 2;
-    box-shadow: 0 12px 0 var(--cream);
+  }
+  .dialog-product-details {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .product-dialog-content .dialog-product-details > p {
+    margin-bottom: 6px;
+  }
+  .product-dialog-content h2 {
+    font-size: 1.65rem;
+    margin: 2px 0 6px;
+  }
+  .product-food-info {
+    margin: 6px 0;
+    padding: 6px 0;
+  }
+  .product-dialog .portion-options {
+    margin-top: 8px;
+  }
+  .portion-options legend {
+    padding-bottom: 6px;
+  }
+  .portion-option {
+    padding: 7px 6px;
+  }
+  .dialog-quantity {
+    gap: 8px;
+  }
+  .dialog-actions {
+    gap: 8px;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-top: auto;
+    padding: 8px 0 2px;
+    background: var(--cream);
+  }
+  .dialog-add {
+    padding-inline: 8px;
+    font-size: 0.8rem;
   }
   .product-dialog-content .dialog-product-photo {
     object-position: 50% 78%;
-  }
-  .product-dialog-content h2 {
-    font-size: 2rem;
   }
   .content {
     padding: 135px var(--page-gutter) 60px;
@@ -1634,12 +1794,167 @@ select {
   .content .section-heading {
     margin-bottom: 36px;
   }
+  .orders-page {
+    padding-top: 115px;
+  }
+  .orders-page .section-heading {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+  }
+  .orders-page .empty-state {
+    padding: 32px 20px;
+  }
+  .orders-page .empty-state p {
+    margin-bottom: 18px;
+  }
   .kitchen-dashboard {
     padding-top: 125px;
   }
   footer {
     padding: 55px var(--page-gutter) 28px;
     gap: 28px;
+  }
+}
+@media (max-height: 700px) {
+  .product-dialog-content {
+    gap: 24px;
+    padding: 24px 6vw 8px;
+  }
+  .dialog-photo-wrapper {
+    width: min(calc(67.2dvh - 65px), 437px);
+    height: min(calc(84dvh - 81px), 546px);
+  }
+  .product-dialog-content h2 {
+    font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+    margin: 0 0 4px;
+  }
+  .product-dialog-content .dialog-product-details > p {
+    margin-bottom: 6px;
+  }
+  .product-food-info {
+    margin: 4px 0;
+    padding: 4px 0;
+  }
+  .product-dialog .portion-options {
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .portion-options legend {
+    padding-bottom: 6px;
+  }
+  .portion-option {
+    padding: 8px 6px;
+  }
+  .product-dialog .burger-options {
+    margin-top: 8px;
+  }
+  .burger-options legend {
+    padding-bottom: 4px;
+  }
+  .product-dialog-content .burger-options p {
+    margin-bottom: 6px;
+  }
+  .burger-option {
+    padding: 4px 0;
+  }
+  .dialog-actions {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .product-dialog-content {
+    gap: 8px;
+    padding: 8px 7% 10px;
+  }
+  .dialog-photo-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+  .product-dialog-content h2 {
+    font-size: 1.375rem;
+    line-height: 1.02;
+    margin: 0 0 4px;
+  }
+  .dialog-product-details > .eyebrow {
+    margin-bottom: 2px;
+    font-size: 0.6875rem;
+  }
+  .product-dialog-content .dialog-product-details > p {
+    font-size: 0.875rem;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .dialog-price {
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+  .product-food-info {
+    margin: 2px 0;
+    padding: 2px 0;
+  }
+  .product-dialog .portion-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin-top: 4px;
+  }
+  .portion-options legend {
+    padding-bottom: 2px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .portion-option {
+    display: flex;
+    gap: 8px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+  }
+  .portion-option > span:last-child {
+    margin-left: auto;
+    font-size: 0.75rem;
+  }
+  .product-dialog .burger-options {
+    column-gap: 8px;
+    margin-top: 4px;
+  }
+  .burger-options legend {
+    padding-bottom: 4px;
+    font-size: 0.75rem;
+  }
+  .product-dialog-content .burger-options p {
+    margin-bottom: 4px;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+  .burger-option {
+    gap: 6px;
+    padding: 2px 0;
+    font-size: 0.75rem;
+  }
+  .burger-option input {
+    width: 16px;
+    height: 16px;
+  }
+  .dialog-actions {
+    gap: 6px;
+    margin-top: auto;
+  }
+  .dialog-quantity {
+    gap: 4px;
+  }
+  .dialog-quantity .cart-quantity-controls button {
+    width: 34px;
+    height: 34px;
+  }
+  .dialog-add {
+    padding: 8px 4px;
+    font-size: 0.7rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+@media (max-width: 760px) and (max-height: 520px) {
+  .product-dialog-content {
+    grid-template-rows: 72px minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1654,7 +1969,7 @@ select {
   }
 }
 
-/* --- Add-to-cart feedback: toast, cart icon pulse, mobile cart bar --- */
+/* --- Add-to-cart feedback: toast and cart icon pulse --- */
 .cart-toast-region {
   position: fixed;
   left: 50%;
@@ -1733,40 +2048,14 @@ select {
     transform: scale(0.92);
   }
 }
-.mobile-cart-bar {
-  display: none;
-}
 @media (max-width: 760px) {
-  .mobile-cart-bar {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 52px;
-    padding: 14px 18px;
-    background: var(--green);
-    color: var(--cream);
-    text-decoration: none;
-    font-size: 0.9375rem;
-    box-shadow: 0 14px 32px #12121240;
-  }
-  /* Keep the end of the page readable above the bar. */
-  body:has(.mobile-cart-bar) .dorve-footer {
-    padding-bottom: 96px;
-  }
-  /* The toast sits just above the bar. */
-  body:has(.mobile-cart-bar) .cart-toast-region {
-    bottom: 76px;
-  }
   .cart-toast {
     gap: 10px;
     padding: 12px 10px 12px 14px;
     font-size: 0.8125rem;
+  }
+  .cart-toast-region {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

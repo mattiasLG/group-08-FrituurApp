@@ -83,7 +83,6 @@ export const nl = {
   'menu.reset': 'Toon alles',
 
   // Categorieën
-  'category.all': 'Alles',
   'category.fries': 'Friet',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',

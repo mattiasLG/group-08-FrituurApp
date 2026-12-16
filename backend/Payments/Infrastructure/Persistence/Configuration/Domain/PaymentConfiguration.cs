@@ -1,8 +1,9 @@
 using FrituurApp.Payments.Domain.Entities;
+using FrituurApp.Payments.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace FrituurApp.Payments.Infrastructure.Persistence;
+namespace FrituurApp.Payments.Infrastructure.Persistence.Configuration.Domain;
 
 public sealed class PaymentConfiguration : IEntityTypeConfiguration<Payment>
 {
@@ -29,11 +30,9 @@ public sealed class PaymentConfiguration : IEntityTypeConfiguration<Payment>
             .HasPrecision(10, 2)
             .IsRequired();
 
-        // Authorization data must not be stored; a real gateway should use tokenization.
         builder.Ignore(payment => payment.CardNumber);
         builder.Ignore(payment => payment.Cvv);
         builder.Ignore(payment => payment.ExpiryDate);
-
         builder.Ignore(payment => payment.DomainEvents);
         builder.HasIndex(payment => payment.OrderId);
     }

@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { appUrl } from './app-links';
 import { BrandLogo } from './brand-logo';
+import { browseMenu } from './menu-navigation';
 
 @Component({
   selector: 'app-site-footer',
@@ -13,7 +15,12 @@ import { BrandLogo } from './brand-logo';
           <p class="eyebrow">DORVÉ · FRITURE</p>
           <h2>{{ 'footer.tagline' | t }}</h2>
         </div>
-        <a class="footer-menu-link" [href]="appUrl('customer', '/')">{{ 'home.browse' | t }}</a>
+        <a
+          class="footer-menu-link"
+          [href]="appUrl('customer', '/')"
+          (click)="scrollToCatalog($event)"
+          >{{ 'home.browse' | t }}</a
+        >
       </div>
       <div class="footer-columns">
         <div class="footer-about">
@@ -24,7 +31,9 @@ import { BrandLogo } from './brand-logo';
         </div>
         <div class="footer-links">
           <p class="eyebrow">{{ 'footer.explore' | t }}</p>
-          <a [href]="appUrl('customer', '/')">{{ 'nav.menu' | t }}</a>
+          <a [href]="appUrl('customer', '/')" (click)="scrollToCatalog($event)">
+            {{ 'nav.menu' | t }}
+          </a>
           <a [href]="appUrl('customer', '/cart')">{{ 'nav.cart' | t }}</a>
           <a [href]="appUrl('customer', '/orders')">{{ 'nav.orders' | t }}</a>
         </div>
@@ -44,5 +53,10 @@ import { BrandLogo } from './brand-logo';
   styles: ':host { display: contents; }',
 })
 export class SiteFooter {
+  private readonly router = inject(Router);
   protected readonly appUrl = appUrl;
+
+  protected async scrollToCatalog(event: MouseEvent): Promise<void> {
+    return browseMenu(this.router, event);
+  }
 }

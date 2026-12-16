@@ -84,7 +84,6 @@ export const en: Record<TranslationKey, string> = {
   'menu.reset': 'Show everything',
 
   // Categories
-  'category.all': 'All',
   'category.fries': 'Fries',
   'category.snacks': 'Snacks',
   'category.burgers': 'Burgers',

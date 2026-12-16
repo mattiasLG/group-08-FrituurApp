@@ -1,15 +1,15 @@
-using FrituurApp.Payments.Domain.Entities;
-using FrituurApp.Payments.Domain.Repositories;
+using FrituurApp.Payments.Application.Contracts.Data;
+using FrituurApp.Payments.Application.Contracts.Ports;
 
 namespace FrituurApp.Payments.Application.UseCases.GetPayment;
 
-public sealed class GetPaymentUseCase(IPaymentRepository repository)
+public sealed class GetPaymentUseCase(IGetPayment getPayment)
 {
-    public Task<Payment?> HandleAsync(
+    public Task<PaymentData?> HandleAsync(
         GetPaymentQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
-        return repository.GetByIdAsync(query.PaymentId, cancellationToken);
+        return getPayment.Fetch(query.PaymentId, cancellationToken);
     }
 }

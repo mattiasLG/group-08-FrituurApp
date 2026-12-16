@@ -14,9 +14,8 @@ export interface Product {
   image: string;
 }
 
-/** Category order used by the menu filters (`all` = no filter). */
-export const CATEGORIES: readonly ('all' | ProductCategory)[] = [
-  'all',
+/** Category order used by the menu choices and sections. */
+export const CATEGORIES: readonly ProductCategory[] = [
   'fries',
   'snacks',
   'burgers',

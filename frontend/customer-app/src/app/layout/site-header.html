@@ -1,4 +1,6 @@
-﻿<a class="skip-link" href="#main-content">{{ 'a11y.skipContent' | t }}</a>
+<a class="skip-link" href="#catalog" (click)="skipToContent($event)">
+  {{ 'a11y.skipContent' | t }}
+</a>
 <header class="header" [class.navigation-open]="menuOpen()">
   @if (currentApp === 'customer') {
     <a class="brand" routerLink="/" aria-label="Dorvé"><app-brand-logo /></a>
@@ -70,7 +72,15 @@
     <p class="eyebrow">DORVÉ · FRITURE</p>
     <nav id="site-navigation" [attr.aria-label]="'a11y.navigation' | t">
       @for (item of navItems; track item.labelKey) {
-        @if (item.app === currentApp) {
+        @if (item.app === currentApp && item.labelKey === 'nav.menu') {
+          <a
+            [href]="appUrl(item.app, item.path)"
+            [class.active]="isMenuActive()"
+            [attr.aria-current]="isMenuActive() ? 'page' : null"
+            (click)="browseMenu($event)"
+            >{{ item.labelKey | t }}</a
+          >
+        } @else if (item.app === currentApp) {
           <a
             [routerLink]="item.path"
             routerLinkActive="active"

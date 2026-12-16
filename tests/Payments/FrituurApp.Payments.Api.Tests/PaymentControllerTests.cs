@@ -1,5 +1,7 @@
 using FrituurApp.Payments.Application.Policies;
 using FrituurApp.Payments.Application.Ports;
+using FrituurApp.Payments.Application.Contracts.Data;
+using FrituurApp.Payments.Application.Contracts.Ports;
 using FrituurApp.Payments.Application.UseCases.GetPayment;
 using FrituurApp.Payments.Application.UseCases.MakePayment;
 using FrituurApp.Payments.Application.UseCases.PayForOrder;
@@ -20,7 +22,7 @@ public sealed class PaymentControllerTests
     public async Task MakePayment_ValidCommand_ReturnsCreatedAndPublicResponse()
     {
         var repository = new FakePaymentRepository();
-        var controller = new PaymentController(new MakePaymentUseCase(repository), new GetPaymentUseCase(repository));
+        var controller = CreatePaymentController(repository);
         var orderId = Guid.NewGuid();
 
         var action = await controller.MakePayment(
@@ -40,7 +42,7 @@ public sealed class PaymentControllerTests
     public async Task MakePayment_InvalidCommand_ReturnsBadRequest()
     {
         var repository = new FakePaymentRepository();
-        var controller = new PaymentController(new MakePaymentUseCase(repository), new GetPaymentUseCase(repository));
+        var controller = CreatePaymentController(repository);
 
         var action = await controller.MakePayment(
             new MakePaymentCommand(Guid.Empty, 0m, PaymentMethod.BankTransfer), CancellationToken.None);
@@ -53,7 +55,7 @@ public sealed class PaymentControllerTests
     public async Task GetPayment_ExistingPayment_ReturnsOkWithoutSensitiveCardData()
     {
         var repository = new FakePaymentRepository { StoredPayment = CreateCreditPayment() };
-        var controller = new PaymentController(new MakePaymentUseCase(repository), new GetPaymentUseCase(repository));
+        var controller = CreatePaymentController(repository);
 
         var action = await controller.GetPayment(repository.StoredPayment.Id, CancellationToken.None);
 
@@ -72,7 +74,7 @@ public sealed class PaymentControllerTests
     public async Task GetPayment_MissingPayment_ReturnsNotFound()
     {
         var repository = new FakePaymentRepository();
-        var controller = new PaymentController(new MakePaymentUseCase(repository), new GetPaymentUseCase(repository));
+        var controller = CreatePaymentController(repository);
         var action = await controller.GetPayment(Guid.NewGuid(), CancellationToken.None);
         Assert.IsType<NotFoundResult>(action);
     }
@@ -85,7 +87,7 @@ public sealed class PaymentControllerTests
         var email = new FakeEmailSender();
         var kitchen = new FakeKitchenSender();
         var controller = new ProcessPaymentController(new PayForOrderUseCase(
-            repository, new FakePaymentProcessor(true), new PaymentSucceededPolicy(email, kitchen)));
+            new FakePaymentUnitOfWork(repository), new FakePaymentProcessor(true), new PaymentSucceededPolicy(email, kitchen)));
 
         var action = await controller.ProcessPayment(payment.Id, CancellationToken.None);
 
@@ -103,7 +105,7 @@ public sealed class PaymentControllerTests
         var payment = CreateCreditPayment();
         var repository = new FakePaymentRepository { StoredPayment = payment };
         var controller = new ProcessPaymentController(new PayForOrderUseCase(
-            repository, new FakePaymentProcessor(false),
+            new FakePaymentUnitOfWork(repository), new FakePaymentProcessor(false),
             new PaymentSucceededPolicy(new FakeEmailSender(), new FakeKitchenSender())));
 
         var action = await controller.ProcessPayment(payment.Id, CancellationToken.None);
@@ -117,7 +119,7 @@ public sealed class PaymentControllerTests
     public async Task ProcessPayment_UnknownPayment_ReturnsNotFound()
     {
         var controller = new ProcessPaymentController(new PayForOrderUseCase(
-            new FakePaymentRepository(), new FakePaymentProcessor(true),
+            new FakePaymentUnitOfWork(new FakePaymentRepository()), new FakePaymentProcessor(true),
             new PaymentSucceededPolicy(new FakeEmailSender(), new FakeKitchenSender())));
 
         var action = await controller.ProcessPayment(Guid.NewGuid(), CancellationToken.None);
@@ -131,7 +133,7 @@ public sealed class PaymentControllerTests
         payment.TransitionStatus(PaymentStatus.Failed);
         var repository = new FakePaymentRepository { StoredPayment = payment };
         var controller = new ProcessPaymentController(new PayForOrderUseCase(
-            repository, new FakePaymentProcessor(true),
+            new FakePaymentUnitOfWork(repository), new FakePaymentProcessor(true),
             new PaymentSucceededPolicy(new FakeEmailSender(), new FakeKitchenSender())));
 
         var action = await controller.ProcessPayment(payment.Id, CancellationToken.None);
@@ -142,12 +144,29 @@ public sealed class PaymentControllerTests
         Guid.NewGuid(), PaymentMethod.Credit, PaymentAmount.Create(19.95m),
         CardNumber.Create("4111111111111111"), Cvv.Create("123"), ExpiryDate.Create(12, 2099));
 
-    private sealed class FakePaymentRepository : IPaymentRepository
+    private static PaymentController CreatePaymentController(FakePaymentRepository repository) =>
+        new(new MakePaymentUseCase(new FakePaymentUnitOfWork(repository)), new GetPaymentUseCase(repository));
+
+    private sealed class FakePaymentRepository : IPaymentRepository, IGetPayment
     {
         public Payment? StoredPayment { get; set; }
         public Payment? AddedPayment { get; private set; }
         public Task<Payment?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
             Task.FromResult(StoredPayment?.Id == id ? StoredPayment : null);
+        public Task<PaymentData?> Fetch(Guid paymentId, CancellationToken cancellationToken = default)
+        {
+            var payment = StoredPayment?.Id == paymentId ? StoredPayment : null;
+            return Task.FromResult(payment is null
+                ? null
+                : new PaymentData
+                {
+                    Id = payment.Id,
+                    OrderId = payment.OrderId,
+                    Amount = payment.Amount.Value,
+                    Method = payment.Method,
+                    Status = payment.Status
+                });
+        }
         public Task AddAsync(Payment payment, CancellationToken cancellationToken = default)
         {
             AddedPayment = payment;
@@ -159,6 +178,18 @@ public sealed class PaymentControllerTests
             StoredPayment = payment;
             return Task.CompletedTask;
         }
+    }
+
+    private sealed class FakePaymentUnitOfWork(FakePaymentRepository repository) : IPaymentUnitOfWork
+    {
+        public Task Do() => Task.CompletedTask;
+        public Task DoAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task Save<TRepository>(FrituurApp.Shared.Domain.IAggregateRoot aggregateRoot)
+            where TRepository : FrituurApp.Shared.Domain.IRepository =>
+            throw new NotSupportedException();
+        public TRepository Repo<TRepository>()
+            where TRepository : FrituurApp.Shared.Domain.IRepository =>
+            (TRepository)(object)repository;
     }
 
     private sealed class FakePaymentProcessor(bool successful) : IPaymentProcessor

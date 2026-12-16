@@ -2,6 +2,7 @@
   Component,
   DestroyRef,
   ElementRef,
+  HostListener,
   NgZone,
   afterNextRender,
   computed,
@@ -15,6 +16,7 @@ import { BURGER_OPTIONS, burgerPhoto } from '../../menu/burger-options';
 import { LanguageService } from '../../i18n/language.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { BrandLogo } from '../../layout/brand-logo';
+import { browseMenu } from '../../layout/menu-navigation';
 import {
   CATEGORIES,
   PLACEHOLDER_IMAGE,
@@ -39,7 +41,8 @@ export class MenuPage {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly zone = inject(NgZone);
-  private readonly navigation = inject(Router).currentNavigation();
+  private readonly router = inject(Router);
+  private readonly navigation = this.router.currentNavigation();
   protected readonly intro = signal<'loading' | 'leaving' | 'off'>(
     this.navigation?.previousNavigation === null && !this.navigation.extractedUrl.fragment
       ? 'loading'
@@ -57,15 +60,12 @@ export class MenuPage {
   protected readonly foodInformation = MANUFACTURER_INFORMATION;
   protected readonly demoIngredients = DEMO_INGREDIENTS;
   protected readonly categories = CATEGORIES;
-  protected readonly selectedCategory = signal<'all' | ProductCategory>('all');
+  protected readonly selectedCategory = signal<ProductCategory>('fries');
   protected readonly query = signal('');
   protected readonly selectedProduct = signal<Product | null>(null);
   protected readonly sections = computed(() => {
     const query = this.query().toLocaleLowerCase().trim();
-    return (['fries', 'sauces', 'burgers', 'snacks', 'drinks', 'alcohol'] as ProductCategory[])
-      .filter(
-        (category) => this.selectedCategory() === 'all' || category === this.selectedCategory(),
-      )
+    return this.categories
       .map((category) => ({
         category,
         products: this.products.filter(
@@ -224,10 +224,51 @@ export class MenuPage {
     if (event.target === event.currentTarget && this.intro() === 'leaving') this.intro.set('off');
   }
 
-  protected browse(event: Event): void {
-    if (!this.lenis) return;
-    event.preventDefault();
-    this.lenis.scrollTo('#catalog', { duration: 1.4 });
+  protected browse(event: MouseEvent): Promise<void> {
+    return browseMenu(this.router, event);
+  }
+
+  protected selectCategory(category: ProductCategory): void {
+    const target = this.host.nativeElement.querySelector<HTMLElement>(
+      `#heading-${category}`,
+    );
+    const toolbar = this.host.nativeElement.querySelector<HTMLElement>('.catalog-toolbar');
+    if (!target || !toolbar) return;
+
+    this.selectedCategory.set(category);
+    const toolbarTop = Number.parseFloat(getComputedStyle(toolbar).top) || 0;
+    const reveal = target.closest<HTMLElement>('.will-reveal:not(.is-revealed)');
+    const revealY = reveal
+      ? Number.parseFloat(getComputedStyle(reveal).getPropertyValue('translate').split(' ')[1]) || 0
+      : 0;
+    const scrollTop =
+      target.getBoundingClientRect().top +
+      window.scrollY -
+      revealY -
+      (toolbarTop + toolbar.offsetHeight + 16);
+    if (this.lenis) {
+      this.lenis.scrollTo(scrollTop, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: Math.max(0, scrollTop), behavior: 'smooth' });
+    }
+  }
+
+  protected keepProductInView(event: FocusEvent): void {
+    const product = event.currentTarget as HTMLElement;
+    requestAnimationFrame(() => {
+      const { top, bottom } = product.getBoundingClientRect();
+      const topInset =
+        Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (top >= topInset && bottom <= window.innerHeight) return;
+
+      const visibleHeight = window.innerHeight - topInset;
+      const offset = -(topInset + Math.max(0, (visibleHeight - product.offsetHeight) / 2));
+      if (this.lenis) {
+        this.lenis.scrollTo(product, { offset, duration: 0.5 });
+      } else {
+        product.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+      }
+    });
   }
 
   protected search(event: Event): void {
@@ -241,7 +282,9 @@ export class MenuPage {
     this.quantity.set(1);
     this.removedIngredients.set([]);
     this.preloadBurgerPhotos(product, []);
-    this.host.nativeElement.querySelector<HTMLDialogElement>('.product-dialog')?.showModal();
+    const dialog = this.host.nativeElement.querySelector<HTMLDialogElement>('.product-dialog');
+    dialog?.show();
+    dialog?.querySelector<HTMLButtonElement>('.dialog-close')?.focus();
     this.lenis?.stop();
   }
 
@@ -249,11 +292,20 @@ export class MenuPage {
     this.host.nativeElement.querySelector<HTMLDialogElement>('.product-dialog')?.close();
     this.selectedProduct.set(null);
     this.lenis?.start();
-    this.opener?.focus();
+    const opener = this.opener;
+    requestAnimationFrame(() => opener?.focus());
   }
 
   protected closeOnBackdrop(event: MouseEvent): void {
     if (event.target === event.currentTarget) this.closeProduct();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected closeProductOnEscape(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && this.selectedProduct()) {
+      event.preventDefault();
+      this.closeProduct();
+    }
   }
 
   protected addProduct(product: Product): void {
