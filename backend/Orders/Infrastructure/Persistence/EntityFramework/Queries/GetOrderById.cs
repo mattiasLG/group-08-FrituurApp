@@ -13,7 +13,7 @@ public sealed class GetOrderByIdQuery(
     {
         return await context.Item
                 .AsNoTracking()
-                .Where(x=>x.Id==orderId)
+                .Where(x => x.Id == orderId)
                 .FirstAsync();
     }
 }

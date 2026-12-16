@@ -5,6 +5,7 @@ using FrituurApp.Shared.Logging;
 using FrituurApp.Shared.Application.Contracts.Ports;
 
 namespace FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
+
 public sealed class PolicyDomainEventListenerWithDI(
     IServiceProvider serviceProvider,
     ILogger<PolicyDomainEventListenerWithDI> logger
@@ -50,7 +51,7 @@ public sealed class PolicyDomainEventListenerWithDI(
                     string eventTypeName = domainEvent.GetType().FullName ?? "UnknownDomainEvent";
                     logger.LogInvokingPolicy(policyType.FullName, eventTypeName);
 
-                    await ((dynamic) policy).Execute((dynamic)domainEvent);
+                    await ((dynamic)policy).Execute((dynamic)domainEvent);
                 }
                 catch (Exception ex)
                 {

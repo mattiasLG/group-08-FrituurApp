@@ -2,12 +2,13 @@ using FrituurApp.Orders.Domain.Orders.DomainExceptions;
 using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Orders.Domain.Orders.ValueObjects;
+
 public enum OrderType
 {
     Delivery = 1,
     Pickup = 2
 }
-public sealed record OrderDetails(OrderType Type, DateTime RequestedPickupTime, string DeliveryAddress):ValueObject
+public sealed record OrderDetails(OrderType Type, DateTime RequestedPickupTime, string DeliveryAddress) : ValueObject
 {
     public static OrderDetails Create(string type, DateTime requestedPickupTime, string deliveryAddress)
     {

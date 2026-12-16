@@ -2,7 +2,7 @@ using Aornis;
 
 namespace FrituurApp.Shared.Domain;
 
-public interface IRepository {}
+public interface IRepository { }
 
 public interface IRepository<TAggregateRoot, TId> : IRepository
     where TAggregateRoot : AggregateRoot<TId>

@@ -12,7 +12,7 @@ namespace FrituurApp.Main.Modules;
 public static class ModuleExtensions
 {
     public static IServiceCollection AddModules(
-        this IServiceCollection services, 
+        this IServiceCollection services,
         IConfiguration configuration
     )
     {
@@ -37,9 +37,9 @@ public static class ModuleExtensions
             // await app.Services.MigratePaymentsDatabaseAsync();
             // await app.Services.MigrateTicketsDatabaseAsync();
         }
-        
+
         app.UseWebApiModule();
-        
+
         return app;
     }
 }

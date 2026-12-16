@@ -35,9 +35,9 @@ public static class EFCoreServices
             .AddUnitOfWork();
     }
 
-        private static IServiceCollection AddUnitOfWork(
-        this IServiceCollection services
-    )
+    private static IServiceCollection AddUnitOfWork(
+    this IServiceCollection services
+)
     {
         return services
             .AddScoped<IInventoryUnitOfWork, EntityFrameworkUoW>(sp =>
@@ -48,7 +48,7 @@ public static class EFCoreServices
                 InventoryDomainDbContext context =
                     sp.GetRequiredService<InventoryDomainDbContext>();
 
-                EntityFrameworkUoW uow = new (
+                EntityFrameworkUoW uow = new(
                     context,
                     logger
                 );
@@ -79,9 +79,9 @@ public static class EFCoreServices
         this IServiceCollection services
     )
     {
-        return services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>();;
+        return services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>(); ;
     }
-    
+
     public static WebApplication ApplyMigrations(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();
@@ -96,7 +96,7 @@ public static class EFCoreServices
     {
         using var scope = app.Services.CreateScope();
         DomainDbSeeder seeder = scope.ServiceProvider.GetRequiredService<DomainDbSeeder>();
-        
+
         await seeder.Seed();
 
         return app;

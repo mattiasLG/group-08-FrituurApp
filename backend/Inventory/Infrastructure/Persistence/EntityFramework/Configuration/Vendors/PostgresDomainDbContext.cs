@@ -13,7 +13,7 @@ public sealed class PostgresDomainDbContext(
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         PublishDomainEventsInterceptor publishDomainEventsInterceptor = serviceProvider.GetService<PublishDomainEventsInterceptor>()!;
-        
+
         if (publishDomainEventsInterceptor is not null)
             optionsBuilder.AddInterceptors(publishDomainEventsInterceptor);
 

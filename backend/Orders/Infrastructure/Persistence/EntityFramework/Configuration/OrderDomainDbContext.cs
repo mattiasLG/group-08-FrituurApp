@@ -6,10 +6,10 @@ using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration
 namespace FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration;
 
 public abstract class OrderDomainDbContext : DomainDbContext
-{    
+{
     public DbSet<Order> Order { get; set; }
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new OrderConfiguration());
         base.OnModelCreating(modelBuilder);

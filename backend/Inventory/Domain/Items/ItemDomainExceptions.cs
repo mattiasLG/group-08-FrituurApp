@@ -11,42 +11,42 @@ public class ItemDomainException(string message) : DomainException(message)
 {
 }
 
-public sealed class EmptyItemNameDomainException: ItemDomainException
+public sealed class EmptyItemNameDomainException : ItemDomainException
 {
-    public EmptyItemNameDomainException() : base("Empty Item name Has been passed"){}
+    public EmptyItemNameDomainException() : base("Empty Item name Has been passed") { }
 }
 
-public sealed class EmptyItemDescriptionDomainException: ItemDomainException
+public sealed class EmptyItemDescriptionDomainException : ItemDomainException
 {
-    public EmptyItemDescriptionDomainException() : base("Empty Description name Has been passed"){}
+    public EmptyItemDescriptionDomainException() : base("Empty Description name Has been passed") { }
 }
 
-public sealed class EmptyItemNameIngredientsListException: ItemDomainException
+public sealed class EmptyItemNameIngredientsListException : ItemDomainException
 {
-    public EmptyItemNameIngredientsListException() : base("Empty list of Item Ingredients Has been passed"){}
+    public EmptyItemNameIngredientsListException() : base("Empty list of Item Ingredients Has been passed") { }
 }
 
-public sealed class InvalidItemStockAmountException: ItemDomainException
+public sealed class InvalidItemStockAmountException : ItemDomainException
 {
-    public InvalidItemStockAmountException() : base("Negative stock has been passed"){}
+    public InvalidItemStockAmountException() : base("Negative stock has been passed") { }
 }
 
-public sealed class InvalidItemChangedAmountException: ItemDomainException
+public sealed class InvalidItemChangedAmountException : ItemDomainException
 {
-    public InvalidItemChangedAmountException() : base("Stock cannot be changed to under zero"){}
+    public InvalidItemChangedAmountException() : base("Stock cannot be changed to under zero") { }
 }
 
-public sealed class InvalidItemMinimumStockAmountException: ItemDomainException
+public sealed class InvalidItemMinimumStockAmountException : ItemDomainException
 {
-    public InvalidItemMinimumStockAmountException() : base("Negative minimum stock has been passed"){}
+    public InvalidItemMinimumStockAmountException() : base("Negative minimum stock has been passed") { }
 }
 
-public sealed class InvalidItemAllergensChoiceException: ItemDomainException
+public sealed class InvalidItemAllergensChoiceException : ItemDomainException
 {
-    public InvalidItemAllergensChoiceException(string choice): base($"Invalid allergen choice was given: {choice}"){}
+    public InvalidItemAllergensChoiceException(string choice) : base($"Invalid allergen choice was given: {choice}") { }
 }
 
-public sealed class EmptyItemAllergensList: ItemDomainException
+public sealed class EmptyItemAllergensList : ItemDomainException
 {
-    public EmptyItemAllergensList() : base("Empty allergens list has been passed"){}
+    public EmptyItemAllergensList() : base("Empty allergens list has been passed") { }
 }
