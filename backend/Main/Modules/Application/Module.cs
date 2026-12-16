@@ -16,7 +16,7 @@ public static class ApplicationModule
     }
 
     public static void PrintAllDependecies(
-        this WebApplicationBuilder  builder
+        this WebApplicationBuilder builder
     )
     {
         foreach (var service in builder.Services)

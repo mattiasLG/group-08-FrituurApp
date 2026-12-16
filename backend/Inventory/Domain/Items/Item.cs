@@ -22,7 +22,7 @@ public sealed class Item : AggregateRoot<ItemId>
     public static Item Create(
         LocalizedText name,
         LocalizedText description,
-        LocalizedText Ingredients,
+        LocalizedText ingredients,
         Price price,
         StockQuantity stockQuantity,
         MinimumStockQuantity minimumStockQuantity,
@@ -35,7 +35,7 @@ public sealed class Item : AggregateRoot<ItemId>
             id ?? EntityId.New<ItemId>(),
             name,
             description,
-            Ingredients,
+            ingredients,
             price,
             stockQuantity,
             StockQuantity.Create(0),
@@ -60,7 +60,7 @@ public sealed class Item : AggregateRoot<ItemId>
         MinimumStockQuantity minimumStockQuantity,
         List<Allergen> allergens,
         bool isAvailable
-        ) : base(id)
+    ) : base(id)
     {
         Name = name;
         Description = description;
@@ -73,10 +73,9 @@ public sealed class Item : AggregateRoot<ItemId>
         IsAvailable = isAvailable;
     }
 
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor.
     private Item() : base(default!) { }
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-
+#pragma warning restore CS8618
 
     public void Update(
         LocalizedText? name = null,
@@ -87,7 +86,7 @@ public sealed class Item : AggregateRoot<ItemId>
         MinimumStockQuantity? minimumStockQuantity = null,
         List<Allergen>? allergens = null,
         bool? isAvailable = null
-        )
+    )
     {
         Name = name ?? Name;
         Description = description ?? Description;
@@ -145,6 +144,6 @@ public sealed class Item : AggregateRoot<ItemId>
         Asserts.EnsureNotEmpty(StockQuantity);
         Asserts.EnsureNotEmpty(ReservedStockQuantity);
         Asserts.EnsureNotEmpty(MinimumStockQuantity);
-
+        
     }
 }

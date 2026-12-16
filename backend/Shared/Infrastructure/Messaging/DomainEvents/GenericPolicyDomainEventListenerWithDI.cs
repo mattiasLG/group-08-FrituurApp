@@ -50,7 +50,7 @@ public abstract class GenericPolicyDomainEventListenerWithDI(
                     string eventTypeName = domainEvent.GetType().FullName ?? "UnknownDomainEvent";
                     logger.LogInvokingPolicy(policyType.FullName, eventTypeName);
 
-                    await ((dynamic) policy).Execute((dynamic)domainEvent);
+                    await ((dynamic)policy).Execute((dynamic)domainEvent);
                 }
                 catch (Exception ex)
                 {

@@ -10,7 +10,7 @@ namespace FrituurApp.Main.Modules;
 public static class ModuleExtensions
 {
     public static IServiceCollection AddModules(
-        this IServiceCollection services, 
+        this IServiceCollection services,
         IConfiguration configuration
     )
     {
@@ -28,7 +28,7 @@ public static class ModuleExtensions
         {
             app.Services.ListWolverineHandlers();
         }
-        
+
         app.UseWebApiModule();
         
         

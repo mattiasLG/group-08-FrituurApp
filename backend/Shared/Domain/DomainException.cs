@@ -131,7 +131,7 @@ public sealed class InvalidEmailException(string email)
 {
 }
 
-public sealed class InvalidPriceException: DomainException
+public sealed class InvalidPriceException : DomainException
 {
-    public InvalidPriceException() : base("Negative price has been passed"){}
+    public InvalidPriceException() : base("Negative price has been passed") { }
 }

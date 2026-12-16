@@ -7,9 +7,10 @@ using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Queries;
 
 namespace FrituurApp.Inventory.Main.Modules.Application;
 
-public static class ApplicationModule{
+public static class ApplicationModule
+{
     public static IServiceCollection AddInventoryApplicationModule(
-        this IServiceCollection services, 
+        this IServiceCollection services,
         IConfiguration _configuration
     )
     {

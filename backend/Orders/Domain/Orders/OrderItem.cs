@@ -6,7 +6,7 @@ namespace FrituurApp.Orders.Domain.Orders;
 
 public readonly record struct OrderItemId(Guid Value) : IEntityId;
 
-public sealed class OrderItem:Entity<OrderItemId>
+public sealed class OrderItem : Entity<OrderItemId>
 {
     public Guid InventoryItemId { get; private set; }
 
@@ -41,7 +41,7 @@ public sealed class OrderItem:Entity<OrderItemId>
             price,
             quantity
             );
-        
+
         item.ValidateState();
 
         return item;

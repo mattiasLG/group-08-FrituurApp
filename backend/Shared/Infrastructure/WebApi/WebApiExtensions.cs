@@ -6,6 +6,6 @@ public static class WebApiExtensions
 {
     public static IServiceCollection AddWebApiValidation(this IServiceCollection services)
     {
-        return services.AddValidation(); 
+        return services.AddValidation();
     }
 }

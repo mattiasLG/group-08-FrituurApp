@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
+import { signInForTests } from './auth/auth.testing';
 import { routes } from './app.routes';
 import { LanguageService } from './i18n/language.service';
 import { MockTicketApi } from './tickets/mock-ticket-api';
@@ -9,6 +10,9 @@ import { TicketApi } from './tickets/ticket-api';
 describe('App', () => {
   beforeEach(async () => {
     sessionStorage.clear();
+    localStorage.clear();
+    // The staff pages need a login; see staffGuard.
+    signInForTests('Kitchen');
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes), { provide: TicketApi, useClass: MockTicketApi }],

@@ -7,7 +7,14 @@
   }
   <div class="header-actions">
     <app-language-switcher class="header-language" />
-    <button type="button" class="login">{{ 'nav.login' | t }}</button>
+    @if (auth.account(); as account) {
+      <span class="header-account" [title]="account.email">{{ account.displayName }}</span>
+      <button type="button" class="login" (click)="auth.logout()">{{ 'nav.logout' | t }}</button>
+    } @else {
+      <button type="button" class="login" (click)="loginDialog.show()">
+        {{ 'nav.login' | t }}
+      </button>
+    }
     @if (currentApp === 'customer') {
       <a
         class="cart-link"

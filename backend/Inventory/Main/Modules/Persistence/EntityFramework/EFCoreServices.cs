@@ -63,9 +63,9 @@ public static class EFCoreServices
         this IServiceCollection services
     )
     {
-        return services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>();;
+        return services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>(); ;
     }
-    
+
     public static WebApplication ApplyMigrations(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();
@@ -80,7 +80,7 @@ public static class EFCoreServices
     {
         using var scope = app.Services.CreateScope();
         DomainDbSeeder seeder = scope.ServiceProvider.GetRequiredService<DomainDbSeeder>();
-        
+
         await seeder.Seed();
 
         return app;

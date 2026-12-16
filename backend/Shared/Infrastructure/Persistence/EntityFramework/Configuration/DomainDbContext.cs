@@ -5,7 +5,7 @@ using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration
 namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
 
 public abstract class DomainDbContext : DbContext
-{    
+{
     private readonly Queue<IDomainEvent> _queuedDomainEvents = new();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)

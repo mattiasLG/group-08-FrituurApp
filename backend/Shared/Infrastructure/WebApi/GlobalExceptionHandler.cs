@@ -20,13 +20,13 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
         {
             BadHttpRequestException or DomainException
                 => (StatusCodes.Status400BadRequest, "Bad Request"),
-            ValidationException or ArgumentException or ArgumentNullException 
+            ValidationException or ArgumentException or ArgumentNullException
                 => (StatusCodes.Status422UnprocessableEntity, "Validation Error"),
-            NotFoundException 
+            NotFoundException
                 => (StatusCodes.Status404NotFound, "Not Found"),
             UnauthorizedAccessException
                 => (StatusCodes.Status401Unauthorized, "Unauthorized"),
-            InvalidOperationException 
+            InvalidOperationException
                 => (StatusCodes.Status409Conflict, "Conflict"),
             _ => (StatusCodes.Status500InternalServerError, "An error occurred")
         };
@@ -46,6 +46,6 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
         httpContext.Response.StatusCode = statusCode;
         await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
-        return true; 
+        return true;
     }
 }

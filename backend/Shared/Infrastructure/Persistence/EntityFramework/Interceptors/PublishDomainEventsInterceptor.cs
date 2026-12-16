@@ -10,12 +10,12 @@ namespace FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Intercept
 public sealed class PublishDomainEventsInterceptor(
     IDomainEventPublisher domainEventPublisher,
     ILogger<PublishDomainEventsInterceptor> logger
-) 
+)
     : SaveChangesInterceptor
 {
     public override async ValueTask<InterceptionResult<int>> SavingChangesAsync(
-        DbContextEventData eventData, 
-        InterceptionResult<int> result, 
+        DbContextEventData eventData,
+        InterceptionResult<int> result,
         CancellationToken cancellationToken = default)
     {
         logger.LogInterceptingSavingChanges();
@@ -26,7 +26,7 @@ public sealed class PublishDomainEventsInterceptor(
         var events = context.ChangeTracker.Entries<IAggregateRoot>()
             .Select(x => x.Entity)
             .Where(x => x.DomainEvents.Count != 0)
-            .SelectMany(x => 
+            .SelectMany(x =>
             {
                 var domainEvents = x.DomainEvents.ToList();
                 x.ClearDomainEvents();
@@ -41,12 +41,12 @@ public sealed class PublishDomainEventsInterceptor(
     }
 
     public override async ValueTask<int> SavedChangesAsync(
-        SaveChangesCompletedEventData eventData, 
-        int result, 
+        SaveChangesCompletedEventData eventData,
+        int result,
         CancellationToken cancellationToken = default)
     {
         logger.LogInterceptingSavedChanges();
-        
+
         if (eventData.Context is DomainDbContext domainContext)
         {
             IReadOnlyCollection<IDomainEvent> eventsToPublish = domainContext.GetQueuedDomainEvents();

@@ -24,7 +24,7 @@ public abstract class GenericDomainEventPublisher(
     {
         string listenerName = listener.GetType().FullName ?? "UnknownDomainEventListener";
         logger.LogRegisteringDomainEventListener(listenerName);
-            
+
         listeners.Add(listener);
     }
 }

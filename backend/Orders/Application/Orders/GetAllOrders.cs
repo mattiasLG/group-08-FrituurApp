@@ -8,7 +8,7 @@ public sealed record GetAllOrdersInput();
 
 public sealed class GetAllOrders(
     IGetAllOrders getAllOrders
-):IUseCase<GetAllOrdersInput,IReadOnlyList<OrderData>>
+) : IUseCase<GetAllOrdersInput, IReadOnlyList<OrderData>>
 {
     public Task<IReadOnlyList<OrderData>> Execute(GetAllOrdersInput input)
     {
