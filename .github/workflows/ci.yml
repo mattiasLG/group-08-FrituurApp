@@ -67,7 +67,7 @@ jobs:
 
           echo "Found ${#projects[@]} test projects."
 
-          failed=0
+          failed_projects=()
 
           for project in "${projects[@]}"; do
             project_name=$(basename "$project" .csproj)
@@ -76,22 +76,24 @@ jobs:
 
             if dotnet test "$project" \
               --configuration Release \
-              --no-restore \
               --logger "trx;LogFileName=${project_name}.trx" \
               --results-directory TestResults; then
               echo "PASSED: $project"
             else
               echo "FAILED: $project"
-              failed=1
+              failed_projects+=("$project")
             fi
 
             echo "::endgroup::"
           done
 
-          if [ "$failed" -ne 0 ]; then
-            echo "One or more test projects failed."
+          if [ ${#failed_projects[@]} -gt 0 ]; then
+            echo "The following test projects failed:"
+            printf '%s\n' "${failed_projects[@]}"
             exit 1
           fi
+
+          echo "All backend test projects passed."
 
       - name: Upload backend test results
         if: always()
