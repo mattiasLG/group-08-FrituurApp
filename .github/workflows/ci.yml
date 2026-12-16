@@ -9,64 +9,124 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
+
+  # ==========================================
+  # BACKEND
+  # ==========================================
   backend:
     name: Backend (.NET)
     runs-on: ubuntu-latest
-    
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: test
-          POSTGRES_PASSWORD: test
-          POSTGRES_DB: OrdersTest
-        ports:
-          - 5433:5432
-        options: >-
-          --health-cmd "pg_isready -U test -d OrdersTest"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
 
-      - name: Build solution
-        run: dotnet build FrituurApp.slnx --configuration Release
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
 
-      # Test projects are not (all) part of the solution, so run every *Tests.csproj.
-      - name: Run tests
+      - name: Display .NET version
+        run: dotnet --version
+
+      - name: Restore solution
+        run: dotnet restore FrituurApp.slnx
+
+      - name: Check C# formatting
+        run: dotnet format FrituurApp.slnx --verify-no-changes --no-restore
+
+      - name: Build solution
+        run: dotnet build FrituurApp.slnx --configuration Release --no-restore
+
+      - name: Check vulnerable NuGet packages
+        run: dotnet list package --vulnerable --include-transitive
+
+      - name: Discover and run all backend tests
+        shell: bash
         run: |
-          projects=$(find backend -name '*Tests.csproj')
-          if [ -z "$projects" ]; then
+          mkdir -p TestResults
+
+          mapfile -t projects < <(find tests -type f -name '*Tests.csproj' | sort)
+
+          if [ ${#projects[@]} -eq 0 ]; then
             echo "No test projects found."
-            exit 0
+            exit 1
           fi
-          for project in $projects; do
-            echo "::group::$project"
-            dotnet test "$project" --configuration Release
+
+          echo "Found ${#projects[@]} test projects."
+
+          failed=0
+
+          for project in "${projects[@]}"; do
+            project_name=$(basename "$project" .csproj)
+
+            echo "::group::Testing $project"
+
+            if dotnet test "$project" \
+              --configuration Release \
+              --no-restore \
+              --logger "trx;LogFileName=${project_name}.trx" \
+              --results-directory TestResults; then
+              echo "PASSED: $project"
+            else
+              echo "FAILED: $project"
+              failed=1
+            fi
+
             echo "::endgroup::"
           done
 
+          if [ "$failed" -ne 0 ]; then
+            echo "One or more test projects failed."
+            exit 1
+          fi
+
+      - name: Upload backend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: TestResults/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ==========================================
+  # FRONTEND
+  # ==========================================
   frontend:
     name: Frontend (${{ matrix.app }})
     runs-on: ubuntu-latest
+
     strategy:
       fail-fast: false
       matrix:
-        app: [customer-app, kitchen-app, admin-app]
+        app:
+          - customer-app
+          - kitchen-app
+          - admin-app
+
     defaults:
       run:
         working-directory: frontend/${{ matrix.app }}
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22.x'
           cache: npm
@@ -75,8 +135,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      - name: Check frontend security
+        run: npm audit --audit-level=high
+
+      - name: Lint frontend
+        run: npm run lint --if-present
+
+      - name: Build frontend
         run: npm run build
 
-      - name: Test
+      - name: Test frontend
         run: npm test -- --watch=false
