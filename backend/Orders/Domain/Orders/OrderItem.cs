@@ -21,7 +21,7 @@ public sealed class OrderItem : Entity<OrderItemId>
         Guid inventoryItemId,
         Price price,
         int quantity
-        ):base(id)
+        ) : base(id)
     {
         InventoryItemId = inventoryItemId;
         Price = price;

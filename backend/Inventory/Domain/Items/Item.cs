@@ -131,7 +131,7 @@ public sealed class Item : AggregateRoot<ItemId>
 
     public bool CheckIfEnoughStock(int amount)
     {
-        return StockQuantity.Amount-ReservedStockQuantity.Amount-amount>=0;
+        return StockQuantity.Amount - ReservedStockQuantity.Amount - amount >= 0;
     }
 
     public override void ValidateState()
@@ -144,6 +144,6 @@ public sealed class Item : AggregateRoot<ItemId>
         Asserts.EnsureNotEmpty(StockQuantity);
         Asserts.EnsureNotEmpty(ReservedStockQuantity);
         Asserts.EnsureNotEmpty(MinimumStockQuantity);
-        
+
     }
 }

@@ -7,12 +7,12 @@ public static class ItemAsserts
 {
     public static void EnsureStockDoesNotGoNegetive(int amount, int toChange)
     {
-        BaseDomainAsserts.EnsureNotNegative<InsufficientStockException>(amount-toChange);
+        BaseDomainAsserts.EnsureNotNegative<InsufficientStockException>(amount - toChange);
     }
 
     public static void EnsureReservingStockDoesNotGoNegetive(StockQuantity stock, StockQuantity reserved, int toReserve)
     {
-        BaseDomainAsserts.EnsureNotNegative<InsufficientStockToReserve>(stock.Amount-reserved.Amount-toReserve);
+        BaseDomainAsserts.EnsureNotNegative<InsufficientStockToReserve>(stock.Amount - reserved.Amount - toReserve);
     }
 }
 
@@ -64,17 +64,17 @@ public sealed class EmptyItemAllergensList : ItemDomainException
 public sealed class InsufficientStockException : ItemDomainException
 {
     public InsufficientStockException(ItemId itemId, int requested, int available)
-    :base($"Item {itemId}: requested {requested} but only {available} in stock.")
+    : base($"Item {itemId}: requested {requested} but only {available} in stock.")
     {
     }
 
     public InsufficientStockException()
-    :base($"Insufficient stock")
+    : base($"Insufficient stock")
     {
     }
 }
 
-public sealed class InsufficientStockToReserve: ItemDomainException
+public sealed class InsufficientStockToReserve : ItemDomainException
 {
-    public InsufficientStockToReserve() : base("Empty Item name Has been passed"){}
+    public InsufficientStockToReserve() : base("Empty Item name Has been passed") { }
 }

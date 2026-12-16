@@ -5,6 +5,7 @@ using FrituurApp.Shared.Logging;
 using FrituurApp.Shared.Application.Contracts.Ports;
 
 namespace FrituurApp.Shared.Infrastructure.Messaging.DomainEvents;
+
 public abstract class GenericPolicyDomainEventListenerWithDI(
     IServiceProvider serviceProvider,
     ILogger<GenericPolicyDomainEventListenerWithDI> logger

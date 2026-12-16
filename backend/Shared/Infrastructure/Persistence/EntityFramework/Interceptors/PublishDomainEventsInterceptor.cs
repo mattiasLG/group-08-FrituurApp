@@ -50,7 +50,7 @@ public sealed class PublishDomainEventsInterceptor(
         if (eventData.Context is DomainDbContext domainContext)
         {
             IReadOnlyCollection<IDomainEvent> eventsToPublish = domainContext.GetQueuedDomainEvents();
-            
+
             foreach (var domainEvent in eventsToPublish)
                 await domainEventPublisher.Publish(domainEvent);
 

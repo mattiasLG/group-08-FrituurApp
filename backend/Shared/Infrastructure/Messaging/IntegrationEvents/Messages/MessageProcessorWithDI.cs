@@ -28,11 +28,11 @@ public class MessageProcessorWithDI(
         string operationId = ctx.OperationId
             ?? throw new InvalidOperationException("OperationId is null in ConsumerContext");
 
-        IController<ConsumerContext> controller = 
+        IController<ConsumerContext> controller =
             scopedProvider.GetKeyedService<IController<ConsumerContext>>(operationId)
             ?? throw new InvalidOperationException(
                 $"No controller for AsyncAPI operation ID: {operationId}");
-        
+
         try
         {
             await controller.Handle(ctx);

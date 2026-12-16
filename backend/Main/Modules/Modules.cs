@@ -30,8 +30,8 @@ public static class ModuleExtensions
         }
 
         app.UseWebApiModule();
-        
-        
+
+
         return app;
     }
 

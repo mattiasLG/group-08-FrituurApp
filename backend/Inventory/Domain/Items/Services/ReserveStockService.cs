@@ -6,7 +6,7 @@ public static class ReserveStockService
 {
     public static IReadOnlyList<Item> Reserve(IReadOnlyList<(Item, int)> values)
     {
-        
+
         foreach ((Item item, int amount) in values)
         {
             if (!item.CheckIfEnoughStock(amount))
@@ -17,7 +17,7 @@ public static class ReserveStockService
 
         IList<Item> result = [];
 
-        foreach((Item item, int amount) in values)
+        foreach ((Item item, int amount) in values)
         {
             item.ReserveStock(amount);
             result.Add(item);

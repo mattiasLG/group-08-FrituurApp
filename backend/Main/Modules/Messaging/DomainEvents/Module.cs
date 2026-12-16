@@ -14,9 +14,9 @@ public static class DomainEventModule
         return services
             .RegisterDomainEventPublisher();
     }
-    
+
     private static IServiceCollection RegisterDomainEventPublisher(this IServiceCollection services)
     {
-        return services.AddScoped<IDomainEventPublisher,WolverineDomainEventPublisher>();
+        return services.AddScoped<IDomainEventPublisher, WolverineDomainEventPublisher>();
     }
 }
