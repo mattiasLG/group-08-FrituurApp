@@ -1,3 +1,4 @@
+using FrituurApp.Payments.Application.Contracts.Data;
 using FrituurApp.Payments.Domain.Entities;
 using FrituurApp.Payments.Domain.Enums;
 
@@ -16,6 +17,14 @@ public sealed record PaymentResponse(
             payment.Id,
             payment.OrderId,
             payment.Amount.Value,
+            payment.Method,
+            payment.Status);
+
+    public static PaymentResponse From(PaymentData payment) =>
+        new(
+            payment.Id,
+            payment.OrderId,
+            payment.Amount,
             payment.Method,
             payment.Status);
 }

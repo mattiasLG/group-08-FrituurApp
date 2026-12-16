@@ -1,8 +1,9 @@
 using FrituurApp.Payments.Domain.Entities;
+using FrituurApp.Shared.Domain;
 
 namespace FrituurApp.Payments.Domain.Repositories;
 
-public interface IPaymentRepository
+public interface IPaymentRepository : IRepository
 {
     Task<Payment?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 

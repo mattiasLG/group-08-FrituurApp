@@ -72,7 +72,7 @@ public class PaymentTests
     public async Task MakePayment_ShouldCreateAndPersistPendingPayment()
     {
         var repository = new TestPaymentRepository();
-        var useCase = new MakePaymentUseCase(repository);
+        var useCase = new MakePaymentUseCase(new TestPaymentUnitOfWork(repository));
         var orderId = Guid.NewGuid();
 
         var payment = await useCase.HandleAsync(
@@ -100,7 +100,7 @@ public class PaymentTests
         var emailSender = new TestPaymentConfirmationEmailSender();
         var kitchenSender = new TestKitchenOrderSender();
         var policy = new PaymentSucceededPolicy(emailSender, kitchenSender);
-        var useCase = new PayForOrderUseCase(repository, processor, policy);
+        var useCase = new PayForOrderUseCase(new TestPaymentUnitOfWork(repository), processor, policy);
 
         var result = await useCase.HandleAsync(new PayForOrderCommand(payment.Id));
 
@@ -121,7 +121,7 @@ public class PaymentTests
         var kitchenSender = new TestKitchenOrderSender();
         var policy = new PaymentSucceededPolicy(emailSender, kitchenSender);
         var useCase = new PayForOrderUseCase(
-            repository,
+            new TestPaymentUnitOfWork(repository),
             new TestPaymentProcessor(successful: false),
             policy);
 
@@ -168,6 +168,25 @@ public class PaymentTests
             UpdatedPayment = payment;
             return Task.CompletedTask;
         }
+    }
+
+    private sealed class TestPaymentUnitOfWork(TestPaymentRepository repository) : IPaymentUnitOfWork
+    {
+        public Task Do() => Task.CompletedTask;
+
+        public Task DoAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.CompletedTask;
+        }
+
+        public Task Save<TRepository>(FrituurApp.Shared.Domain.IAggregateRoot aggregateRoot)
+            where TRepository : FrituurApp.Shared.Domain.IRepository =>
+            throw new NotSupportedException();
+
+        public TRepository Repo<TRepository>()
+            where TRepository : FrituurApp.Shared.Domain.IRepository =>
+            (TRepository)(object)repository;
     }
 
     private sealed class TestPaymentProcessor(bool successful) : IPaymentProcessor

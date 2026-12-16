@@ -1,6 +1,6 @@
 using FrituurApp.Payments.Application;
 using FrituurApp.Payments.Infrastructure;
-using FrituurApp.Payments.Infrastructure.Persistence;
+using FrituurApp.Payments.Infrastructure.Persistence.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,7 +21,7 @@ public static class PaymentsModule
     public static async Task MigratePaymentsDatabaseAsync(this IServiceProvider services)
     {
         await using var scope = services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<PaymentsDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<PaymentsDomainDbContext>();
         await dbContext.Database.MigrateAsync();
     }
 }

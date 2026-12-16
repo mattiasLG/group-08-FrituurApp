@@ -8,7 +8,7 @@ using FrituurApp.Payments.Domain.Repositories;
 namespace FrituurApp.Payments.Application.UseCases.PayForOrder;
 
 public sealed class PayForOrderUseCase(
-    IPaymentRepository repository,
+    IPaymentUnitOfWork unitOfWork,
     IPaymentProcessor paymentProcessor,
     PaymentSucceededPolicy paymentSucceededPolicy)
 {
@@ -18,6 +18,7 @@ public sealed class PayForOrderUseCase(
     {
         ArgumentNullException.ThrowIfNull(command);
 
+        var repository = unitOfWork.Repo<IPaymentRepository>();
         var payment = await repository.GetByIdAsync(command.PaymentId, cancellationToken)
             ?? throw new KeyNotFoundException($"Payment '{command.PaymentId}' was not found.");
 
@@ -32,13 +33,13 @@ public sealed class PayForOrderUseCase(
             successful ? PaymentStatus.Successful : PaymentStatus.Failed);
 
         await repository.UpdateAsync(payment, cancellationToken);
+        var succeededEvent = successful
+            ? payment.DomainEvents.OfType<PaymentSucceededEvent>().Single()
+            : null;
+        await unitOfWork.DoAsync(cancellationToken);
 
-        if (successful)
+        if (succeededEvent is not null)
         {
-            var succeededEvent = payment.DomainEvents
-                .OfType<PaymentSucceededEvent>()
-                .Single();
-
             await paymentSucceededPolicy.HandleAsync(succeededEvent, cancellationToken);
             payment.ClearDomainEvents();
         }

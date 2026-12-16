@@ -1,5 +1,7 @@
 using FrituurApp.Payments.Application.Policies;
 using FrituurApp.Payments.Application.Ports;
+using FrituurApp.Payments.Application.Contracts.Data;
+using FrituurApp.Payments.Application.Contracts.Ports;
 using FrituurApp.Payments.Application.UseCases.GetPayment;
 using FrituurApp.Payments.Application.UseCases.MakePayment;
 using FrituurApp.Payments.Application.UseCases.PayForOrder;
@@ -21,7 +23,7 @@ public sealed class PaymentUseCaseTests
     public async Task MakePayment_CreatesAndPersistsPendingCreditPayment()
     {
         var repository = new FakePaymentRepository();
-        var useCase = new MakePaymentUseCase(repository);
+        var useCase = new MakePaymentUseCase(new FakePaymentUnitOfWork(repository));
         var orderId = Guid.NewGuid();
 
         var payment = await useCase.HandleAsync(new MakePaymentCommand(
@@ -40,7 +42,7 @@ public sealed class PaymentUseCaseTests
     public async Task MakePayment_CreatesBankTransferWithoutCardDetails()
     {
         var repository = new FakePaymentRepository();
-        var payment = await new MakePaymentUseCase(repository).HandleAsync(
+        var payment = await new MakePaymentUseCase(new FakePaymentUnitOfWork(repository)).HandleAsync(
             new MakePaymentCommand(Guid.NewGuid(), 8m, PaymentMethod.BankTransfer));
 
         Assert.Equal(PaymentMethod.BankTransfer, payment.Method);
@@ -53,7 +55,7 @@ public sealed class PaymentUseCaseTests
     [Fact]
     public async Task MakePayment_NullCommand_Throws()
     {
-        var useCase = new MakePaymentUseCase(new FakePaymentRepository());
+        var useCase = new MakePaymentUseCase(new FakePaymentUnitOfWork(new FakePaymentRepository()));
         await Assert.ThrowsAsync<ArgumentNullException>(() => useCase.HandleAsync(null!));
     }
 
@@ -64,7 +66,7 @@ public sealed class PaymentUseCaseTests
     {
         var repository = new FakePaymentRepository();
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() =>
-            new MakePaymentUseCase(repository).HandleAsync(
+            new MakePaymentUseCase(new FakePaymentUnitOfWork(repository)).HandleAsync(
                 new MakePaymentCommand(Guid.NewGuid(), amount, PaymentMethod.BankTransfer)));
         Assert.Equal(0, repository.AddCalls);
     }
@@ -74,7 +76,7 @@ public sealed class PaymentUseCaseTests
     {
         var repository = new FakePaymentRepository();
         await Assert.ThrowsAsync<ArgumentException>(() =>
-            new MakePaymentUseCase(repository).HandleAsync(
+            new MakePaymentUseCase(new FakePaymentUnitOfWork(repository)).HandleAsync(
                 new MakePaymentCommand(Guid.NewGuid(), 5m, PaymentMethod.Credit)));
         Assert.Equal(0, repository.AddCalls);
     }
@@ -84,7 +86,7 @@ public sealed class PaymentUseCaseTests
     {
         var repository = new FakePaymentRepository();
         await Assert.ThrowsAsync<ArgumentException>(() =>
-            new MakePaymentUseCase(repository).HandleAsync(
+            new MakePaymentUseCase(new FakePaymentUnitOfWork(repository)).HandleAsync(
                 new MakePaymentCommand(Guid.NewGuid(), 5m, PaymentMethod.BankTransfer, ExpiryMonth: 12)));
         Assert.Equal(0, repository.AddCalls);
     }
@@ -94,7 +96,7 @@ public sealed class PaymentUseCaseTests
     {
         var repository = new FakePaymentRepository();
         using var cts = new CancellationTokenSource();
-        await new MakePaymentUseCase(repository).HandleAsync(
+        await new MakePaymentUseCase(new FakePaymentUnitOfWork(repository)).HandleAsync(
             new MakePaymentCommand(Guid.NewGuid(), 5m, PaymentMethod.BankTransfer), cts.Token);
         Assert.Equal(cts.Token, repository.LastCancellationToken);
     }
@@ -104,7 +106,9 @@ public sealed class PaymentUseCaseTests
     {
         var repository = new FakePaymentRepository { StoredPayment = CreatePayment() };
         var result = await new GetPaymentUseCase(repository).HandleAsync(new GetPaymentQuery(repository.StoredPayment.Id));
-        Assert.Same(repository.StoredPayment, result);
+        Assert.NotNull(result);
+        Assert.Equal(repository.StoredPayment.Id, result.Id);
+        Assert.Equal(repository.StoredPayment.Amount.Value, result.Amount);
         Assert.Equal(repository.StoredPayment.Id, repository.LastRequestedId);
     }
 
@@ -237,9 +241,9 @@ public sealed class PaymentUseCaseTests
         FakePaymentProcessor processor,
         FakeEmailSender email,
         FakeKitchenSender kitchen) =>
-        new(repository, processor, new PaymentSucceededPolicy(email, kitchen));
+        new(new FakePaymentUnitOfWork(repository), processor, new PaymentSucceededPolicy(email, kitchen));
 
-    private sealed class FakePaymentRepository : IPaymentRepository
+    private sealed class FakePaymentRepository : IPaymentRepository, IGetPayment
     {
         public Payment? StoredPayment { get; set; }
         public Payment? AddedPayment { get; private set; }
@@ -253,6 +257,23 @@ public sealed class PaymentUseCaseTests
             LastRequestedId = id;
             LastCancellationToken = cancellationToken;
             return Task.FromResult(StoredPayment?.Id == id ? StoredPayment : null);
+        }
+
+        public Task<PaymentData?> Fetch(Guid paymentId, CancellationToken cancellationToken = default)
+        {
+            LastRequestedId = paymentId;
+            LastCancellationToken = cancellationToken;
+            var payment = StoredPayment?.Id == paymentId ? StoredPayment : null;
+            return Task.FromResult(payment is null
+                ? null
+                : new PaymentData
+                {
+                    Id = payment.Id,
+                    OrderId = payment.OrderId,
+                    Amount = payment.Amount.Value,
+                    Method = payment.Method,
+                    Status = payment.Status
+                });
         }
 
         public Task AddAsync(Payment payment, CancellationToken cancellationToken = default)
@@ -270,6 +291,25 @@ public sealed class PaymentUseCaseTests
             LastCancellationToken = cancellationToken;
             return Task.CompletedTask;
         }
+    }
+
+    private sealed class FakePaymentUnitOfWork(FakePaymentRepository repository) : IPaymentUnitOfWork
+    {
+        public Task Do() => Task.CompletedTask;
+
+        public Task DoAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.CompletedTask;
+        }
+
+        public Task Save<TRepository>(FrituurApp.Shared.Domain.IAggregateRoot aggregateRoot)
+            where TRepository : FrituurApp.Shared.Domain.IRepository =>
+            throw new NotSupportedException();
+
+        public TRepository Repo<TRepository>()
+            where TRepository : FrituurApp.Shared.Domain.IRepository =>
+            (TRepository)(object)repository;
     }
 
     private sealed class FakePaymentProcessor(bool successful) : IPaymentProcessor

@@ -1,10 +1,11 @@
 using FrituurApp.Payments.Domain.Entities;
 using FrituurApp.Payments.Domain.Repositories;
 using FrituurApp.Payments.Domain.ValueObjects;
+using FrituurApp.Payments.Application.Ports;
 
 namespace FrituurApp.Payments.Application.UseCases.MakePayment;
 
-public sealed class MakePaymentUseCase(IPaymentRepository repository)
+public sealed class MakePaymentUseCase(IPaymentUnitOfWork unitOfWork)
 {
     public async Task<Payment> HandleAsync(
         MakePaymentCommand command,
@@ -26,7 +27,8 @@ public sealed class MakePaymentUseCase(IPaymentRepository repository)
                     command.ExpiryYear
                         ?? throw new ArgumentException("Expiry year is required.", nameof(command))));
 
-        await repository.AddAsync(payment, cancellationToken);
+        await unitOfWork.Repo<IPaymentRepository>().AddAsync(payment, cancellationToken);
+        await unitOfWork.DoAsync(cancellationToken);
 
         return payment;
     }

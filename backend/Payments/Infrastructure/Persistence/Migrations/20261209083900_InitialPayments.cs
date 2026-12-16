@@ -2,17 +2,19 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using FrituurApp.Payments.Infrastructure.Persistence.Configuration;
+using FrituurApp.Payments.Infrastructure.Persistence.Configuration.Vendors;
 
 namespace FrituurApp.Payments.Infrastructure.Persistence.Migrations;
 
-[DbContext(typeof(PaymentsDbContext))]
+[DbContext(typeof(PostgresDomainDbContext))]
 [Migration("20261209083900_InitialPayments")]
 public partial class InitialPayments : Migration
 {
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
         modelBuilder
-            .HasDefaultSchema(PaymentsDbContext.Schema)
+            .HasDefaultSchema(PaymentsDomainDbContext.Schema)
             .HasAnnotation("ProductVersion", "10.0.7")
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -43,17 +45,17 @@ public partial class InitialPayments : Migration
 
             entity.HasKey("Id");
             entity.HasIndex("OrderId");
-            entity.ToTable("payments", PaymentsDbContext.Schema);
+            entity.ToTable("payments", PaymentsDomainDbContext.Schema);
         });
     }
 
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.EnsureSchema(name: PaymentsDbContext.Schema);
+        migrationBuilder.EnsureSchema(name: PaymentsDomainDbContext.Schema);
 
         migrationBuilder.CreateTable(
             name: "payments",
-            schema: PaymentsDbContext.Schema,
+            schema: PaymentsDomainDbContext.Schema,
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -79,7 +81,7 @@ public partial class InitialPayments : Migration
 
         migrationBuilder.CreateIndex(
             name: "IX_payments_OrderId",
-            schema: PaymentsDbContext.Schema,
+            schema: PaymentsDomainDbContext.Schema,
             table: "payments",
             column: "OrderId");
     }
@@ -88,6 +90,6 @@ public partial class InitialPayments : Migration
     {
         migrationBuilder.DropTable(
             name: "payments",
-            schema: PaymentsDbContext.Schema);
+            schema: PaymentsDomainDbContext.Schema);
     }
 }
