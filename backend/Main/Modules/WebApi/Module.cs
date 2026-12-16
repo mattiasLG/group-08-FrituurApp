@@ -1,3 +1,4 @@
+using FrituurApp.Accounts.Main;
 using FrituurApp.Inventory.Main.Modules.WebApi;
 using FrituurApp.Orders.Main.Modules.WebApi;
 using FrituurApp.Orders.Infrastructure.WebApi.Controllers.Order;
@@ -15,9 +16,8 @@ public static class WebApiModule
         IConfiguration configuration
     )
     {
-        services.AddControllers()
-            .AddApplicationPart(typeof(PlaceOrderController).Assembly)
-            .AddApplicationPart(typeof(PaymentController).Assembly);
+        services.AddControllers();
+        // .AddApplicationPart(typeof(PaymentController).Assembly);
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
@@ -56,6 +56,8 @@ public static class WebApiModule
     {
         app.UseExceptionHandler();
         app.UseCors();
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         string specificationName = (app.Configuration["WebApi:Version"] ?? "v1")
             + (app.Configuration["WebApi:Format"] ?? ".yaml");
@@ -74,9 +76,11 @@ public static class WebApiModule
         app.UseHttpsRedirection();
         app.MapHealthChecks("/health");
         app.AddInventoryRoutes();
-        app.MapOrdersModule();
         app.MapTicketsModule();
+        app.MapAccountsModule();
+        app.AddOrderRoutes();
+        // app.MapTicketsModule();
 
         return app;
-        }
+    }
 }

@@ -13,7 +13,7 @@ public sealed class PostgresDomainDbContext(
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         PublishDomainEventsInterceptor publishDomainEventsInterceptor = serviceProvider.GetService<PublishDomainEventsInterceptor>()!;
-        
+
         if (publishDomainEventsInterceptor is not null)
             optionsBuilder.AddInterceptors(publishDomainEventsInterceptor);
 
@@ -22,9 +22,9 @@ public sealed class PostgresDomainDbContext(
 
     private string BuildConnectionString()
     {
-        string connectionString = configuration.GetValue<string>("Database:ConnectionString")!;
-        string username = configuration.GetValue<string>("Database:Username")!;
-        string password = configuration.GetValue<string>("Database:Password")!;
+        string connectionString = configuration.GetValue<string>("Inventory:Database:ConnectionString")!;
+        string username = configuration.GetValue<string>("Inventory:Database:Username")!;
+        string password = configuration.GetValue<string>("Inventory:Database:Password")!;
 
         return connectionString.Replace("{username}", username).Replace("{password}", password);
     }

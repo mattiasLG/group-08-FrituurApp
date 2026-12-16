@@ -12,7 +12,7 @@ public sealed record DecreaseItemStockInput(
 );
 
 public sealed class DecreaseItemStock(
-    IUnitOfWork uow,
+    IInventoryUnitOfWork uow,
     ILogger<DecreaseItemStock> logger
 ) : IUseCase<DecreaseItemStockInput>
 {

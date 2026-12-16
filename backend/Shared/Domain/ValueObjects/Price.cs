@@ -1,0 +1,13 @@
+namespace FrituurApp.Shared.Domain.ValueObjects;
+
+public sealed record Price(decimal Amount) : ValueObject
+{
+    public static Price Create(decimal amount)
+    {
+        BaseDomainAsserts.EnsureNotNegative<InvalidPriceException>(amount);
+
+        return new Price(decimal.Round(amount, 2, MidpointRounding.AwayFromZero));
+    }
+
+    public static Price Zero => new(0m);
+}

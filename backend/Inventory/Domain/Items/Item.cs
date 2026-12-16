@@ -2,6 +2,7 @@ using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Shared.Domain;
+using FrituurApp.Shared.Domain.ValueObjects;
 
 namespace FrituurApp.Inventory.Domain.Items;
 
@@ -21,7 +22,7 @@ public sealed class Item : AggregateRoot<ItemId>
     public static Item Create(
         LocalizedText name,
         LocalizedText description,
-        LocalizedText Ingredients,
+        LocalizedText ingredients,
         Price price,
         StockQuantity stockQuantity,
         MinimumStockQuantity minimumStockQuantity,
@@ -34,7 +35,7 @@ public sealed class Item : AggregateRoot<ItemId>
             id ?? EntityId.New<ItemId>(),
             name,
             description,
-            Ingredients,
+            ingredients,
             price,
             stockQuantity,
             minimumStockQuantity,
@@ -57,7 +58,7 @@ public sealed class Item : AggregateRoot<ItemId>
         MinimumStockQuantity minimumStockQuantity,
         List<Allergen> allergens,
         bool isAvailable
-        ) : base(id)
+    ) : base(id)
     {
         Name = name;
         Description = description;
@@ -69,25 +70,24 @@ public sealed class Item : AggregateRoot<ItemId>
         IsAvailable = isAvailable;
     }
 
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor.
     private Item() : base(default!) { }
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-
+#pragma warning restore CS8618
 
     public void Update(
         LocalizedText? name = null,
         LocalizedText? description = null,
-        LocalizedText? Ingredients = null,
+        LocalizedText? ingredients = null,
         Price? price = null,
         StockQuantity? stockQuantity = null,
         MinimumStockQuantity? minimumStockQuantity = null,
         List<Allergen>? allergens = null,
         bool? isAvailable = null
-        )
+    )
     {
         Name = name ?? Name;
         Description = description ?? Description;
-        Ingredients = Ingredients ?? Ingredients;
+        Ingredients = ingredients ?? Ingredients;
         Price = price ?? Price;
         StockQuantity = stockQuantity ?? StockQuantity;
         MinimumStockQuantity = minimumStockQuantity ?? MinimumStockQuantity;
@@ -120,6 +120,5 @@ public sealed class Item : AggregateRoot<ItemId>
         Asserts.EnsureNotEmpty(Price);
         Asserts.EnsureNotEmpty(StockQuantity);
         Asserts.EnsureNotEmpty(MinimumStockQuantity);
-        
     }
 }

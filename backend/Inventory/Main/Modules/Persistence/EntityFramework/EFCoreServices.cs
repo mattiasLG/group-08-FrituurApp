@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Builder;
-using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework;
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration;
 using Microsoft.Extensions.Logging;
@@ -15,6 +14,7 @@ using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Repositori
 using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Inventory.Application.Items;
 using FrituurApp.Inventory.Application.Contracts.Data;
+using FrituurApp.Inventory.Application.Contracts.Ports;
 
 
 namespace FrituurApp.Inventory.Main.Modules.Persistence.EntityFramework;
@@ -35,12 +35,12 @@ public static class EFCoreServices
             .AddUnitOfWork();
     }
 
-        private static IServiceCollection AddUnitOfWork(
-        this IServiceCollection services
-    )
+    private static IServiceCollection AddUnitOfWork(
+    this IServiceCollection services
+)
     {
         return services
-            .AddScoped<IUnitOfWork, EntityFrameworkUoW>(sp =>
+            .AddScoped<IInventoryUnitOfWork, EntityFrameworkUoW>(sp =>
             {
                 ILogger<EntityFrameworkUoW> logger =
                     sp.GetRequiredService<ILogger<EntityFrameworkUoW>>();
@@ -48,7 +48,7 @@ public static class EFCoreServices
                 InventoryDomainDbContext context =
                     sp.GetRequiredService<InventoryDomainDbContext>();
 
-                EntityFrameworkUoW uow = new (
+                EntityFrameworkUoW uow = new(
                     context,
                     logger
                 );
@@ -79,9 +79,9 @@ public static class EFCoreServices
         this IServiceCollection services
     )
     {
-        return services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>();;
+        return services.AddScoped<IUseCase<GetAllItemsInput, IReadOnlyList<ItemData>>, GetAllItems>(); ;
     }
-    
+
     public static WebApplication ApplyMigrations(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();
@@ -96,7 +96,7 @@ public static class EFCoreServices
     {
         using var scope = app.Services.CreateScope();
         DomainDbSeeder seeder = scope.ServiceProvider.GetRequiredService<DomainDbSeeder>();
-        
+
         await seeder.Seed();
 
         return app;
