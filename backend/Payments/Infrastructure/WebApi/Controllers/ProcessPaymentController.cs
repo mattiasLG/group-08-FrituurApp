@@ -1,14 +1,18 @@
 using FrituurApp.Payments.Application.UseCases.PayForOrder;
 using FrituurApp.Payments.Infrastructure.WebApi;
+using FrituurApp.Shared.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FrituurApp.Payments.Infrastructure.WebApi.Controllers;
 
+
 [ApiController]
 [Tags("Payments")]
 [Route("api/payments")]
-public sealed class ProcessPaymentController(PayForOrderUseCase useCase) : ControllerBase
+public sealed class ProcessPaymentController(
+    PayForOrderUseCase useCase
+) : ControllerBase
 {
     [HttpPost("{paymentId:guid}/process")]
     [EndpointSummary("Process a pending payment")]
@@ -22,12 +26,14 @@ public sealed class ProcessPaymentController(PayForOrderUseCase useCase) : Contr
     {
         try
         {
-            var payment = await useCase.HandleAsync(
-                new PayForOrderCommand(paymentId),
-                cancellationToken);
-            return Ok(PaymentResponse.From(payment));
+            PayForOrderOutput output = await useCase.Execute(
+                new PayForOrderCommand(paymentId)
+                // cancellationToken
+            );
+
+            return Ok(PaymentResponse.From(output));
         }
-        catch (KeyNotFoundException)
+        catch (NotFoundException)
         {
             return NotFound();
         }
@@ -37,3 +43,4 @@ public sealed class ProcessPaymentController(PayForOrderUseCase useCase) : Contr
         }
     }
 }
+

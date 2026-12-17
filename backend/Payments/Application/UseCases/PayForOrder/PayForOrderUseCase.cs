@@ -4,46 +4,94 @@ using FrituurApp.Payments.Domain.Entities;
 using FrituurApp.Payments.Domain.Enums;
 using FrituurApp.Payments.Domain.Events;
 using FrituurApp.Payments.Domain.Repositories;
+using FrituurApp.Shared.Exceptions;
+using Microsoft.Extensions.Logging;
+using FrituurApp.Shared.Application.Contracts.Ports;
+
 
 namespace FrituurApp.Payments.Application.UseCases.PayForOrder;
+
+public sealed record PayForOrderOutput(
+    Guid PaymentId,
+    Guid OrderId,
+    string PaymentMethod,
+    decimal Amount,
+    string Status
+);
 
 public sealed class PayForOrderUseCase(
     IPaymentUnitOfWork unitOfWork,
     IPaymentProcessor paymentProcessor,
-    PaymentSucceededPolicy paymentSucceededPolicy)
+    PaymentSucceededPolicy paymentSucceededPolicy,
+    ILogger<PayForOrderUseCase> logger
+) : IUseCase<PayForOrderCommand, PayForOrderOutput>
 {
-    public async Task<Payment> HandleAsync(
-        PayForOrderCommand command,
-        CancellationToken cancellationToken = default)
+    public async Task<PayForOrderOutput> Execute(PayForOrderCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
 
-        var repository = unitOfWork.Repo<IPaymentRepository>();
-        var payment = await repository.GetByIdAsync(command.PaymentId, cancellationToken)
-            ?? throw new KeyNotFoundException($"Payment '{command.PaymentId}' was not found.");
+        logger.LogInformation(
+            "Processing payment {PaymentId}",
+            command.PaymentId
+        );
 
-        if (payment.Status != PaymentStatus.Pending)
-            throw new InvalidOperationException("Only pending payments can be processed.");
+        IPaymentRepository repository =
+            unitOfWork.Repo<IPaymentRepository>();
 
-        var successful = await paymentProcessor.TryProcessPaymentAsync(
-            payment,
-            cancellationToken);
+        Payment payment = (await repository.ById(
+            new PaymentId(command.PaymentId)
+        )).OrElseThrow(() => new NotFoundException(
+            $"Payment with ID {command.PaymentId} not found."
+        ));
+
+        if (payment.Status.State != PaymentStatusState.Pending)
+        {
+            throw new InvalidOperationException(
+                "Only pending payments can be processed."
+            );
+        }
+
+        bool successful = await paymentProcessor.TryProcessPaymentAsync(
+            payment
+        );
 
         payment.TransitionStatus(
-            successful ? PaymentStatus.Successful : PaymentStatus.Failed);
+            successful
+                ? PaymentStatus.Successful()
+                : PaymentStatus.Failed()
+        );
 
-        await repository.UpdateAsync(payment, cancellationToken);
-        var succeededEvent = successful
-            ? payment.DomainEvents.OfType<PaymentSucceededEvent>().Single()
-            : null;
-        await unitOfWork.DoAsync(cancellationToken);
+        // Persist payment changes.
+        await unitOfWork.Save<IPaymentRepository>(payment);
+        await unitOfWork.Do();
 
-        if (succeededEvent is not null)
+        logger.LogInformation(
+            "Payment {PaymentId} processed with status {Status}",
+            payment.Id.Value,
+            payment.Status.State
+        );
+
+        // Handle domain events after persistence.
+        if (successful)
         {
-            await paymentSucceededPolicy.HandleAsync(succeededEvent, cancellationToken);
+            PaymentSucceededEvent succeededEvent = payment.DomainEvents
+                .OfType<PaymentSucceededEvent>()
+                .Single();
+
+            await paymentSucceededPolicy.HandleAsync(
+                succeededEvent,
+                CancellationToken.None
+            );
+
             payment.ClearDomainEvents();
         }
 
-        return payment;
+        return new PayForOrderOutput(
+            PaymentId: payment.Id.Value,
+            OrderId: payment.OrderId.Value,
+            PaymentMethod: payment.Method.State.ToString(),
+            Amount: payment.Amount.Value,
+            Status: payment.Status.State.ToString()
+        );
     }
 }

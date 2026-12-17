@@ -1,8 +1,11 @@
+using FrituurApp.Payments.Domain.Entities;
+
 namespace FrituurApp.Payments.Domain.Events;
 
-public sealed record PaymentSucceededEvent(
-    Guid PaymentId,
-    Guid OrderId) : IDomainEvent
+public sealed class PaymentSucceededEvent(
+    PaymentId PaymentId,
+    OrderId OrderId) : PaymentDomainEvent(nameof(PaymentSucceededEvent))
 {
-    public DateTime OccurredOnUtc { get; } = DateTime.UtcNow;
+    public PaymentId PaymentId { get; } = PaymentId;
+    public OrderId OrderId { get; } = OrderId;
 }
