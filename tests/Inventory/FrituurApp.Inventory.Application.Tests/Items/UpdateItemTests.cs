@@ -1,7 +1,6 @@
 using Aornis;
 using FrituurApp.Inventory.Application.Contracts.Ports;
 using FrituurApp.Inventory.Application.Items;
-using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
@@ -23,6 +22,15 @@ public sealed class UpdateItemTests
             ? Task.FromResult(Optional.Of(Item)) : Task.FromResult(Optional<Item>.Empty);
         public Task Save(Item item) { Item = item; return Task.CompletedTask; }
         public Task Remove(Item item) { Item = null; return Task.CompletedTask; }
+
+        public Task<IReadOnlyList<Item>> GetAllItemsAsync(IReadOnlyList<ItemId> ids)
+        {
+            IReadOnlyList<Item> items = Item is not null && ids.Contains(Item.Id)
+                ? [Item]
+                : [];
+
+            return Task.FromResult(items);
+        }
     }
 
     private sealed class FakeUnitOfWork : IInventoryUnitOfWork

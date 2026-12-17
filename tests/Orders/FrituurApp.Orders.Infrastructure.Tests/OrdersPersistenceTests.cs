@@ -5,9 +5,12 @@ using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Queries;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Configuration.Vendors;
 using FrituurApp.Orders.Infrastructure.Persistence.EntityFramework.Repositories;
 using FrituurApp.Shared.Domain.ValueObjects;
+using FrituurApp.Shared.Domain.DomainEvents;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Orders.Infrastructure.Tests;
 
@@ -25,6 +28,19 @@ public sealed class OrdersPersistenceTests(PostgreSqlOrdersFixture fixture)
         }).Build();
     }
 
+    private PostgresDomainDbContext CreateDomainContext()
+    {
+        var services = new ServiceCollection()
+            .AddLogging()
+            .BuildServiceProvider();
+
+        var publisher = new TestDomainEventPublisher();
+        var logger = services.GetRequiredService<ILogger<PublishDomainEventsInterceptor>>();
+        var interceptor = new PublishDomainEventsInterceptor(publisher, logger);
+
+        return new PostgresDomainDbContext(interceptor, Configuration("orders_domain"));
+    }
+
     private static Order CreateOrder() => Order.Create(
         [
             OrderItem.Create(Guid.NewGuid(), Price.Create(3.25m), 2),
@@ -36,8 +52,8 @@ public sealed class OrdersPersistenceTests(PostgreSqlOrdersFixture fixture)
     [Fact]
     public async Task DomainModel_MapsOrderToExpectedTableAndJsonbColumns()
     {
-        var services = new ServiceCollection().BuildServiceProvider();
-        await using var context = new PostgresDomainDbContext(services, Configuration("orders_domain"));
+        await using var context = CreateDomainContext();
+
         var entity = context.Model.FindEntityType(typeof(Order));
         Assert.NotNull(entity);
         Assert.Equal("Order", entity.GetTableName());
@@ -50,7 +66,7 @@ public sealed class OrdersPersistenceTests(PostgreSqlOrdersFixture fixture)
     public async Task QueryModel_MapsOrderDataToOrderTable()
     {
         await using var context = new PostgresQueryDbContext(Configuration("orders_query"));
-        var entity = context.Model.FindEntityType(typeof(FrituurApp.Orders.Application.Contracts.Data.OrderData));
+        var entity = context.Model.FindEntityType(typeof(OrderData));
         Assert.NotNull(entity);
         Assert.Equal("Order", entity.GetTableName());
         Assert.Equal("jsonb", entity.FindProperty("Items")?.GetColumnType());
@@ -87,14 +103,15 @@ public sealed class OrdersPersistenceTests(PostgreSqlOrdersFixture fixture)
     [Fact]
     public async Task OrderRepository_SaveAndRead_PersistsAggregate()
     {
-        var services = new ServiceCollection().BuildServiceProvider();
-        await using var context = new PostgresDomainDbContext(services, Configuration("orders_domain"));
+        await using var context = CreateDomainContext();
         await context.Database.MigrateAsync();
+
         var repository = new OrderRepository(context);
         var order = CreateOrder();
 
         await repository.Save(order);
-        var loaded = (await repository.ById(order.Id)).OrElseThrow(() => new InvalidOperationException("Persisted order could not be loaded."));
+        var loaded = (await repository.ById(order.Id))
+            .OrElseThrow(() => new InvalidOperationException("Persisted order could not be loaded."));
 
         Assert.Equal(order.Id, loaded.Id);
         Assert.Equal("Integration Customer", loaded.Customer.Name);
@@ -111,16 +128,20 @@ public sealed class OrdersPersistenceTests(PostgreSqlOrdersFixture fixture)
     [Fact]
     public async Task OrderRepository_UpdateAndRemove_PersistsChanges()
     {
-        var services = new ServiceCollection().BuildServiceProvider();
-        await using var context = new PostgresDomainDbContext(services, Configuration("orders_domain"));
+        await using var context = CreateDomainContext();
         await context.Database.MigrateAsync();
+
         var repository = new OrderRepository(context);
         var order = CreateOrder();
+
         await repository.Save(order);
 
         order.TransitionOrderStatus(OrderStatus.Preparing());
         await repository.Save(order);
-        var updated = (await repository.ById(order.Id)).OrElseThrow(() => new InvalidOperationException("Updated order could not be loaded."));
+
+        var updated = (await repository.ById(order.Id))
+            .OrElseThrow(() => new InvalidOperationException("Updated order could not be loaded."));
+
         Assert.Equal(OrderStatusState.Preparing, updated.Status.State);
 
         await repository.Remove(updated);

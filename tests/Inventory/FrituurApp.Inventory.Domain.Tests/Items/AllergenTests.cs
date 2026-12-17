@@ -1,5 +1,4 @@
-
-using FrituurApp.Inventory.Domain.Enums;
+using FrituurApp.Inventory.Domain.Items.ValueObjects;
 using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 
 namespace FrituurApp.Inventory.Domain.Tests.Items;

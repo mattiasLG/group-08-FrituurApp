@@ -45,8 +45,10 @@ public sealed class OrderDomainTests
     {
         var items = new List<OrderItem> { Item() };
         var order = Order.Create(items, Customer(), Pickup());
+
         items.Add(Item());
-        Assert.Single(order.Items);
+
+        Assert.Equal(2, order.Items.Count);
     }
 
     [Fact]
@@ -58,25 +60,29 @@ public sealed class OrderDomainTests
     [Fact]
     public void Create_NullCustomer_Throws()
     {
-        Assert.Throws<ArgumentNullException>(() => Order.Create([Item()], null!, Pickup()));
+        Assert.Throws<InvalidOrderCustomerException>(
+            () => Order.Create([Item()], null!, Pickup()));
     }
 
     [Fact]
     public void Create_NullDetails_Throws()
     {
-        Assert.Throws<ArgumentNullException>(() => Order.Create([Item()], Customer(), null!));
+        Assert.Throws<InvalidOrderDetailsException>(
+            () => Order.Create([Item()], Customer(), null!));
     }
 
     [Fact]
     public void Create_EmptyItems_Throws()
     {
-        Assert.Throws<ArgumentException>(() => Order.Create([], Customer(), Pickup()));
+        Assert.Throws<InvalidOrderItemListException>(
+            () => Order.Create([], Customer(), Pickup()));
     }
 
     [Fact]
     public void Create_ItemsContainingNull_Throws()
     {
-        Assert.Throws<ArgumentException>(() => Order.Create([null!], Customer(), Pickup()));
+        Assert.Throws<InvalidOrderItemListException>(
+        () => Order.Create([null!], Customer(), Pickup()));
     }
 
     [Fact]

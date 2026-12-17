@@ -81,7 +81,7 @@ public sealed class OrderUseCaseTests
     {
         var uow = new FakeUnitOfWork();
         var sut = new CreateOrder(uow, NullLogger<CreateOrder>.Instance);
-        await Assert.ThrowsAsync<ArgumentException>(() => sut.Execute(ValidCreateInput() with { Items = [] }));
+        await Assert.ThrowsAsync<InvalidOrderItemListException>(() => sut.Execute(ValidCreateInput() with { Items = [] }));
         Assert.Null(uow.SavedAggregate);
         Assert.False(uow.DoCalled);
     }
