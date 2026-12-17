@@ -3,6 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Testcontainers.PostgreSql;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
+using FrituurApp.Shared.Domain.DomainEvents;
+using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Orders.Infrastructure.Tests;
 
@@ -42,8 +45,15 @@ public sealed class PostgreSqlOrdersFixture : IAsyncLifetime
         await using var queryContext = new PostgresQueryDbContext(Configuration("orders_query"));
         await queryContext.Database.EnsureCreatedAsync();
 
-        using var services = new ServiceCollection().BuildServiceProvider();
-        await using var domainContext = new PostgresDomainDbContext(services, Configuration("orders_domain"));
+        using var services = new ServiceCollection()
+            .AddLogging()
+            .BuildServiceProvider();
+
+        var publisher = new TestDomainEventPublisher();
+        var logger = services.GetRequiredService<ILogger<PublishDomainEventsInterceptor>>();
+        var interceptor = new PublishDomainEventsInterceptor(publisher, logger);
+
+        await using var domainContext = new PostgresDomainDbContext(interceptor, Configuration("orders_domain"));
         await domainContext.Database.MigrateAsync();
     }
 

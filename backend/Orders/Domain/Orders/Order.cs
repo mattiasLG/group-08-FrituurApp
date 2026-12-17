@@ -65,6 +65,9 @@ public sealed class Order : AggregateRoot<OrderId>
     // Calculates the total cost of all items
     private Price CalculateTotalCost()
     {
+        if (Items.Any(item => item is null))
+            throw new InvalidOrderItemListException();
+
         decimal total = Items.Sum(item => item.LineTotal.Amount);
 
         return Price.Create(total);

@@ -47,7 +47,7 @@ public class StockQuantityTests
     {
         var stock = StockQuantity.Create(5);
 
-        Assert.Throws<InvalidItemStockAmountException>(
+        Assert.Throws<InsufficientStockException>(
             () => stock.Decrease(6)
         );
     }
