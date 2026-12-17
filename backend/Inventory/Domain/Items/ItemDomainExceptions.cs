@@ -76,5 +76,5 @@ public sealed class InsufficientStockException : ItemDomainException
 
 public sealed class InsufficientStockToReserve : ItemDomainException
 {
-    public InsufficientStockToReserve() : base("Empty Item name Has been passed") { }
+    public InsufficientStockToReserve() : base("Insufficient stock available to reserve.") { }
 }

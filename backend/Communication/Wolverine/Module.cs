@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
+using Wolverine.Http;
 using Wolverine.Postgresql;
 
 namespace FrituurApp.Communication.Wolverine;
@@ -57,13 +58,15 @@ public static class CommunicationModuleExtensions
     }
 
     public static IServiceCollection AddWolverineDashboardModule(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    this IServiceCollection services,
+    IConfiguration configuration)
     {
         var connectionString =
             configuration.GetConnectionString("Wolverine")
             ?? throw new InvalidOperationException(
                 "Wolverine connection string is missing.");
+
+        services.AddControllers();
 
         services.AddMonitoringDashboard(options =>
         {
@@ -82,6 +85,8 @@ public static class CommunicationModuleExtensions
         this WebApplication app)
     {
         app.UseMonitoringDashboard();
+
+        app.MapControllers();
 
         return app;
     }
