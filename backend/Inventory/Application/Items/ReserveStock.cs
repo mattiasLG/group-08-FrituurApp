@@ -8,12 +8,12 @@ using Microsoft.Extensions.Logging;
 namespace FrituurApp.Inventory.Application.Items;
 
 public sealed record ReserveStockInput(
-    Guid OrderId,
+    OrderId OrderId,
     IReadOnlyList<ItemInput> Items
 );
 
 public sealed record ItemInput(
-    Guid Id,
+    ItemId Id,
     int Amount
 );
 
@@ -32,7 +32,7 @@ public sealed class ReserveStock(
         IReadOnlyList<(Item Item, int Amount)> itemsAndAmounts = (
             await Task.WhenAll(input.Items.Select(async x =>
             {
-                Item item = (await repo.ById(new ItemId(x.Id)))
+                Item item = (await repo.ById(x.Id))
                     .OrElseThrow(() => new NotFoundException(
                         $"Item with ID {x.Id} not found."
                     ));

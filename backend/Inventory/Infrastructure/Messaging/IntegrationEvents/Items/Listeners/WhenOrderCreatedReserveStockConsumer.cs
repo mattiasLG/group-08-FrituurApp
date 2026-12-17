@@ -1,6 +1,8 @@
 using FrituurApp.Communication.Wolverine.Events.Orders;
 using FrituurApp.Inventory.Application.Items;
+using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Shared.Application.Contracts.Ports;
+using FrituurApp.Shared.Domain;
 using Microsoft.Extensions.Logging;
 
 namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Items.Listeners;
@@ -18,10 +20,10 @@ public sealed class WhenOrderCreatedReserveStockConsumer(
             message.OrderId);
 
         ReserveStockInput input = new(
-            message.OrderId,
+            EntityId.New<OrderId>(message.OrderId),
             message.Items
                 .Select(item => new ItemInput(
-                    item.ItemId,
+                    EntityId.New<ItemId>(item.ItemId),
                     item.Amount))
                 .ToList()
                 .AsReadOnly()

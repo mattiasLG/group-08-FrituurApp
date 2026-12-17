@@ -6,6 +6,7 @@ using FrituurApp.Shared.Domain.ValueObjects;
 namespace FrituurApp.Inventory.Domain.Items;
 
 public readonly record struct ItemId(Guid Value) : IEntityId;
+public readonly record struct OrderId(Guid Value) : IEntityId;
 
 public sealed class Item : AggregateRoot<ItemId>
 {
