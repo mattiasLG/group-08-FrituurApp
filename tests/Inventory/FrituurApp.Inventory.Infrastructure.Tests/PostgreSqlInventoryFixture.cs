@@ -1,7 +1,8 @@
 using FrituurApp.Inventory.Infrastructure.Persistence.EntityFramework.Configuration.Vendors;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 using Testcontainers.PostgreSql;
 
 namespace FrituurApp.Inventory.Infrastructure.Tests;
@@ -20,38 +21,56 @@ public sealed class PostgreSqlInventoryFixture : IAsyncLifetime
     private IConfiguration Configuration(string schema)
     {
         var connectionString = ConnectionString + $";Search Path={schema}";
-        return new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
-        {
-            ["Inventory:Database:ConnectionString"] = connectionString,
-            ["Inventory:Database:Username"] = "inventory_test",
-            ["Inventory:Database:Password"] = "inventory_test_password"
-        }).Build();
+
+        return new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Inventory:Database:ConnectionString"] = connectionString,
+                ["Inventory:Database:Username"] = "inventory_test",
+                ["Inventory:Database:Password"] = "inventory_test_password"
+            })
+            .Build();
     }
 
     public async Task InitializeAsync()
     {
         await _postgres.StartAsync();
+
         await using var connection = new Npgsql.NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
+
         await using var command = connection.CreateCommand();
-        command.CommandText = "CREATE SCHEMA IF NOT EXISTS inventory_domain; CREATE SCHEMA IF NOT EXISTS inventory_query;";
+        command.CommandText =
+            "CREATE SCHEMA IF NOT EXISTS inventory_domain; CREATE SCHEMA IF NOT EXISTS inventory_query;";
+
         await command.ExecuteNonQueryAsync();
 
-        // EnsureCreated only creates a model when the database has no tables, so initialize
-        // the query schema first and apply domain migrations independently afterward.
-        await using var queryContext = new PostgresQueryDbContext(Configuration("inventory_query"));
+        // Initialize the query schema before applying domain migrations.
+        await using var queryContext =
+            new PostgresQueryDbContext(Configuration("inventory_query"));
+
         await queryContext.Database.EnsureCreatedAsync();
 
-        using var services = new ServiceCollection().BuildServiceProvider();
-        await using var domainContext = new PostgresDomainDbContext(services, Configuration("inventory_domain"));
+        var interceptor = new PublishDomainEventsInterceptor(
+            new TestDomainEventPublisher(),
+            NullLogger<PublishDomainEventsInterceptor>.Instance);
+
+        await using var domainContext = new PostgresDomainDbContext(
+            interceptor,
+            Configuration("inventory_domain"));
+
         await domainContext.Database.MigrateAsync();
     }
 
-    public async Task DisposeAsync() => await _postgres.DisposeAsync();
+    public async Task DisposeAsync()
+    {
+        await _postgres.DisposeAsync();
+    }
 }
 
 [CollectionDefinition(Name)]
-public sealed class PostgreSqlInventoryCollection : ICollectionFixture<PostgreSqlInventoryFixture>
+public sealed class PostgreSqlInventoryCollection
+    : ICollectionFixture<PostgreSqlInventoryFixture>
 {
     public const string Name = "PostgreSQL Inventory integration collection";
 }

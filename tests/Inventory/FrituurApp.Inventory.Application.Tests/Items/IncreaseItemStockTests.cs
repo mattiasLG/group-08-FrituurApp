@@ -44,6 +44,15 @@ public class IncreaseItemStockTests
             ExistingItem = null;
             return Task.CompletedTask;
         }
+
+        public Task<IReadOnlyList<Item>> GetAllItemsAsync(IReadOnlyList<ItemId> ids)
+        {
+            IReadOnlyList<Item> items = ExistingItem is not null && ids.Contains(ExistingItem.Id)
+                ? [ExistingItem]
+                : [];
+
+            return Task.FromResult(items);
+        }
     }
 
     private sealed class FakeUnitOfWork : IInventoryUnitOfWork
@@ -93,7 +102,7 @@ public class IncreaseItemStockTests
             Price.Create(2.50m),
             StockQuantity.Create(10),
             MinimumStockQuantity.Create(2),
-            [FrituurApp.Inventory.Domain.Enums.Allergen.Create("Gluten")],
+            [Allergen.Create("Gluten")],
             true
         );
     }

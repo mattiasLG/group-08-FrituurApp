@@ -21,6 +21,15 @@ public sealed class StockUseCaseBoundaryTests
         public Task<Optional<Item>> ById(ItemId id) => Current is not null && Current.Id == id ? Task.FromResult(Optional.Of(Current)) : Task.FromResult(Optional<Item>.Empty);
         public Task Save(Item aggregate) { Current = aggregate; return Task.CompletedTask; }
         public Task Remove(Item aggregate) { Current = null; return Task.CompletedTask; }
+
+        public Task<IReadOnlyList<Item>> GetAllItemsAsync(IReadOnlyList<ItemId> ids)
+        {
+            IReadOnlyList<Item> items = Current is not null && ids.Contains(Current.Id)
+                ? [Current]
+                : [];
+
+            return Task.FromResult(items);
+        }
     }
 
     private sealed class UnitOfWork(Repository repository) : IInventoryUnitOfWork
@@ -37,8 +46,7 @@ public sealed class StockUseCaseBoundaryTests
         LocalizedText.Create(new Dictionary<Language, string> { [Language.Nl] = "Beschrijving", [Language.En] = "Description" }),
         LocalizedText.Create(new Dictionary<Language, string> { [Language.Nl] = "Vlees", [Language.En] = "Meat" }),
         Price.Create(2m), StockQuantity.Create(5), MinimumStockQuantity.Create(1),
-        [FrituurApp.Inventory.Domain.Enums.Allergen.Gluten()], true);
-
+        [Allergen.Gluten()], true);
     [Fact]
     public async Task IncreaseStock_ZeroAmount_LeavesQuantityAndCommits()
     {

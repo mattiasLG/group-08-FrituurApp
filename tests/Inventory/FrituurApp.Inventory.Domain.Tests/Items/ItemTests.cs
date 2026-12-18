@@ -1,5 +1,3 @@
-
-using FrituurApp.Inventory.Domain.Enums;
 using FrituurApp.Inventory.Domain.Items;
 using FrituurApp.Inventory.Domain.Items.DomainExceptions;
 using FrituurApp.Inventory.Domain.Items.ValueObjects;
@@ -121,7 +119,7 @@ public class ItemTests
     {
         var item = CreateValidItem();
 
-        Assert.Throws<InvalidItemStockAmountException>(
+        Assert.Throws<InsufficientStockException>(
             () => item.DecreaseStock(11)
         );
     }
