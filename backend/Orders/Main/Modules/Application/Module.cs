@@ -16,6 +16,9 @@ public static class AppliactionModule
         services.AddScoped<IUseCase<UpdateOrderStatusInput>, UpdateOrderStatus>();
         services.AddScoped<IUseCase<GetAllOrdersInput, IReadOnlyList<OrderData>>, GetAllOrders>();
         services.AddScoped<IUseCase<GetOrderByIdInput, OrderData>, GetOrderById>();
+        services.AddScoped<IUseCase<HandleOrderReservationResultInput>, HandleOrderReservationResult>();
+        services.AddScoped<IUseCase<SetOrderToPayingStatusInput>, SetOrderToPayingStatus>();
+        services.AddScoped<IUseCase<HandlePaymentPayedResultInput>, HandlePaymentPayedResult>();
 
         services.RegisterPolicies();
         return services;

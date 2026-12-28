@@ -12,6 +12,7 @@ public static class OrdersConfiguration
             .IncludeType<PublishOrderCreatedHandler>()
             .IncludeType<OrderPendingPaymentHandler>()
             .IncludeType<WhenOrderReservationUpdateOrderStatusConsumer>()
+            .IncludeType<WhenPaymentPayedUpdateOrderStatusConsumer>()
             .IncludeType<WhenPaymentCreatedSetOrderToPayingConsumer>();
     }
 }
