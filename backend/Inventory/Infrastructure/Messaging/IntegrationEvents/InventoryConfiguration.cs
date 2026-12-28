@@ -9,6 +9,6 @@ public static class InventoryConfiguration
     {
         options.Discovery
             .IncludeType<WhenOrderCreatedReserveStockConsumer>()
-            .IncludeType<WhenOrderStockReservedChangeOrderStatus>();
+            .IncludeType<PublishOrderReservationResultHandler>();
     }
 }

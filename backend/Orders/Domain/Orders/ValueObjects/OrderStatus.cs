@@ -6,36 +6,51 @@ namespace FrituurApp.Orders.Domain.Orders.ValueObjects;
 public enum OrderStatusState
 {
     Pending,
+    PendingPayment,
+    Paying,
     Preparing,
     Done,
     Cancelled
 }
-
 public sealed record OrderStatus(OrderStatusState State) : ValueObject
 {
     public static OrderStatus New(string state)
+{
+    return state switch
     {
-        return state switch
-        {
-            nameof(OrderStatusState.Pending) => Pending(),
-            nameof(OrderStatusState.Preparing) => Preparing(),
-            nameof(OrderStatusState.Done) => Done(),
-            nameof(OrderStatusState.Cancelled) => Cancelled(),
-            _ => throw new InvalidOrderStatusException(state)
-        };
-    }
+        nameof(OrderStatusState.Pending) => Pending(),
+        nameof(OrderStatusState.PendingPayment) => PendingPayment(),
+        nameof(OrderStatusState.Paying) => Paying(),
+        nameof(OrderStatusState.Preparing) => Preparing(),
+        nameof(OrderStatusState.Done) => Done(),
+        nameof(OrderStatusState.Cancelled) => Cancelled(),
+        _ => throw new InvalidOrderStatusException(state)
+    };
+}
 
     public static OrderStatus New(OrderStatusState state)
     {
         return state switch
         {
             OrderStatusState.Pending => Pending(),
+            OrderStatusState.PendingPayment => PendingPayment(),
+            OrderStatusState.Paying => Paying(),
             OrderStatusState.Preparing => Preparing(),
             OrderStatusState.Done => Done(),
             OrderStatusState.Cancelled => Cancelled(),
             _ => throw new InvalidOrderStatusException(state.ToString()),
         };
     }
+
+    public static OrderStatus PendingPayment()
+    {
+        return new OrderStatus(OrderStatusState.PendingPayment);
+    }
+
+    public static OrderStatus Paying()
+{
+    return new OrderStatus(OrderStatusState.Paying);
+}
 
     public static OrderStatus Pending()
     {

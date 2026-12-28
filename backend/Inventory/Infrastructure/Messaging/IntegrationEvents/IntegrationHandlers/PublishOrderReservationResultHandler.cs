@@ -5,9 +5,9 @@ using Wolverine;
 
 namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.IntegrationHandlers;
 
-public sealed class WhenOrderStockReservedChangeOrderStatus(
+public sealed class PublishOrderReservationResultHandler(
     IMessageBus bus,
-    ILogger<WhenOrderStockReservedChangeOrderStatus> logger)
+    ILogger<PublishOrderReservationResultHandler> logger)
     : IntegrationEventHandler<ReserveOrderResultEvent, OrderReservationResult>(
         bus,
         logger)

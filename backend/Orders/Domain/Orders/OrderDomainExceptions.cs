@@ -5,17 +5,41 @@ namespace FrituurApp.Orders.Domain.Orders.DomainExceptions;
 
 public static class OrderAsserts
 {
-    public static void EnsureOrderTransitionIsValid(OrderStatus orderStatus, OrderStatus newStatus)
+    public static void EnsureOrderTransitionIsValid(
+        OrderStatus orderStatus,
+        OrderStatus newStatus)
     {
         if (orderStatus.State == newStatus.State ||
             orderStatus.State is OrderStatusState.Done or OrderStatusState.Cancelled ||
-            (orderStatus.State == OrderStatusState.Pending && newStatus.State != OrderStatusState.Preparing))
+            !IsTransitionAllowed(orderStatus.State, newStatus.State))
         {
             throw new InvalidOrderStatusTransitionException(
                 orderStatus.ToString(),
                 newStatus.ToString()
             );
         }
+    }
+
+    private static bool IsTransitionAllowed(
+        OrderStatusState current,
+        OrderStatusState next)
+    {
+        return current switch
+        {
+            OrderStatusState.Pending =>
+                next == OrderStatusState.PendingPayment,
+
+            OrderStatusState.PendingPayment =>
+                next == OrderStatusState.Paying,
+
+            OrderStatusState.Paying =>
+                next is OrderStatusState.Preparing or OrderStatusState.Cancelled,
+
+            OrderStatusState.Preparing =>
+                next is OrderStatusState.Done or OrderStatusState.Cancelled,
+
+            _ => false
+        };
     }
 }
 
