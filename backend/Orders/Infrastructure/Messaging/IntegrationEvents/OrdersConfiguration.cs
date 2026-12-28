@@ -10,6 +10,7 @@ public static class OrdersConfiguration
     {
         options.Discovery
             .IncludeType<PublishOrderCreatedHandler>()
+            .IncludeType<OrderPendingPaymentHandler>()
             .IncludeType<WhenOrderReservationUpdateOrderStatusConsumer>();
     }
 }
