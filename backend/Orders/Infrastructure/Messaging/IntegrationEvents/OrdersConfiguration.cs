@@ -1,5 +1,5 @@
 using System.Reflection;
-using FrituurApp.Orders.Infrastructure.Messaging.IntegrationEvents.Publishers;
+using FrituurApp.Orders.Infrastructure.Messaging.IntegrationEvents.IntegrationHandlers;
 using Wolverine;
 
 namespace FrituurApp.Orders.Infrastructure.Messaging.IntegrationEvents;
