@@ -5,7 +5,7 @@ using FrituurApp.Shared.Application.Contracts.Ports;
 using FrituurApp.Shared.Domain;
 using Microsoft.Extensions.Logging;
 
-namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.Items.Listeners;
+namespace FrituurApp.Inventory.Infrastructure.Messaging.IntegrationEvents.IntegrationHandlers;
 
 public sealed class WhenOrderCreatedReserveStockConsumer(
     IUseCase<ReserveStockInput> reserveStock,
