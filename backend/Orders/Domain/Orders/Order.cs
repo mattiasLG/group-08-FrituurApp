@@ -79,17 +79,16 @@ public sealed class Order : AggregateRoot<OrderId>
         OrderAsserts.EnsureOrderTransitionIsValid(Status, newStatus);
 
         Status = OrderStatus.New(newStatus.State);
-    }
 
-    // Completes the order and requests payment
-    public void CompleteOrder()
-    {
-        TransitionOrderStatus(OrderStatus.Done());
-
-        RaiseDomainEvent(new PaymentRequestedEvent(
-            Id,
-            TotalCost.Amount
-        ));
+        if (Status.State == OrderStatusState.PendingPayment)
+        {
+            RaiseDomainEvent(
+                new OrderPendingPaymentEvent(
+                    Id,
+                    TotalCost
+                )
+            );
+        }
     }
 
     public void Update(
