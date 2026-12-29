@@ -9,7 +9,7 @@ public sealed class ConsolePaymentConfirmationEmailSender(
     : IPaymentConfirmationEmailSender
 {
     public Task SendPaymentConfirmationAsync(
-        PaymentSucceededEvent payment,
+        PaymentResultEvent payment,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(payment);

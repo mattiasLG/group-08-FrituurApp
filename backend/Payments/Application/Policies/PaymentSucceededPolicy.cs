@@ -8,7 +8,7 @@ public sealed class PaymentSucceededPolicy(
     IKitchenOrderSender kitchenOrderSender)
 {
     public async Task HandleAsync(
-        PaymentSucceededEvent payment,
+        PaymentResultEvent payment,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(payment);

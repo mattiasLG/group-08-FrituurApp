@@ -11,3 +11,8 @@ public interface IGetPaymentById
 {
     Task<PaymentData> Fetch(Guid paymentId);
 }
+
+public interface IGetPaymentByOrderId
+{
+    Task<PaymentData> Fetch(Guid orderId);
+}

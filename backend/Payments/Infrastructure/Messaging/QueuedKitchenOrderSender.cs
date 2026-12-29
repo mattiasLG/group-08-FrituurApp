@@ -7,7 +7,7 @@ public sealed class QueuedKitchenOrderSender(PaymentSucceededMessageQueue queue)
     : IKitchenOrderSender
 {
     public async Task SendOrderToKitchenAsync(
-        PaymentSucceededEvent payment,
+        PaymentResultEvent payment,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(payment);

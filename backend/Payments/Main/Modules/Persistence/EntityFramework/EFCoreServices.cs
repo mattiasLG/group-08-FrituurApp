@@ -79,6 +79,7 @@ public static class EFCoreServices
     {
         services.AddScoped<IGetAllPayments, GetAllPatmentsQuery>();
         services.AddScoped<IGetPaymentById, GetPatmentByIdQuery>();
+        services.AddScoped<IGetPaymentByOrderId, GetPaymentByOrderIdQuery>();
         return services;
     }
 

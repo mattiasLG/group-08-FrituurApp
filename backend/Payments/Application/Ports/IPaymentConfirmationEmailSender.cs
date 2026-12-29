@@ -5,6 +5,6 @@ namespace FrituurApp.Payments.Application.Ports;
 public interface IPaymentConfirmationEmailSender
 {
     Task SendPaymentConfirmationAsync(
-        PaymentSucceededEvent payment,
+        PaymentResultEvent payment,
         CancellationToken cancellationToken = default);
 }

@@ -5,8 +5,8 @@ namespace FrituurApp.Payments.Infrastructure.Messaging;
 
 public sealed class PaymentSucceededMessageQueue
 {
-    private readonly Channel<PaymentSucceededEvent> _channel =
-        Channel.CreateBounded<PaymentSucceededEvent>(
+    private readonly Channel<PaymentResultEvent> _channel =
+        Channel.CreateBounded<PaymentResultEvent>(
             new BoundedChannelOptions(100)
             {
                 FullMode = BoundedChannelFullMode.Wait,
@@ -14,10 +14,10 @@ public sealed class PaymentSucceededMessageQueue
                 SingleWriter = false
             });
 
-    public ChannelReader<PaymentSucceededEvent> Reader => _channel.Reader;
+    public ChannelReader<PaymentResultEvent> Reader => _channel.Reader;
 
     public ValueTask PublishAsync(
-        PaymentSucceededEvent payment,
+        PaymentResultEvent payment,
         CancellationToken cancellationToken)
     {
         return _channel.Writer.WriteAsync(payment, cancellationToken);

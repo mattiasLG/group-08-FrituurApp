@@ -30,6 +30,10 @@ public static class Routes
             .WithName("GetPaymentById")
             .WithDescription("Get payment by id");
 
+        payments.MapGet("/order/{OrderId:guid}", GetPaymentByOrderIdController.Invoke)
+            .WithName("GetPaymentByOrderId")
+            .WithDescription("Get payment by Orderid");
+
         return payments;
     }
 }

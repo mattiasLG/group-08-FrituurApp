@@ -13,6 +13,7 @@ public static class AppliactionModule
         services.AddScoped<IUseCase<CreatePaymentInput, Guid>, CreatePayment>();
         services.AddScoped<IUseCase<GetAllPaymentsInput, IReadOnlyList<PaymentData>>, GetAllPayments>();
         services.AddScoped<IUseCase<GetPaymentByIdInput, PaymentData>, GetPaymentById>();
+         services.AddScoped<IUseCase<GetPaymentByOrderIdInput, PaymentData>, GetPaymentByOrderId>();
 
         services.RegisterPolicies();
         return services;
