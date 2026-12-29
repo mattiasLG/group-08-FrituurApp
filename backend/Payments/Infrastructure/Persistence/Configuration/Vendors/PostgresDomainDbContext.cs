@@ -1,28 +1,28 @@
-using FrituurApp.Payments.Infrastructure.Persistence.Configuration;
-using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Interceptors;
 
 namespace FrituurApp.Payments.Infrastructure.Persistence.Configuration.Vendors;
 
 public sealed class PostgresDomainDbContext(
-    IServiceProvider serviceProvider,
-    IConfiguration configuration)
-    : PaymentsDomainDbContext
+    PublishDomainEventsInterceptor publishDomainEventsInterceptor,
+    IConfiguration configuration
+) : PaymentsDomainDbContext
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        PublishDomainEventsInterceptor? interceptor =
-            serviceProvider.GetService<PublishDomainEventsInterceptor>();
+        optionsBuilder.AddInterceptors(publishDomainEventsInterceptor);
+        optionsBuilder.UseNpgsql(BuildConnectionString());
+    }
 
-        if (interceptor is not null)
-            optionsBuilder.AddInterceptors(interceptor);
+    private string BuildConnectionString()
+    {
+        string connectionString = configuration.GetValue<string>("Payments:Database:ConnectionString")!;
+        string username = configuration.GetValue<string>("Payments:Database:Username")!;
+        string password = configuration.GetValue<string>("Payments:Database:Password")!;
 
-        optionsBuilder.UseNpgsql(
-            PaymentsConnectionString.Build(configuration),
-            npgsql => npgsql.MigrationsHistoryTable(
-                "__EFMigrationsHistory",
-                PaymentsDomainDbContext.Schema));
+        return connectionString
+            .Replace("{username}", username)
+            .Replace("{password}", password);
     }
 }

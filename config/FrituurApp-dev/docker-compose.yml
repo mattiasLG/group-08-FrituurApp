@@ -25,6 +25,19 @@ services:
     volumes: 
       - order-db-data:/var/lib/postgresql/data
 
+  payment-db:
+    image: postgres:15
+    restart: always
+    container_name: payment-db
+    env_file:
+    - ./.payment-db.frituurApp.dev.env
+    ports:
+      - "40024:5002"
+    networks:
+      - frituurApp-dev
+    volumes: 
+      - payment-db-data:/var/lib/postgresql/data
+
   wolverine-db:
     image: postgres:15
     restart: always
@@ -46,6 +59,7 @@ services:
 volumes:
   inventory-db-data:
   order-db-data:
+  payment-db-data:
   wolverine-db-data:
 
 networks:

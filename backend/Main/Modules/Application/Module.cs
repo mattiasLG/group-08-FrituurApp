@@ -11,6 +11,7 @@ public static class ApplicationModule
     {
         services.AddInventoryApplicationModule(configuration);
         services.AddOrdersApplicationModule();
+        services.AddPaymentApplicationModule();
 
         return services;
     }

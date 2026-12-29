@@ -1,5 +1,5 @@
 using FrituurApp.Payments.Application.Contracts.Data;
-using FrituurApp.Payments.Infrastructure.Persistence.Configuration.Data;
+using FrituurApp.Payments.Infrastructure.Persistence.EntityFramework.Configuration;
 using FrituurApp.Shared.Infrastructure.Persistence.EntityFramework.Configuration;
 using Microsoft.EntityFrameworkCore;
 

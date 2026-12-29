@@ -1,6 +1,7 @@
 using FrituurApp.Inventory.Main.Modules.Persistence.EntityFramework;
 using FrituurApp.Orders.Infrastructure;
 using FrituurApp.Orders.Main.Modules.Persistence.EntityFramework;
+using FrituurApp.Payments.Main.Modules.Persistence.EntityFramework;
 
 namespace FrituurApp.Main.Modules.Persistence.EntityFramework;
 
@@ -12,6 +13,7 @@ public static class PersistenceModule
     {
         services.AddInventoryEFCoreServices(configuration.GetSection("Inventory"));
         services.AddOrdersEFCoreServices(configuration.GetSection("Orders"));
+        services.AddPaymentsEFCoreServices(configuration.GetSection("Payments"));
 
         return services;
     }

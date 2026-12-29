@@ -3,6 +3,7 @@
         <ProjectReference Include="../Domain/FrituurApp.Payments.Domain.csproj" />
         <ProjectReference Include="../Application/FrituurApp.Payments.Application.csproj" />
         <ProjectReference Include="../../Shared/FrituurApp.Shared.csproj" />
+        <ProjectReference Include="../../Communication/FrituurApp.Communication.csproj" />
     </ItemGroup>
 
     <PropertyGroup>

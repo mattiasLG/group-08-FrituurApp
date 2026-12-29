@@ -1,6 +1,7 @@
 using FrituurApp.Communication.Wolverine;
 using FrituurApp.Inventory.Main.Modules.Messaging.IntegrationEvents;
 using FrituurApp.Orders.Main.Modules.Messaging.IntegrationEvents;
+using FrituurApp.Payments.Main.Modules.Messaging.IntegrationEvents;
 using Wolverine;
 
 namespace FrituurApp.Main.Modules.Messaging.IntegrationEvents;
@@ -17,6 +18,7 @@ public static class MessagingModule
             options.AddCommunicationModule(configuration)
                    .AddPersistenceMessaging(configuration)
                    .AddInventoryModule()
+                   .AddPaymentsModule()
                    .AddOrdersModule();
         });
     }

@@ -4,7 +4,6 @@ using FrituurApp.Payments.Domain.Payments.DomainExceptions;
 using FrituurApp.Payments.Domain.ValueObjects;
 using FrituurApp.Shared.Domain;
 
-
 namespace FrituurApp.Payments.Domain.Entities;
 
 public readonly record struct PaymentId(Guid Value) : IEntityId;
@@ -13,57 +12,41 @@ public readonly record struct OrderId(Guid Value) : IEntityId;
 public sealed class Payment : AggregateRoot<PaymentId>
 {
     public OrderId OrderId { get; private set; }
-    public PaymentMethod Method { get; private set; }
-    public CardNumber? CardNumber { get; private set; }
+
     public PaymentAmount Amount { get; private set; }
+
+    public PaymentMethod? Method { get; private set; }
+
     public PaymentStatus Status { get; private set; }
-    public Cvv? Cvv { get; private set; }
-    public ExpiryDate? ExpiryDate { get; private set; }
+
+    public PaymentReference? ProviderReference { get; private set; }
 
     private Payment()
     {
         Amount = null!;
-        Method = null!;
         Status = PaymentStatus.Pending();
     }
 
     private Payment(
         PaymentId id,
         OrderId orderId,
-        PaymentMethod method,
-        CardNumber? cardNumber,
-        PaymentAmount amount,
-        Cvv? cvv,
-        ExpiryDate? expiryDate
+        PaymentAmount amount
     ) : base(id)
     {
         OrderId = orderId;
-        Method = method;
-        CardNumber = cardNumber;
         Amount = amount;
-        Cvv = cvv;
-        ExpiryDate = expiryDate;
         Status = PaymentStatus.Pending();
     }
 
     public static Payment Create(
         OrderId orderId,
-        PaymentMethod method,
         PaymentAmount amount,
-        CardNumber? cardNumber = null,
-        Cvv? cvv = null,
-        ExpiryDate? expiryDate = null,
-        PaymentId? id = null
-    )
+        PaymentId? id = null)
     {
         Payment payment = new(
             id ?? EntityId.New<PaymentId>(),
             orderId,
-            method,
-            cardNumber,
-            amount,
-            cvv,
-            expiryDate
+            amount
         );
 
         payment.ValidateState();
@@ -71,48 +54,70 @@ public sealed class Payment : AggregateRoot<PaymentId>
         return payment;
     }
 
-    public void TransitionStatus(PaymentStatus newStatus)
+    // Customer selects their preferred payment method.
+    public void SelectPaymentMethod(PaymentMethod method)
     {
-        ArgumentNullException.ThrowIfNull(newStatus);
+        ArgumentNullException.ThrowIfNull(method);
 
-        if (Status == newStatus)
-            return;
+        EnsurePending();
 
-        if (Status != PaymentStatus.Pending() ||
-            newStatus == PaymentStatus.Pending())
-        {
-            throw new InvalidOperationException(
-                $"Cannot change payment status from {Status.State} to {newStatus.State}.");
-        }
-
-        Status = newStatus;
-
-        if (Status == PaymentStatus.Successful())
-            RaiseDomainEvent(new PaymentSucceededEvent(Id, OrderId));
+        Method = method;
     }
 
-    public void Update(
-        PaymentMethod method,
-        PaymentAmount amount,
-        CardNumber? cardNumber = null,
-        Cvv? cvv = null,
-        ExpiryDate? expiryDate = null
-    )
+    // Payment processing starts.
+    public void MarkAsProcessing(
+        PaymentReference? providerReference = null)
+    {
+        EnsurePending();
+
+        if (Method is null)
+        {
+            throw new InvalidOperationException(
+                "A payment method must be selected before processing.");
+        }
+
+        Status = PaymentStatus.Processing();
+        ProviderReference = providerReference;
+    }
+
+    // Payment was successfully processed.
+    public void MarkAsSuccessful()
+    {
+        EnsureProcessing();
+
+        Status = PaymentStatus.Successful();
+
+        RaiseDomainEvent(
+            new PaymentSucceededEvent(Id, OrderId));
+    }
+
+    // Payment processing failed.
+    public void MarkAsFailed()
+    {
+        EnsureProcessing();
+
+        Status = PaymentStatus.Failed();
+
+        RaiseDomainEvent(
+            new PaymentFailedEvent(Id, OrderId));
+    }
+
+    private void EnsurePending()
     {
         if (Status != PaymentStatus.Pending())
         {
             throw new InvalidOperationException(
-                $"Cannot update payment details when payment status is {Status.State}.");
+                $"Payment must be pending. Current status: {Status.State}.");
         }
+    }
 
-        // Validate incoming values before modifying the aggregate.
-        ValidatePaymentDetails(method, amount, cardNumber, cvv, expiryDate);
-
-        Method = method;
-        Amount = amount;
-        CardNumber = cardNumber;
-        Cvv = cvv;
-        ExpiryDate = expiryDate;
+    private void EnsureProcessing()
+    {
+        if (Status != PaymentStatus.Processing())
+        {
+            throw new InvalidOperationException(
+                $"Payment must be processing. Current status: {Status.State}.");
+        }
     }
 
     public override void ValidateState()
@@ -123,39 +128,10 @@ public sealed class Payment : AggregateRoot<PaymentId>
                 : OrderId.Value.ToString()
         );
 
-        ValidatePaymentDetails(
-            Method,
-            Amount,
-            CardNumber,
-            Cvv,
-            ExpiryDate
-        );
-    }
-
-    private static void ValidatePaymentDetails(
-        PaymentMethod method,
-        PaymentAmount amount,
-        CardNumber? cardNumber,
-        Cvv? cvv,
-        ExpiryDate? expiryDate
-    )
-    {
-        ArgumentNullException.ThrowIfNull(method);
-
         BaseDomainAsserts.EnsureNotEmpty<InvalidPaymentAmountException>(
-            amount
+            Amount
         );
 
-        if (method.State == PaymentMethodState.Credit)
-        {
-            if (cardNumber is null || cvv is null || expiryDate is null)
-                throw new MissingPaymentCardDetailsException();
-        }
-
-        if (method.State == PaymentMethodState.BankTransfer)
-        {
-            if (cardNumber is not null || cvv is not null || expiryDate is not null)
-                throw new UnexpectedPaymentCardDetailsException();
-        }
+        ArgumentNullException.ThrowIfNull(Status);
     }
 }

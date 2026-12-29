@@ -1,11 +1,10 @@
 using FrituurApp.Accounts.Main;
 using FrituurApp.Inventory.Main.Modules.WebApi;
 using FrituurApp.Orders.Main.Modules.WebApi;
-using FrituurApp.Orders.Infrastructure.WebApi.Controllers.Order;
-using FrituurApp.Payments.Infrastructure.WebApi.Controllers;
 using FrituurApp.Shared.Infrastructure.WebApi;
 using FrituurApp.Tickets.Main;
 using Microsoft.OpenApi;
+using FrituurApp.Payments.Main.Modules.WebApi;
 
 namespace FrituurApp.Main.Modules.WebApi;
 
@@ -17,7 +16,6 @@ public static class WebApiModule
     )
     {
         services.AddControllers();
-        // .AddApplicationPart(typeof(PaymentController).Assembly);
         services.AddHealthChecks();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
@@ -75,11 +73,13 @@ public static class WebApiModule
 
         app.UseHttpsRedirection();
         app.MapHealthChecks("/health");
+
         app.AddInventoryRoutes();
         app.MapTicketsModule();
         app.MapAccountsModule();
         app.AddOrderRoutes();
-        // app.MapTicketsModule();
+        app.AddPaymentRoutes();
+
 
         return app;
     }
