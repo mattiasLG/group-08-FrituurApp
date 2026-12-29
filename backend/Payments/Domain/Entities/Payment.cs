@@ -88,7 +88,7 @@ public sealed class Payment : AggregateRoot<PaymentId>
         Status = PaymentStatus.Successful();
 
         RaiseDomainEvent(
-            new PaymentSucceededEvent(Id, OrderId));
+            new PaymentResultEvent(Id, OrderId, true));
     }
 
     // Payment processing failed.
@@ -99,7 +99,7 @@ public sealed class Payment : AggregateRoot<PaymentId>
         Status = PaymentStatus.Failed();
 
         RaiseDomainEvent(
-            new PaymentFailedEvent(Id, OrderId));
+            new PaymentResultEvent(Id, OrderId, false));
     }
 
     private void EnsurePending()
